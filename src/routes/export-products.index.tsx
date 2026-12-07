@@ -23,7 +23,12 @@ const PRODUCTS: Product[] = [
   { slug: "dates", key: "dates", hs: "0804.10", image: datesImg },
   { slug: "barberry", key: "barberry", hs: "0810.90", image: barberryImg },
   { slug: "nuts", key: "nuts", hs: "0813 / 0802", image: nutsImg },
-  { slug: "mamra-almonds", key: "almonds", hs: "0802.12", image: "/iranian-mamra-almond-size-guide.png" },
+  {
+    slug: "mamra-almonds",
+    key: "almonds",
+    hs: "0802.12",
+    image: "/iranian-mamra-almond-size-guide.png",
+  },
 ];
 
 const PRODUCT_SCHEMA: Record<string, { name: string; description: string }> = {
@@ -39,19 +44,23 @@ const PRODUCT_SCHEMA: Record<string, { name: string; description: string }> = {
   },
   dates: {
     name: "Iranian Dates (Mazafati, Piarom, Zahedi, Kabkab)",
-    description: "Fresh and semi-dry Iranian dates exported under HS 0804.10 in retail and bulk packaging.",
+    description:
+      "Fresh and semi-dry Iranian dates exported under HS 0804.10 in retail and bulk packaging.",
   },
   barberry: {
     name: "Iranian Barberry (Zereshk Puffy / Anari)",
-    description: "Sun-dried and shade-dried Iranian barberry exported under HS 0810.90 from Khorasan province.",
+    description:
+      "Sun-dried and shade-dried Iranian barberry exported under HS 0810.90 from Khorasan province.",
   },
   nuts: {
     name: "Iranian Dried Fruits & Nuts",
-    description: "Raisins, dried figs, apricots, walnuts and almonds of Iranian origin, exported in bulk and retail packs.",
+    description:
+      "Raisins, dried figs, apricots, walnuts and almonds of Iranian origin, exported in bulk and retail packs.",
   },
   "mamra-almonds": {
     name: "Iranian Mamra Almonds",
-    description: "Premium shelled Iranian Mamra almonds from Isfahan and Chaharmahal, offered as whole Grade A and broken Grade B kernels.",
+    description:
+      "Premium shelled Iranian Mamra almonds from Isfahan and Chaharmahal, offered as whole Grade A and broken Grade B kernels.",
   },
 };
 
@@ -81,7 +90,10 @@ const EXPORT_FAQ = [
 export const Route = createFileRoute("/export-products/")({
   head: () => ({
     meta: [
-      { title: "Iranian Export Products — Saffron, Pistachio, Dates, Barberry & Mamra Almonds | Goodarzi Trading" },
+      {
+        title:
+          "Iranian Export Products — Saffron, Pistachio, Dates, Barberry & Mamra Almonds | Goodarzi Trading",
+      },
       {
         name: "description",
         content:
@@ -124,7 +136,11 @@ export const Route = createFileRoute("/export-products/")({
                 "@type": "AggregateOffer",
                 priceCurrency: "USD",
                 availability: "https://schema.org/InStock",
-                seller: { "@type": "Organization", name: "Goodarzi Trading", url: getSiteIdentity().origin },
+                seller: {
+                  "@type": "Organization",
+                  name: "Goodarzi Trading",
+                  url: getSiteIdentity().origin,
+                },
               },
             },
           })),
@@ -143,7 +159,6 @@ export const Route = createFileRoute("/export-products/")({
         }),
       },
     ],
-
   }),
   component: ExportProductsPage,
 });
@@ -157,21 +172,23 @@ function ExportProductsPage() {
         title={t("products.heroTitle", "Iranian Export Products for Global Buyers")}
         description={t(
           "products.heroDesc",
-          "Direct from Iranian producers to importers, wholesalers and distributors worldwide. Every shipment ships with certificate of origin, phytosanitary and lab analysis on request."
+          "Direct from Iranian producers to importers, wholesalers and distributors worldwide. Every shipment ships with certificate of origin, phytosanitary and lab analysis on request.",
         )}
       />
 
       <section className="py-20">
         <div className="container-x">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow">{t("products.introEyebrow", "For international buyers")}</span>
+            <span className="eyebrow">
+              {t("products.introEyebrow", "For international buyers")}
+            </span>
             <h2 className="mt-4 font-display text-3xl font-semibold text-[color:var(--navy-deep)] md:text-4xl">
               {t("products.introTitle", "Trusted supply from Iran to 40+ countries")}
             </h2>
             <p className="mt-5 text-muted-foreground">
               {t(
                 "products.introDesc",
-                "Members of the Tehran Chamber of Commerce. FOB / CIF / DDP terms available. We handle export licensing, customs, and logistics end-to-end so buyers receive goods cleared at the destination port."
+                "Members of the Tehran Chamber of Commerce. FOB / CIF / DDP terms available. We handle export licensing, customs, and logistics end-to-end so buyers receive goods cleared at the destination port.",
               )}
             </p>
           </div>
@@ -195,26 +212,48 @@ function ExportProductsPage() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-7">
-                  <h3 className="font-display text-xl text-[color:var(--navy-deep)]">{t(`products.${p.key}Name`)}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground" dir="rtl">{t(`products.${p.key}NameFa`)}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t(`products.${p.key}Desc`)}</p>
+                  <h3 className="font-display text-xl text-[color:var(--navy-deep)]">
+                    {t(`products.${p.key}Name`)}
+                  </h3>
+                  <p className="mt-1 text-xs text-muted-foreground" dir="rtl">
+                    {t(`products.${p.key}NameFa`)}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                    {t(`products.${p.key}Desc`)}
+                  </p>
 
                   <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-4 text-xs">
                     <div>
-                      <dt className="uppercase tracking-[0.14em] text-muted-foreground">{t("products.labelMoq", "MOQ")}</dt>
-                      <dd className="mt-1 font-medium text-[color:var(--navy)]">{t(`products.${p.key}Moq`)}</dd>
+                      <dt className="uppercase tracking-[0.14em] text-muted-foreground">
+                        {t("products.labelMoq", "MOQ")}
+                      </dt>
+                      <dd className="mt-1 font-medium text-[color:var(--navy)]">
+                        {t(`products.${p.key}Moq`)}
+                      </dd>
                     </div>
                     <div>
-                      <dt className="uppercase tracking-[0.14em] text-muted-foreground">{t("products.labelOrigin", "Origin")}</dt>
-                      <dd className="mt-1 font-medium text-[color:var(--navy)]">{t(`products.${p.key}Origin`)}</dd>
+                      <dt className="uppercase tracking-[0.14em] text-muted-foreground">
+                        {t("products.labelOrigin", "Origin")}
+                      </dt>
+                      <dd className="mt-1 font-medium text-[color:var(--navy)]">
+                        {t(`products.${p.key}Origin`)}
+                      </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="uppercase tracking-[0.14em] text-muted-foreground">{t("products.labelGrades", "Grades")}</dt>
-                      <dd className="mt-1 font-medium text-[color:var(--navy)]">{t(`products.${p.key}Grades`)}</dd>
+                      <dt className="uppercase tracking-[0.14em] text-muted-foreground">
+                        {t("products.labelGrades", "Grades")}
+                      </dt>
+                      <dd className="mt-1 font-medium text-[color:var(--navy)]">
+                        {t(`products.${p.key}Grades`)}
+                      </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="uppercase tracking-[0.14em] text-muted-foreground">{t("products.labelPackaging", "Packaging")}</dt>
-                      <dd className="mt-1 font-medium text-[color:var(--navy)]">{t(`products.${p.key}Packaging`)}</dd>
+                      <dt className="uppercase tracking-[0.14em] text-muted-foreground">
+                        {t("products.labelPackaging", "Packaging")}
+                      </dt>
+                      <dd className="mt-1 font-medium text-[color:var(--navy)]">
+                        {t(`products.${p.key}Packaging`)}
+                      </dd>
                     </div>
                   </dl>
 
@@ -226,7 +265,8 @@ function ExportProductsPage() {
                         params={{ slug: detail.slug }}
                         className="mt-6 inline-flex items-center justify-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[color:var(--navy)]"
                       >
-                        {t("products.viewDetails", "View Details & Specifications")} <ArrowRight className="h-4 w-4" />
+                        {t("products.viewDetails", "View Details & Specifications")}{" "}
+                        <ArrowRight className="h-4 w-4" />
                       </Link>
                     ) : null;
                   })()}
@@ -254,7 +294,9 @@ function ExportProductsPage() {
           <div className="mt-8 divide-y divide-border border-y border-border">
             {EXPORT_FAQ.map((f) => (
               <div key={f.q} className="py-6">
-                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{f.q}</h3>
+                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">
+                  {f.q}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
               </div>
             ))}
@@ -263,7 +305,6 @@ function ExportProductsPage() {
       </section>
 
       <section className="bg-secondary/60 py-20">
-
         <div className="container-x text-center">
           <Package className="mx-auto h-10 w-10 text-[color:var(--gold)]" />
           <h2 className="mt-4 font-display text-3xl font-semibold text-[color:var(--navy-deep)] md:text-4xl">
@@ -272,7 +313,7 @@ function ExportProductsPage() {
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
             {t(
               "products.ctaNotListedDesc",
-              "We source any Iranian-origin commodity on request — from agricultural produce to industrial raw materials. Tell us what you need and we will respond with a quote within one business day."
+              "We source any Iranian-origin commodity on request — from agricultural produce to industrial raw materials. Tell us what you need and we will respond with a quote within one business day.",
             )}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">

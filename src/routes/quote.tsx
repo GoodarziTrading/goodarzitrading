@@ -11,10 +11,21 @@ export const Route = createFileRoute("/quote")({
   head: () => ({
     meta: [
       { title: "Request a Quote — Goodarzi Trading" },
-      { name: "keywords", content: "درخواست قیمت, request quote, RFQ, freight quote, استعلام قیمت واردات, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran" },
-      { name: "description", content: "Request a tailored quote for import, export, sourcing or customs services. We respond within one business day." },
+      {
+        name: "keywords",
+        content:
+          "درخواست قیمت, request quote, RFQ, freight quote, استعلام قیمت واردات, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran",
+      },
+      {
+        name: "description",
+        content:
+          "Request a tailored quote for import, export, sourcing or customs services. We respond within one business day.",
+      },
       { property: "og:title", content: "Request a Quote — Goodarzi Trading" },
-      { property: "og:description", content: "Tell us about your shipment, supplier or sourcing need." },
+      {
+        property: "og:description",
+        content: "Tell us about your shipment, supplier or sourcing need.",
+      },
       { property: "og:url", content: `${getSiteIdentity().origin}/quote` },
     ],
     links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/quote` }],
@@ -79,12 +90,18 @@ function Quote() {
   if (sent) {
     return (
       <>
-        <PageHero eyebrow={t("quote.meta.eyebrow", "Request Submitted")} title={t("quote.meta.title.done", "Thank you — your request is on its way.")} />
+        <PageHero
+          eyebrow={t("quote.meta.eyebrow", "Request Submitted")}
+          title={t("quote.meta.title.done", "Thank you — your request is on its way.")}
+        />
         <section className="py-24">
           <div className="container-x mx-auto max-w-xl text-center">
             <CheckCircle2 className="mx-auto h-16 w-16 text-[color:var(--gold)]" />
             <p className="mt-6 text-lg text-[color:var(--navy)]">
-              {t("quote.meta.body.done", "Our trade desk will review your request and respond within one business day.")}
+              {t(
+                "quote.meta.body.done",
+                "Our trade desk will review your request and respond within one business day.",
+              )}
             </p>
           </div>
         </section>
@@ -97,24 +114,64 @@ function Quote() {
       <PageHero
         eyebrow={t("quote.hero.eyebrow", "Request a Quote")}
         title={t("quote.hero.title", "Get a tailored trade quote in one business day.")}
-        description={t("quote.hero.description", "Tell us about your shipment, supplier or sourcing need. The more detail, the faster the turnaround.")}
+        description={t(
+          "quote.hero.description",
+          "Tell us about your shipment, supplier or sourcing need. The more detail, the faster the turnaround.",
+        )}
       />
       <section className="py-24">
         <div className="container-x mx-auto max-w-3xl">
-          <form onSubmit={onSubmit} className="rounded-sm border border-border bg-card p-8 shadow-[var(--shadow-card)] md:p-12">
+          <form
+            onSubmit={onSubmit}
+            className="rounded-sm border border-border bg-card p-8 shadow-[var(--shadow-card)] md:p-12"
+          >
             <div className="grid gap-6 md:grid-cols-2">
-              <Field label={t("quote.field.company", "Company Name *")} name="company" error={errors.company} />
-              <Field label={t("quote.field.person", "Contact Person *")} name="person" error={errors.person} />
-              <Field label={t("quote.field.email", "Email *")} name="email" type="email" error={errors.email} />
-              <Field label={t("quote.field.phone", "Phone / WhatsApp *")} name="phone" error={errors.phone} />
-              <Field label={t("quote.field.product", "Product Name *")} name="product" error={errors.product} />
-              <Field label={t("quote.field.hsCode", "HS Code")} name="hsCode" placeholder={t("quote.field.hsCode.placeholder", "e.g. 8471.30")} />
-              <Field label={t("quote.field.quantity", "Quantity")} name="quantity" placeholder={t("quote.field.quantity.placeholder", "e.g. 1000 units / 2 x 40HC")} />
+              <Field
+                label={t("quote.field.company", "Company Name *")}
+                name="company"
+                error={errors.company}
+              />
+              <Field
+                label={t("quote.field.person", "Contact Person *")}
+                name="person"
+                error={errors.person}
+              />
+              <Field
+                label={t("quote.field.email", "Email *")}
+                name="email"
+                type="email"
+                error={errors.email}
+              />
+              <Field
+                label={t("quote.field.phone", "Phone / WhatsApp *")}
+                name="phone"
+                error={errors.phone}
+              />
+              <Field
+                label={t("quote.field.product", "Product Name *")}
+                name="product"
+                error={errors.product}
+              />
+              <Field
+                label={t("quote.field.hsCode", "HS Code")}
+                name="hsCode"
+                placeholder={t("quote.field.hsCode.placeholder", "e.g. 8471.30")}
+              />
+              <Field
+                label={t("quote.field.quantity", "Quantity")}
+                name="quantity"
+                placeholder={t("quote.field.quantity.placeholder", "e.g. 1000 units / 2 x 40HC")}
+              />
               <Field label={t("quote.field.origin", "Origin Country")} name="origin" />
-              <Field label={t("quote.field.destination", "Destination Country")} name="destination" />
+              <Field
+                label={t("quote.field.destination", "Destination Country")}
+                name="destination"
+              />
             </div>
             <div className="mt-6">
-              <label className="block text-xs font-medium uppercase tracking-wider text-[color:var(--navy)]">{t("quote.field.message", "Message")}</label>
+              <label className="block text-xs font-medium uppercase tracking-wider text-[color:var(--navy)]">
+                {t("quote.field.message", "Message")}
+              </label>
               <textarea
                 name="message"
                 rows={5}
@@ -129,7 +186,10 @@ function Quote() {
                 <input type="file" name="file" className="sr-only" />
               </label>
             </div>
-            <button type="submit" className="mt-8 w-full rounded-sm bg-[color:var(--navy-deep)] py-4 text-sm font-semibold text-white transition-colors hover:bg-[color:var(--navy)] md:w-auto md:px-12">
+            <button
+              type="submit"
+              className="mt-8 w-full rounded-sm bg-[color:var(--navy-deep)] py-4 text-sm font-semibold text-white transition-colors hover:bg-[color:var(--navy)] md:w-auto md:px-12"
+            >
               {t("quote.submit", "Submit Request")}
             </button>
           </form>
@@ -139,10 +199,24 @@ function Quote() {
   );
 }
 
-function Field({ label, name, type = "text", placeholder, error }: { label: string; name: string; type?: string; placeholder?: string; error?: string }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  placeholder,
+  error,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder?: string;
+  error?: string;
+}) {
   return (
     <div>
-      <label className="block text-xs font-medium uppercase tracking-wider text-[color:var(--navy)]">{label}</label>
+      <label className="block text-xs font-medium uppercase tracking-wider text-[color:var(--navy)]">
+        {label}
+      </label>
       <input
         type={type}
         name={name}

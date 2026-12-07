@@ -6,7 +6,8 @@ export const contact: Bundle = {
     "hero.title": "Let's discuss your next shipment.",
     "hero.description": "Our trade desk in Tehran responds quickly by email, phone and WhatsApp.",
     "info.office.title": "Office",
-    "info.office.value": "No. 23/1, Ghazal Crossroads, Tenth Street, Tehransar, Tehran, Iran — Postal Code 1388619112",
+    "info.office.value":
+      "No. 23/1, Ghazal Crossroads, Tenth Street, Tehransar, Tehran, Iran — Postal Code 1388619112",
     "info.phone.title": "Phone",
     "info.whatsapp.title": "Mobile / WhatsApp",
     "info.email.title": "Email",
@@ -27,7 +28,8 @@ export const contact: Bundle = {
   fa: {
     "hero.eyebrow": "در تماس باشید",
     "hero.title": "درباره محموله بعدی خود با ما صحبت کنید.",
-    "hero.description": "میز بازرگانی ما در تهران به سرعت از طریق ایمیل، تلفن و واتس‌اپ پاسخگو است.",
+    "hero.description":
+      "میز بازرگانی ما در تهران به سرعت از طریق ایمیل، تلفن و واتس‌اپ پاسخگو است.",
     "info.office.title": "دفتر",
     "info.office.value": "تهران، تهرانسر، خیابان دهم، چهارراه غزال، پلاک ۲۳/۱ — کد پستی ۱۳۸۸۶۱۹۱۱۲",
     "info.phone.title": "تلفن",
@@ -50,9 +52,11 @@ export const contact: Bundle = {
   ar: {
     "hero.eyebrow": "تواصل معنا",
     "hero.title": "لنتحدث عن شحنتكم القادمة.",
-    "hero.description": "يستجيب مكتبنا التجاري في طهران بسرعة عبر البريد الإلكتروني والهاتف وواتساب.",
+    "hero.description":
+      "يستجيب مكتبنا التجاري في طهران بسرعة عبر البريد الإلكتروني والهاتف وواتساب.",
     "info.office.title": "المكتب",
-    "info.office.value": "طهران، تهرانسر، الشارع العاشر، تقاطع غزال، رقم ٢٣/١ — الرمز البريدي ١٣٨٨٦١٩١١٢",
+    "info.office.value":
+      "طهران، تهرانسر، الشارع العاشر، تقاطع غزال، رقم ٢٣/١ — الرمز البريدي ١٣٨٨٦١٩١١٢",
     "info.phone.title": "الهاتف",
     "info.whatsapp.title": "الجوال / واتساب",
     "info.email.title": "البريد الإلكتروني",

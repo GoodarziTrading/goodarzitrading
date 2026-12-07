@@ -23,7 +23,10 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const { t, dir } = useI18n();
   return (
-    <header dir={dir} className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-md">
+    <header
+      dir={dir}
+      className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-md"
+    >
       <div className="container-x flex h-24 items-center justify-between gap-3 md:h-28">
         <Link
           to="/"
@@ -40,7 +43,6 @@ export function Header() {
             loading="eager"
             decoding="async"
           />
-
         </Link>
 
         <nav className="hidden items-center gap-2 2xl:flex">
@@ -87,7 +89,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background 2xl:hidden">
+        <div className="max-h-[calc(100dvh-11rem)] overflow-y-auto border-t border-border bg-background sm:max-h-[calc(100dvh-7rem)] 2xl:hidden">
           <div className="container-x flex flex-col gap-1 py-4">
             {navItems.map((i) => (
               <Link

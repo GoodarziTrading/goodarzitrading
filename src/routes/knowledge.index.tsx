@@ -12,18 +12,38 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  FileText, Ship, Plane, Truck, Train, CreditCard, Globe2, ScrollText,
-  Banknote, Search, CheckCircle2,
+  FileText,
+  Ship,
+  Plane,
+  Truck,
+  Train,
+  CreditCard,
+  Globe2,
+  ScrollText,
+  Banknote,
+  Search,
+  CheckCircle2,
 } from "lucide-react";
 
 export const Route = createFileRoute("/knowledge/")({
   head: () => ({
     meta: [
       { title: "Customs & Trade Knowledge Center — Goodarzi Trading" },
-      { name: "keywords", content: "trade knowledge, راهنمای تجارت, learning center, incoterms, letters of credit, LC, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran" },
-      { name: "description", content: "In-depth reference guides on import & export procedures, customs regulations, Incoterms 2020, Letters of Credit, international payments and shipping methods." },
+      {
+        name: "keywords",
+        content:
+          "trade knowledge, راهنمای تجارت, learning center, incoterms, letters of credit, LC, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran",
+      },
+      {
+        name: "description",
+        content:
+          "In-depth reference guides on import & export procedures, customs regulations, Incoterms 2020, Letters of Credit, international payments and shipping methods.",
+      },
       { property: "og:title", content: "Customs & Trade Knowledge Center" },
-      { property: "og:description", content: "Reference guides for international trade professionals." },
+      {
+        property: "og:description",
+        content: "Reference guides for international trade professionals.",
+      },
       { property: "og:url", content: `${getSiteIdentity().origin}/knowledge` },
     ],
     links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/knowledge` }],
@@ -46,7 +66,8 @@ const guides: Guide[] = [
     icon: FileText,
     category: "Procedures",
     title: "Import Procedures into Iran",
-    summary: "End-to-end workflow from purchase order to warehouse delivery under current Iranian customs practice.",
+    summary:
+      "End-to-end workflow from purchase order to warehouse delivery under current Iranian customs practice.",
     sections: [
       {
         heading: "1. Pre-order & registration",
@@ -97,7 +118,8 @@ const guides: Guide[] = [
     icon: Globe2,
     category: "Regulations",
     title: "Incoterms 2020 — Full Reference",
-    summary: "The eleven ICC delivery terms with the point where risk and cost transfer from seller to buyer.",
+    summary:
+      "The eleven ICC delivery terms with the point where risk and cost transfer from seller to buyer.",
     sections: [
       {
         heading: "Any mode of transport (7 terms)",
@@ -133,7 +155,8 @@ const guides: Guide[] = [
     icon: CreditCard,
     category: "Payments",
     title: "Letters of Credit (L/C) — UCP 600",
-    summary: "How documentary credits work, the parties involved and the discipline of document compliance.",
+    summary:
+      "How documentary credits work, the parties involved and the discipline of document compliance.",
     sections: [
       {
         heading: "Parties",
@@ -154,7 +177,8 @@ const guides: Guide[] = [
     icon: Banknote,
     category: "Payments",
     title: "International Payment Methods",
-    summary: "Trade-off between seller risk and buyer risk across the five most common settlement methods.",
+    summary:
+      "Trade-off between seller risk and buyer risk across the five most common settlement methods.",
     sections: [
       {
         heading: "Spectrum of risk",
@@ -273,9 +297,7 @@ function Knowledge() {
         g.title.toLowerCase().includes(q) ||
         g.summary.toLowerCase().includes(q) ||
         g.sections.some(
-          (s) =>
-            s.heading.toLowerCase().includes(q) ||
-            s.body.toLowerCase().includes(q),
+          (s) => s.heading.toLowerCase().includes(q) || s.body.toLowerCase().includes(q),
         )
       );
     });
@@ -400,7 +422,8 @@ function Knowledge() {
             Product, quality and shipment decisions explained
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Practical reference articles for importers comparing Iranian products, specifications, delivery terms and export documentation.
+            Practical reference articles for importers comparing Iranian products, specifications,
+            delivery terms and export documentation.
           </p>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {BUYER_GUIDES.map((guide) => (
@@ -416,7 +439,9 @@ function Knowledge() {
                 <h3 className="mt-2 font-display text-xl font-semibold leading-tight text-[color:var(--navy-deep)]">
                   {guide.shortTitle}
                 </h3>
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{guide.description}</p>
+                <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">
+                  {guide.description}
+                </p>
               </Link>
             ))}
           </div>
@@ -425,6 +450,5 @@ function Knowledge() {
 
       <InstrumentDirectory />
     </>
-
   );
 }

@@ -61,8 +61,9 @@ export function InstrumentDirectory() {
         const entries = entriesForCategory(cat.slug);
         return { cat, entries };
       })
-      .filter(({ cat, entries }) =>
-        entries.length > 0 || cat.slug === "incoterms" || cat.slug === "itc-model-contracts",
+      .filter(
+        ({ cat, entries }) =>
+          entries.length > 0 || cat.slug === "incoterms" || cat.slug === "itc-model-contracts",
       )
       .filter(({ cat, entries }) => {
         if (type !== "all" && !entries.some((e) => e.instrumentType === type)) return false;
@@ -71,7 +72,13 @@ export function InstrumentDirectory() {
           localized(cat.title, lang).value,
           cat.title.en,
           cat.slug,
-          ...entries.flatMap((e) => [e.title.en, e.title.fa ?? "", e.title.ar ?? "", e.instrumentType, e.administeringBody]),
+          ...entries.flatMap((e) => [
+            e.title.en,
+            e.title.fa ?? "",
+            e.title.ar ?? "",
+            e.instrumentType,
+            e.administeringBody,
+          ]),
         ]
           .join(" ")
           .toLowerCase();
@@ -153,7 +160,6 @@ export function InstrumentDirectory() {
         </div>
 
         {cats.length === 0 && <p className="mt-10 text-center text-muted-foreground">{c.none}</p>}
-
       </div>
     </section>
   );

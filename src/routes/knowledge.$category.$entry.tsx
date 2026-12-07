@@ -17,7 +17,13 @@ export const Route = createFileRoute("/knowledge/$category/$entry")({
     const cat = categoryBySlug(params.category);
     const e = entryById(params.entry);
     if (!cat || !e || e.category !== cat.slug) throw notFound();
-    return { title: e.title.en, summary: e.summary.en, body: e.administeringBody, slug: cat.slug, id: e.id };
+    return {
+      title: e.title.en,
+      summary: e.summary.en,
+      body: e.administeringBody,
+      slug: cat.slug,
+      id: e.id,
+    };
   },
   head: ({ loaderData }) => {
     const url = `${getSiteIdentity().origin}/knowledge/${loaderData?.slug}/${loaderData?.id}`;
@@ -41,7 +47,9 @@ export const Route = createFileRoute("/knowledge/$category/$entry")({
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="border-b border-border py-4">
-      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+        {label}
+      </dt>
       <dd className="mt-1.5 text-sm leading-relaxed text-[color:var(--navy-deep)]">{children}</dd>
     </div>
   );
@@ -57,9 +65,48 @@ function EntryPage() {
   const textLang = lang === "fa" ? "fa" : "en";
 
   const L = {
-    en: { home: "Knowledge Center", type: "Instrument type", body: "Issuing / administering organization", purpose: "Purpose", scope: "Scope of application", key: "Key provisions", iran: "Status for Iran", source: "Official source", compiled: "Data compiled on", verified: "Last legal verification", status: "Status", print: "Print / save as PDF" },
-    fa: { home: "مرکز دانش", type: "نوع سند", body: "سازمان متولی / صادرکننده", purpose: "هدف", scope: "دامنه اعمال", key: "مفاد کلیدی", iran: "وضعیت ایران", source: "منبع رسمی", compiled: "تاریخ گردآوری داده", verified: "آخرین تأیید حقوقی", status: "وضعیت", print: "چاپ / ذخیره PDF" },
-    ar: { home: "مركز المعرفة", type: "نوع الصك", body: "الجهة المُصدِرة / المشرفة", purpose: "الغرض", scope: "نطاق التطبيق", key: "الأحكام الرئيسية", iran: "وضع إيران", source: "المصدر الرسمي", compiled: "تاريخ جمع البيانات", verified: "آخر تحقق قانوني", status: "الحالة", print: "طباعة / حفظ PDF" },
+    en: {
+      home: "Knowledge Center",
+      type: "Instrument type",
+      body: "Issuing / administering organization",
+      purpose: "Purpose",
+      scope: "Scope of application",
+      key: "Key provisions",
+      iran: "Status for Iran",
+      source: "Official source",
+      compiled: "Data compiled on",
+      verified: "Last legal verification",
+      status: "Status",
+      print: "Print / save as PDF",
+    },
+    fa: {
+      home: "مرکز دانش",
+      type: "نوع سند",
+      body: "سازمان متولی / صادرکننده",
+      purpose: "هدف",
+      scope: "دامنه اعمال",
+      key: "مفاد کلیدی",
+      iran: "وضعیت ایران",
+      source: "منبع رسمی",
+      compiled: "تاریخ گردآوری داده",
+      verified: "آخرین تأیید حقوقی",
+      status: "وضعیت",
+      print: "چاپ / ذخیره PDF",
+    },
+    ar: {
+      home: "مركز المعرفة",
+      type: "نوع الصك",
+      body: "الجهة المُصدِرة / المشرفة",
+      purpose: "الغرض",
+      scope: "نطاق التطبيق",
+      key: "الأحكام الرئيسية",
+      iran: "وضع إيران",
+      source: "المصدر الرسمي",
+      compiled: "تاريخ جمع البيانات",
+      verified: "آخر تحقق قانوني",
+      status: "الحالة",
+      print: "طباعة / حفظ PDF",
+    },
   }[lang];
 
   return (
@@ -69,9 +116,15 @@ function EntryPage() {
       <section className="py-16 print:py-4">
         <div className="container-x max-w-4xl">
           <nav className="mb-8 text-sm text-muted-foreground print:hidden">
-            <Link to="/knowledge" className="hover:text-[color:var(--navy)]">{L.home}</Link>
+            <Link to="/knowledge" className="hover:text-[color:var(--navy)]">
+              {L.home}
+            </Link>
             <span className="mx-2">/</span>
-            <Link to="/knowledge/$category" params={{ category: cat.slug }} className="hover:text-[color:var(--navy)]">
+            <Link
+              to="/knowledge/$category"
+              params={{ category: cat.slug }}
+              className="hover:text-[color:var(--navy)]"
+            >
               {localized(cat.title, lang).value}
             </Link>
             <span className="mx-2">/</span>
@@ -90,15 +143,23 @@ function EntryPage() {
               <Row label={L.body}>{e.administeringBody}</Row>
               <Row label={L.purpose}>
                 {editorial?.purpose[textLang] ?? sum.value}
-                {sum.fallback && <em className="ms-2 text-xs text-muted-foreground">({TRANSLATION_UNAVAILABLE[lang]})</em>}
+                {sum.fallback && (
+                  <em className="ms-2 text-xs text-muted-foreground">
+                    ({TRANSLATION_UNAVAILABLE[lang]})
+                  </em>
+                )}
               </Row>
               <Row label={L.scope}>{e.scope}</Row>
               <Row label={L.key}>
                 {editorial ? (
                   <ul className="space-y-2 ltr:list-disc ltr:pl-5 rtl:list-disc rtl:pr-5">
-                    {editorial.key[textLang].map((item) => <li key={item}>{item}</li>)}
+                    {editorial.key[textLang].map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
                   </ul>
-                ) : e.summary.en}
+                ) : (
+                  e.summary.en
+                )}
               </Row>
               <Row label={L.iran}>{editorial?.iran[textLang] ?? e.status}</Row>
               <Row label={L.status}>{editorial?.status[textLang] ?? e.status}</Row>
@@ -137,4 +198,3 @@ function EntryPage() {
     </div>
   );
 }
-

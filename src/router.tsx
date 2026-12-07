@@ -9,6 +9,7 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    scrollToTopSelectors: ['[data-scroll-restoration-id="site-content"]'],
     defaultPreloadStaleTime: 0,
   });
 

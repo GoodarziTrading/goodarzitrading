@@ -1,5 +1,14 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Download, ExternalLink, FileText, MessageCircle, Package, Ship } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  FileText,
+  MessageCircle,
+  Package,
+  Ship,
+} from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
 import { EXPORT_PRODUCTS, getExportProduct } from "@/data/export-products";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -28,12 +37,16 @@ export const Route = createFileRoute("/export-products/$slug")({
     const url = `${SITE_URL}/export-products/${params.slug}`;
     if (!product) {
       return {
-        meta: [{ title: "Product not found — Goodarzi Trading" }, { name: "robots", content: "noindex" }],
+        meta: [
+          { title: "Product not found — Goodarzi Trading" },
+          { name: "robots", content: "noindex" },
+        ],
       };
     }
     const d = getProductDetail(product.slug);
     const hs = detailHs(product.slug, product.hs);
-    const title = d?.seoTitle ?? `${product.name} Exporter & Supplier — HS ${product.hs} | Goodarzi Trading`;
+    const title =
+      d?.seoTitle ?? `${product.name} Exporter & Supplier — HS ${product.hs} | Goodarzi Trading`;
     const description = d?.seoDescription ?? product.summary;
     const imgPath = d?.image ?? product.image;
     const image = imgPath.startsWith("http") ? imgPath : `${SITE_URL}${imgPath}`;
@@ -43,7 +56,10 @@ export const Route = createFileRoute("/export-products/$slug")({
       meta: [
         { title },
         { name: "description", content: description },
-        { name: "keywords", content: `${product.name} exporter, ${product.name} supplier, buy ${product.name} from Iran, ${hs ? `HS ${hs}, ` : ""}wholesale Iranian products, Goodarzi Trading` },
+        {
+          name: "keywords",
+          content: `${product.name} exporter, ${product.name} supplier, buy ${product.name} from Iran, ${hs ? `HS ${hs}, ` : ""}wholesale Iranian products, Goodarzi Trading`,
+        },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
@@ -69,11 +85,13 @@ export const Route = createFileRoute("/export-products/$slug")({
             ...(hs ? { category: `HS ${hs}` } : {}),
             countryOfOrigin: { "@type": "Country", name: "Iran" },
             brand: { "@type": "Organization", name: "Goodarzi Trading" },
-            additionalProperty: specs.filter(([name]) => name !== "Price").map(([name, value]) => ({
-              "@type": "PropertyValue",
-              name,
-              value,
-            })),
+            additionalProperty: specs
+              .filter(([name]) => name !== "Price")
+              .map(([name, value]) => ({
+                "@type": "PropertyValue",
+                name,
+                value,
+              })),
             ...(d
               ? {}
               : {
@@ -141,7 +159,9 @@ function ProductPage() {
       <section className="bg-[color:var(--navy-deep)] text-white">
         <div
           className={`container-x grid gap-10 py-16 md:items-center md:py-20 ${
-            !d && product.slug === "iranian-pistachio" ? "lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]" : "md:grid-cols-2"
+            !d && product.slug === "iranian-pistachio"
+              ? "lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]"
+              : "md:grid-cols-2"
           }`}
         >
           <div>
@@ -152,7 +172,9 @@ function ProductPage() {
             <p className="mt-3 text-sm text-white/60" dir="rtl" lang="fa">
               {product.nameFa}
             </p>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">{d?.intro ?? product.summary}</p>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
+              {d?.intro ?? product.summary}
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/inquiry"
@@ -227,20 +249,36 @@ function ProductPage() {
                 {Object.values(SAFFRON_LOCALES).map((locale, index) => (
                   <span key={locale.key}>
                     {index > 0 ? " · " : ""}
-                    <Link to={locale.path as never} lang={locale.lang} hrefLang={locale.lang} className="underline">{locale.breadcrumb}</Link>
+                    <Link
+                      to={locale.path as never}
+                      lang={locale.lang}
+                      hrefLang={locale.lang}
+                      className="underline"
+                    >
+                      {locale.breadcrumb}
+                    </Link>
                   </span>
                 ))}
               </p>
             )}
 
             {product.slug === "iranian-saffron" && (
-              <section aria-labelledby="saffron-documents" className="mt-12 rounded-sm border border-[color:var(--gold)]/40 bg-[color:var(--gold)]/5 p-5 md:p-7">
+              <section
+                aria-labelledby="saffron-documents"
+                className="mt-12 rounded-sm border border-[color:var(--gold)]/40 bg-[color:var(--gold)]/5 p-5 md:p-7"
+              >
                 <span className="eyebrow">Official buyer documents</span>
-                <h2 id="saffron-documents" className="mt-3 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
+                <h2
+                  id="saffron-documents"
+                  className="mt-3 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl"
+                >
                   Iranian Saffron Price List &amp; Catalogue
                 </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                  Review the official Iranian Saffron Price List for current price-per-kg references by grade, then use the catalogue for approved product, packaging and ordering information. Contact export sales for a quotation for your grade, quantity and destination.
+                  Review the official Iranian Saffron Price List for current price-per-kg references
+                  by grade, then use the catalogue for approved product, packaging and ordering
+                  information. Contact export sales for a quotation for your grade, quantity and
+                  destination.
                 </p>
                 <div className="mt-6 grid gap-5 md:grid-cols-2">
                   <article className="overflow-hidden rounded-sm border border-border bg-card">
@@ -254,13 +292,27 @@ function ProductPage() {
                       className="h-auto w-full object-contain"
                     />
                     <div className="p-5">
-                      <h3 className="font-display text-xl font-semibold text-[color:var(--navy-deep)]">Saffron Price List</h3>
-                      <p className="mt-2 text-sm text-muted-foreground">Official Iranian saffron price list with grade specifications and USD/kg references.</p>
+                      <h3 className="font-display text-xl font-semibold text-[color:var(--navy-deep)]">
+                        Saffron Price List
+                      </h3>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        Official Iranian saffron price list with grade specifications and USD/kg
+                        references.
+                      </p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <a href="/goodarzi-saffron-price-list.jpg" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white">
+                        <a
+                          href="/goodarzi-saffron-price-list.jpg"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white"
+                        >
                           <ExternalLink className="h-4 w-4" /> View price list
                         </a>
-                        <a href="/goodarzi-saffron-price-list.jpg" download className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]">
+                        <a
+                          href="/goodarzi-saffron-price-list.jpg"
+                          download
+                          className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]"
+                        >
                           <Download className="h-4 w-4" /> Download
                         </a>
                       </div>
@@ -268,9 +320,16 @@ function ProductPage() {
                   </article>
                   <article className="flex flex-col rounded-sm border border-border bg-card p-5 md:p-6">
                     <div className="flex-1">
-                      <span className="inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--navy-deep)]">PDF catalogue</span>
-                      <h3 className="mt-4 font-display text-xl font-semibold text-[color:var(--navy-deep)]">Saffron Product Catalogue</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Official catalogue covering saffron grades, specifications, packaging, ordering and export documentation.</p>
+                      <span className="inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--navy-deep)]">
+                        PDF catalogue
+                      </span>
+                      <h3 className="mt-4 font-display text-xl font-semibold text-[color:var(--navy-deep)]">
+                        Saffron Product Catalogue
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        Official catalogue covering saffron grades, specifications, packaging,
+                        ordering and export documentation.
+                      </p>
                       <iframe
                         src="/goodarzi-saffron-catalogue%20%281%29.pdf#view=FitH"
                         title="Goodarzi Trading Iranian Saffron Product Catalogue PDF"
@@ -279,10 +338,19 @@ function ProductPage() {
                       />
                     </div>
                     <div className="mt-6 flex flex-wrap gap-3">
-                      <a href="/goodarzi-saffron-catalogue%20%281%29.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white">
+                      <a
+                        href="/goodarzi-saffron-catalogue%20%281%29.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white"
+                      >
                         <ExternalLink className="h-4 w-4" /> View catalogue
                       </a>
-                      <a href="/goodarzi-saffron-catalogue%20%281%29.pdf" download className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]">
+                      <a
+                        href="/goodarzi-saffron-catalogue%20%281%29.pdf"
+                        download
+                        className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]"
+                      >
                         <Download className="h-4 w-4" /> Download PDF
                       </a>
                     </div>
@@ -292,13 +360,20 @@ function ProductPage() {
             )}
 
             {product.slug === "iranian-mamra-almonds" && (
-              <section aria-labelledby="mamra-almond-documents" className="mt-12 rounded-sm border border-[color:var(--gold)]/40 bg-[color:var(--gold)]/5 p-5 md:p-7">
+              <section
+                aria-labelledby="mamra-almond-documents"
+                className="mt-12 rounded-sm border border-[color:var(--gold)]/40 bg-[color:var(--gold)]/5 p-5 md:p-7"
+              >
                 <span className="eyebrow">Official buyer documents</span>
-                <h2 id="mamra-almond-documents" className="mt-3 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
+                <h2
+                  id="mamra-almond-documents"
+                  className="mt-3 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl"
+                >
                   Mamra Almond Kernels Catalogue
                 </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                  View the official Goodarzi Trading Mamra Almond Kernels catalogue for commercial grades, kernel size references, specifications, packing and ordering information.
+                  View the official Goodarzi Trading Mamra Almond Kernels catalogue for commercial
+                  grades, kernel size references, specifications, packing and ordering information.
                 </p>
                 <article className="mt-6 rounded-sm border border-border bg-card p-4 md:p-6">
                   <iframe
@@ -308,10 +383,19 @@ function ProductPage() {
                     className="h-[360px] w-full rounded-sm border border-border bg-white md:h-[520px]"
                   />
                   <div className="mt-5 flex flex-wrap gap-3">
-                    <a href="/goodarzi-mamra-almond-catalogue.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white">
+                    <a
+                      href="/goodarzi-mamra-almond-catalogue.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white"
+                    >
                       <ExternalLink className="h-4 w-4" /> View catalogue
                     </a>
-                    <a href="/goodarzi-mamra-almond-catalogue.pdf" download className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]">
+                    <a
+                      href="/goodarzi-mamra-almond-catalogue.pdf"
+                      download
+                      className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]"
+                    >
                       <Download className="h-4 w-4" /> Download PDF
                     </a>
                   </div>
@@ -319,7 +403,6 @@ function ProductPage() {
               </section>
             )}
 
-           
             {d?.sections.map((sec) => (
               <div key={sec.heading}>
                 <h2 className="mt-12 font-display text-xl font-semibold text-[color:var(--navy-deep)] md:text-2xl">
@@ -356,7 +439,9 @@ function ProductPage() {
                       <li key={it.name} className="flex gap-2">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" />
                         <span>
-                          <strong className="font-semibold text-[color:var(--navy-deep)]">{it.name}</strong>
+                          <strong className="font-semibold text-[color:var(--navy-deep)]">
+                            {it.name}
+                          </strong>
                           {it.text ? ` — ${it.text}` : ""}
                         </span>
                       </li>
@@ -397,17 +482,28 @@ function ProductPage() {
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               {documentation.map((doc) => (
                 <li key={doc} className="flex gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> {doc}
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" />{" "}
+                  {doc}
                 </li>
               ))}
             </ul>
-            {d && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{DETAIL_DOCS_NOTE}</p>}
+            {d && (
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                {DETAIL_DOCS_NOTE}
+              </p>
+            )}
 
             <h3 className="mt-12 flex items-center gap-2 font-display text-xl font-semibold text-[color:var(--navy-deep)]">
-              <Ship className="h-5 w-5 text-[color:var(--gold)]" /> Shipping &amp; export availability
+              <Ship className="h-5 w-5 text-[color:var(--gold)]" /> Shipping &amp; export
+              availability
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-              {(d ? ["Shipping method, delivery terms, destination requirements and export documents are confirmed for each order."] : product.shipping).map((s) => (
+              {(d
+                ? [
+                    "Shipping method, delivery terms, destination requirements and export documents are confirmed for each order.",
+                  ]
+                : product.shipping
+              ).map((s) => (
                 <li key={s} className="flex gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> {s}
                 </li>
@@ -416,7 +512,9 @@ function ProductPage() {
           </div>
 
           <aside className="h-fit rounded-sm border border-border bg-card p-7 shadow-[var(--shadow-card)]">
-            <h2 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">Specifications</h2>
+            <h2 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">
+              Specifications
+            </h2>
             <dl className="mt-5 divide-y divide-border text-sm">
               {specifications.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-2 gap-3 py-3">
@@ -471,14 +569,15 @@ function ProductPage() {
           <div className="mt-8 divide-y divide-border border-y border-border">
             {faqs.map((f) => (
               <div key={f.q} className="py-6">
-                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{f.q}</h3>
+                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">
+                  {f.q}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
-
     </div>
   );
 }

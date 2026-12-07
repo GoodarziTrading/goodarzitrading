@@ -12,7 +12,10 @@ export const Route = createFileRoute("/llms.txt")({
           .replaceAll("https://www.goodarzitrading.ir", origin)
           .replaceAll("info@goodarzitrading.ir", email);
         return new Response(body, {
-          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
         });
       },
     },

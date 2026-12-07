@@ -196,8 +196,8 @@ function IncotermsPage() {
           </div>
 
           <p className="mt-10 text-center text-xs text-muted-foreground">
-            Source: ICC Incoterms® 2020. This page is a summary for reference and does not
-            replace the official ICC publication.
+            Source: ICC Incoterms® 2020. This page is a summary for reference and does not replace
+            the official ICC publication.
           </p>
         </div>
       </section>

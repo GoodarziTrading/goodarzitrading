@@ -12,13 +12,17 @@ export const legal: Bundle = {
     "privacy.eyebrow": "Legal",
     "privacy.title": "Privacy Policy",
     "privacy.updated": "Last updated: June 2026",
-    "privacy.intro": "This page is maintained by Goodarzi Trading to describe how we collect and handle information through our website.",
+    "privacy.intro":
+      "This page is maintained by Goodarzi Trading to describe how we collect and handle information through our website.",
     "privacy.collect.title": "Information we collect",
-    "privacy.collect.body": "When you contact us or submit a quote request, we collect the details you provide — name, company, contact details, and the trade details relevant to your inquiry.",
+    "privacy.collect.body":
+      "When you contact us or submit a quote request, we collect the details you provide — name, company, contact details, and the trade details relevant to your inquiry.",
     "privacy.use.title": "How we use it",
-    "privacy.use.body": "Submitted information is used solely to respond to your inquiry, prepare quotes, and coordinate trade services on your behalf.",
+    "privacy.use.body":
+      "Submitted information is used solely to respond to your inquiry, prepare quotes, and coordinate trade services on your behalf.",
     "privacy.sharing.title": "Sharing",
-    "privacy.sharing.body": "We do not sell personal information. We share details only with service providers (e.g. freight forwarders, customs brokers) strictly to fulfil your trade request.",
+    "privacy.sharing.body":
+      "We do not sell personal information. We share details only with service providers (e.g. freight forwarders, customs brokers) strictly to fulfil your trade request.",
     "privacy.contact.title": "Contact",
     "privacy.contact.body": "Questions about this policy:",
     "terms.eyebrow": "Legal",
@@ -26,13 +30,17 @@ export const legal: Bundle = {
     "terms.updated": "Last updated: June 2026",
     "terms.intro": "By using the Goodarzi Trading website you agree to the following terms.",
     "terms.use.title": "Use of the website",
-    "terms.use.body": "The content on this site is for general information only. HS code references and knowledge-center materials are provided as guidance and do not constitute legal or customs advice.",
+    "terms.use.body":
+      "The content on this site is for general information only. HS code references and knowledge-center materials are provided as guidance and do not constitute legal or customs advice.",
     "terms.quotes.title": "Quotes & contracts",
-    "terms.quotes.body": "Quotes issued by Goodarzi Trading are commercial proposals and are not binding until confirmed in writing through a signed contract or proforma invoice.",
+    "terms.quotes.body":
+      "Quotes issued by Goodarzi Trading are commercial proposals and are not binding until confirmed in writing through a signed contract or proforma invoice.",
     "terms.liability.title": "Liability",
-    "terms.liability.body": "Goodarzi Trading is not liable for losses arising from reliance on the general information published on this website. Trade engagements are governed by their underlying contracts.",
+    "terms.liability.body":
+      "Goodarzi Trading is not liable for losses arising from reliance on the general information published on this website. Trade engagements are governed by their underlying contracts.",
     "terms.law.title": "Governing law",
-    "terms.law.body": "These terms are governed by the laws of the Islamic Republic of Iran. Disputes shall be resolved in the competent courts of Tehran.",
+    "terms.law.body":
+      "These terms are governed by the laws of the Islamic Republic of Iran. Disputes shall be resolved in the competent courts of Tehran.",
   },
   fa: {
     "footer.about_line1": "واردات و صادرات بین‌المللی، مشاوره گمرکی و لجستیک جهانی.",
@@ -45,13 +53,17 @@ export const legal: Bundle = {
     "privacy.eyebrow": "قوانین",
     "privacy.title": "حریم خصوصی",
     "privacy.updated": "آخرین به‌روزرسانی: خرداد ۱۴۰۵",
-    "privacy.intro": "این صفحه توسط بازرگانی گودرزی برای توضیح نحوه جمع‌آوری و مدیریت اطلاعات از طریق وب‌سایت ما نگهداری می‌شود.",
+    "privacy.intro":
+      "این صفحه توسط بازرگانی گودرزی برای توضیح نحوه جمع‌آوری و مدیریت اطلاعات از طریق وب‌سایت ما نگهداری می‌شود.",
     "privacy.collect.title": "اطلاعاتی که جمع‌آوری می‌کنیم",
-    "privacy.collect.body": "هنگامی که با ما تماس می‌گیرید یا درخواست قیمت ارسال می‌کنید، جزئیاتی که ارائه می‌دهید — نام، شرکت، اطلاعات تماس و جزئیات تجاری مرتبط با استعلام شما — جمع‌آوری می‌شود.",
+    "privacy.collect.body":
+      "هنگامی که با ما تماس می‌گیرید یا درخواست قیمت ارسال می‌کنید، جزئیاتی که ارائه می‌دهید — نام، شرکت، اطلاعات تماس و جزئیات تجاری مرتبط با استعلام شما — جمع‌آوری می‌شود.",
     "privacy.use.title": "نحوه استفاده از اطلاعات",
-    "privacy.use.body": "اطلاعات ارسالی صرفاً برای پاسخ به استعلام شما، تهیه قیمت‌ها و هماهنگی خدمات تجاری از طرف شما استفاده می‌شود.",
+    "privacy.use.body":
+      "اطلاعات ارسالی صرفاً برای پاسخ به استعلام شما، تهیه قیمت‌ها و هماهنگی خدمات تجاری از طرف شما استفاده می‌شود.",
     "privacy.sharing.title": "اشتراک‌گذاری",
-    "privacy.sharing.body": "ما اطلاعات شخصی را نمی‌فروشیم. جزئیات را فقط با ارائه‌دهندگان خدمات (مانند شرکت‌های حمل‌ونقل، کارگزاران گمرکی) و صرفاً برای انجام درخواست تجاری شما به اشتراک می‌گذاریم.",
+    "privacy.sharing.body":
+      "ما اطلاعات شخصی را نمی‌فروشیم. جزئیات را فقط با ارائه‌دهندگان خدمات (مانند شرکت‌های حمل‌ونقل، کارگزاران گمرکی) و صرفاً برای انجام درخواست تجاری شما به اشتراک می‌گذاریم.",
     "privacy.contact.title": "تماس",
     "privacy.contact.body": "سوالات درباره این سیاست:",
     "terms.eyebrow": "قوانین",
@@ -59,16 +71,21 @@ export const legal: Bundle = {
     "terms.updated": "آخرین به‌روزرسانی: خرداد ۱۴۰۵",
     "terms.intro": "با استفاده از وب‌سایت بازرگانی گودرزی، شما با شرایط زیر موافقت می‌کنید.",
     "terms.use.title": "استفاده از وب‌سایت",
-    "terms.use.body": "محتوای این سایت صرفاً جهت اطلاع‌رسانی عمومی است. مراجع کدهای تعرفه و مطالب مرکز دانش به‌عنوان راهنما ارائه می‌شوند و به‌منزله مشاوره حقوقی یا گمرکی نیستند.",
+    "terms.use.body":
+      "محتوای این سایت صرفاً جهت اطلاع‌رسانی عمومی است. مراجع کدهای تعرفه و مطالب مرکز دانش به‌عنوان راهنما ارائه می‌شوند و به‌منزله مشاوره حقوقی یا گمرکی نیستند.",
     "terms.quotes.title": "قیمت‌ها و قراردادها",
-    "terms.quotes.body": "قیمت‌های ارائه‌شده توسط بازرگانی گودرزی پیشنهادهای تجاری هستند و تا زمان تأیید کتبی از طریق قرارداد امضاشده یا پیش‌فاکتور، الزام‌آور نمی‌باشند.",
+    "terms.quotes.body":
+      "قیمت‌های ارائه‌شده توسط بازرگانی گودرزی پیشنهادهای تجاری هستند و تا زمان تأیید کتبی از طریق قرارداد امضاشده یا پیش‌فاکتور، الزام‌آور نمی‌باشند.",
     "terms.liability.title": "مسئولیت",
-    "terms.liability.body": "بازرگانی گودرزی مسئول خسارات ناشی از اتکا به اطلاعات عمومی منتشرشده در این وب‌سایت نیست. تعهدات تجاری تابع قراردادهای زیربنایی آن‌ها است.",
+    "terms.liability.body":
+      "بازرگانی گودرزی مسئول خسارات ناشی از اتکا به اطلاعات عمومی منتشرشده در این وب‌سایت نیست. تعهدات تجاری تابع قراردادهای زیربنایی آن‌ها است.",
     "terms.law.title": "قانون حاکم",
-    "terms.law.body": "این شرایط تابع قوانین جمهوری اسلامی ایران است. اختلافات در دادگاه‌های صالح تهران حل و فصل خواهد شد.",
+    "terms.law.body":
+      "این شرایط تابع قوانین جمهوری اسلامی ایران است. اختلافات در دادگاه‌های صالح تهران حل و فصل خواهد شد.",
   },
   ar: {
-    "footer.about_line1": "الاستيراد والتصدير الدولي، الاستشارات الجمركية، والخدمات اللوجستية العالمية.",
+    "footer.about_line1":
+      "الاستيراد والتصدير الدولي، الاستشارات الجمركية، والخدمات اللوجستية العالمية.",
     "footer.about_line2": "عضو فعّال في غرفة تجارة طهران و",
     "footer.about_line3": "الممثل التجاري لمنتجات بدرا في إيران.",
     "footer.tradeTools": "أدوات تجارية",
@@ -78,13 +95,17 @@ export const legal: Bundle = {
     "privacy.eyebrow": "قانوني",
     "privacy.title": "سياسة الخصوصية",
     "privacy.updated": "آخر تحديث: يونيو ٢٠٢٦",
-    "privacy.intro": "يتم الاحتفاظ بهذه الصفحة من قبل غودرزي للتجارة لتوضيح كيفية جمع ومعالجة المعلومات عبر موقعنا الإلكتروني.",
+    "privacy.intro":
+      "يتم الاحتفاظ بهذه الصفحة من قبل غودرزي للتجارة لتوضيح كيفية جمع ومعالجة المعلومات عبر موقعنا الإلكتروني.",
     "privacy.collect.title": "المعلومات التي نجمعها",
-    "privacy.collect.body": "عند تواصلكم معنا أو إرسال طلب عرض سعر، نقوم بجمع التفاصيل التي تقدمونها — الاسم، الشركة، بيانات الاتصال، والتفاصيل التجارية ذات الصلة باستفساركم.",
+    "privacy.collect.body":
+      "عند تواصلكم معنا أو إرسال طلب عرض سعر، نقوم بجمع التفاصيل التي تقدمونها — الاسم، الشركة، بيانات الاتصال، والتفاصيل التجارية ذات الصلة باستفساركم.",
     "privacy.use.title": "كيفية استخدامها",
-    "privacy.use.body": "تُستخدم المعلومات المقدَّمة فقط للرد على استفساركم، وإعداد عروض الأسعار، وتنسيق الخدمات التجارية نيابة عنكم.",
+    "privacy.use.body":
+      "تُستخدم المعلومات المقدَّمة فقط للرد على استفساركم، وإعداد عروض الأسعار، وتنسيق الخدمات التجارية نيابة عنكم.",
     "privacy.sharing.title": "المشاركة",
-    "privacy.sharing.body": "نحن لا نبيع المعلومات الشخصية. نشارك التفاصيل فقط مع مزودي الخدمات (مثل وكلاء الشحن والمخلصين الجمركيين) لغرض تنفيذ طلبكم التجاري حصراً.",
+    "privacy.sharing.body":
+      "نحن لا نبيع المعلومات الشخصية. نشارك التفاصيل فقط مع مزودي الخدمات (مثل وكلاء الشحن والمخلصين الجمركيين) لغرض تنفيذ طلبكم التجاري حصراً.",
     "privacy.contact.title": "التواصل",
     "privacy.contact.body": "للاستفسارات حول هذه السياسة:",
     "terms.eyebrow": "قانوني",
@@ -92,12 +113,16 @@ export const legal: Bundle = {
     "terms.updated": "آخر تحديث: يونيو ٢٠٢٦",
     "terms.intro": "باستخدامكم موقع غودرزي للتجارة، فإنكم توافقون على الشروط التالية.",
     "terms.use.title": "استخدام الموقع",
-    "terms.use.body": "المحتوى الموجود على هذا الموقع لأغراض إعلامية عامة فقط. مراجع رموز التعرفة ومواد مركز المعرفة تُقدَّم كإرشادات ولا تشكل استشارة قانونية أو جمركية.",
+    "terms.use.body":
+      "المحتوى الموجود على هذا الموقع لأغراض إعلامية عامة فقط. مراجع رموز التعرفة ومواد مركز المعرفة تُقدَّم كإرشادات ولا تشكل استشارة قانونية أو جمركية.",
     "terms.quotes.title": "عروض الأسعار والعقود",
-    "terms.quotes.body": "عروض الأسعار الصادرة عن غودرزي للتجارة هي مقترحات تجارية وليست ملزمة إلا بعد التأكيد كتابياً من خلال عقد موقّع أو فاتورة أولية.",
+    "terms.quotes.body":
+      "عروض الأسعار الصادرة عن غودرزي للتجارة هي مقترحات تجارية وليست ملزمة إلا بعد التأكيد كتابياً من خلال عقد موقّع أو فاتورة أولية.",
     "terms.liability.title": "المسؤولية",
-    "terms.liability.body": "لا تتحمل غودرزي للتجارة مسؤولية أي خسائر ناتجة عن الاعتماد على المعلومات العامة المنشورة على هذا الموقع. تخضع الالتزامات التجارية لعقودها الأساسية.",
+    "terms.liability.body":
+      "لا تتحمل غودرزي للتجارة مسؤولية أي خسائر ناتجة عن الاعتماد على المعلومات العامة المنشورة على هذا الموقع. تخضع الالتزامات التجارية لعقودها الأساسية.",
     "terms.law.title": "القانون الحاكم",
-    "terms.law.body": "تخضع هذه الشروط لقوانين جمهورية إيران الإسلامية. تُحل النزاعات أمام المحاكم المختصة في طهران.",
+    "terms.law.body":
+      "تخضع هذه الشروط لقوانين جمهورية إيران الإسلامية. تُحل النزاعات أمام المحاكم المختصة في طهران.",
   },
 };

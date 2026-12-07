@@ -65,7 +65,10 @@ export const EXPORT_PRODUCTS: ExportProduct[] = [
     moq: "1 kg",
     specifications: [
       ["HS code", "0910.20"],
-      ["Quality testing", "ISO 3632 analysis on request; any category depends on the lot's laboratory results"],
+      [
+        "Quality testing",
+        "ISO 3632 analysis on request; any category depends on the lot's laboratory results",
+      ],
       ["Grades", "Sargol, Negin, Super Negin, Pushal"],
       ["Origin", "Khorasan, Iran"],
       ["Minimum order", "1 kg"],
@@ -277,10 +280,22 @@ export const EXPORT_PRODUCTS: ExportProduct[] = [
     ],
     shipping: COMMON_SHIPPING,
     faqs: [
-      { q: "What is the HS code for shelled Mamra almonds?", a: "The listed HS code for shelled Mamra almond kernels is 0802.12." },
-      { q: "Which Mamra almond grades are available?", a: "Grade A whole kernels and Grade B broken kernels are available, subject to lot availability and agreed specification." },
-      { q: "What is the minimum order quantity?", a: "The published minimum order is 1 metric tonne." },
-      { q: "Which export documents are available?", a: "The listed documents are a health certificate, aflatoxin-free certificate, certificate of origin and phytosanitary certificate." },
+      {
+        q: "What is the HS code for shelled Mamra almonds?",
+        a: "The listed HS code for shelled Mamra almond kernels is 0802.12.",
+      },
+      {
+        q: "Which Mamra almond grades are available?",
+        a: "Grade A whole kernels and Grade B broken kernels are available, subject to lot availability and agreed specification.",
+      },
+      {
+        q: "What is the minimum order quantity?",
+        a: "The published minimum order is 1 metric tonne.",
+      },
+      {
+        q: "Which export documents are available?",
+        a: "The listed documents are a health certificate, aflatoxin-free certificate, certificate of origin and phytosanitary certificate.",
+      },
     ],
   },
 ];

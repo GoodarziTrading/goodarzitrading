@@ -27,7 +27,10 @@ export const Route = createFileRoute("/knowledge/$category")({
       meta: [
         { title: `${title} — International Trade Knowledge Center | Goodarzi Trading` },
         { name: "description", content: desc },
-        { name: "keywords", content: `${title}, international trade law, conventions, import export Iran, goodarzi trading, تجارت بین الملل, کنوانسیون بازرگانی` },
+        {
+          name: "keywords",
+          content: `${title}, international trade law, conventions, import export Iran, goodarzi trading, تجارت بین الملل, کنوانسیون بازرگانی`,
+        },
         { property: "og:type", content: "article" },
         { property: "og:title", content: `${title} — Trade Knowledge Center` },
         { property: "og:description", content: desc },
@@ -49,9 +52,33 @@ function CategoryPage() {
   const Chevron = dir === "rtl" ? ChevronLeft : ChevronRight;
 
   const label = {
-    en: { back: "Knowledge Center", instruments: "Instruments", priority: "Related instruments", contracts: "Model contracts", articles: "Short version — articles", standardNote: "Standard Version", view: "View" },
-    fa: { back: "مرکز دانش", instruments: "اسناد", priority: "اسناد مرتبط", contracts: "قراردادهای نمونه", articles: "نسخه کوتاه — مواد", standardNote: "نسخه استاندارد", view: "مشاهده" },
-    ar: { back: "مركز المعرفة", instruments: "الصكوك", priority: "الصكوك ذات الصلة", contracts: "العقود النموذجية", articles: "النسخة القصيرة — المواد", standardNote: "النسخة القياسية", view: "عرض" },
+    en: {
+      back: "Knowledge Center",
+      instruments: "Instruments",
+      priority: "Related instruments",
+      contracts: "Model contracts",
+      articles: "Short version — articles",
+      standardNote: "Standard Version",
+      view: "View",
+    },
+    fa: {
+      back: "مرکز دانش",
+      instruments: "اسناد",
+      priority: "اسناد مرتبط",
+      contracts: "قراردادهای نمونه",
+      articles: "نسخه کوتاه — مواد",
+      standardNote: "نسخه استاندارد",
+      view: "مشاهده",
+    },
+    ar: {
+      back: "مركز المعرفة",
+      instruments: "الصكوك",
+      priority: "الصكوك ذات الصلة",
+      contracts: "العقود النموذجية",
+      articles: "النسخة القصيرة — المواد",
+      standardNote: "النسخة القياسية",
+      view: "عرض",
+    },
   }[lang];
 
   const isIncoterms = cat.slug === "incoterms";
@@ -68,7 +95,9 @@ function CategoryPage() {
               {label.back}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[color:var(--navy-deep)]">{localized(cat.title, lang).value}</span>
+            <span className="text-[color:var(--navy-deep)]">
+              {localized(cat.title, lang).value}
+            </span>
           </nav>
 
           {isIncoterms && (
@@ -81,7 +110,9 @@ function CategoryPage() {
                   className="group flex items-center justify-between rounded-sm border border-border bg-card p-4 transition-shadow hover:shadow-[var(--shadow-card)]"
                 >
                   <span>
-                    <span className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{r.code}</span>
+                    <span className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">
+                      {r.code}
+                    </span>
                     <span className="ms-2 text-sm text-muted-foreground">{r.officialName}</span>
                     <span className="block text-xs text-muted-foreground">{r.transport}</span>
                   </span>
@@ -103,7 +134,9 @@ function CategoryPage() {
                   {m.chapter === 3 && (
                     <div className="mt-4 space-y-3 border-t border-border pt-4">
                       <div>
-                        <h3 className="text-sm font-semibold text-[color:var(--navy)]">{label.articles}</h3>
+                        <h3 className="text-sm font-semibold text-[color:var(--navy)]">
+                          {label.articles}
+                        </h3>
                         <ol className="mt-2 grid gap-1 text-sm text-muted-foreground sm:grid-cols-2">
                           {kc.internationalSaleOfGoodsShortVersionArticles.map((a) => (
                             <li key={a}>{a}</li>
@@ -119,7 +152,9 @@ function CategoryPage() {
 
           {entries.length > 0 && (
             <>
-              <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)]">{label.instruments}</h2>
+              <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)]">
+                {label.instruments}
+              </h2>
               <div className="mt-5 grid gap-3">
                 {entries.map((e) => {
                   const sum = localized(e.summary, lang);
@@ -161,7 +196,11 @@ function CategoryPage() {
                 {priority.map((p) => (
                   <li key={p.name} className="rounded-sm border border-border bg-card p-4">
                     <span className="block font-medium text-[color:var(--navy-deep)]">
-                      {lang === "fa" ? (p.nameFa ?? p.name) : lang === "ar" ? (p.nameAr ?? p.name) : p.name}
+                      {lang === "fa"
+                        ? (p.nameFa ?? p.name)
+                        : lang === "ar"
+                          ? (p.nameAr ?? p.name)
+                          : p.name}
                     </span>
                     {p.classification && (
                       <span className="text-xs text-muted-foreground">{p.classification}</span>

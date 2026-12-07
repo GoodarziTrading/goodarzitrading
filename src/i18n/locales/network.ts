@@ -41,7 +41,8 @@ export const network: Bundle = {
     regionEuName: "European Union",
     regionEuCountries: "Germany · France · Spain · Italy · Netherlands · Poland",
     regionEurasiaName: "Eurasia & CIS",
-    regionEurasiaCountries: "Russia · Armenia · Azerbaijan · Kazakhstan · Uzbekistan · Turkmenistan",
+    regionEurasiaCountries:
+      "Russia · Armenia · Azerbaijan · Kazakhstan · Uzbekistan · Turkmenistan",
     regionApacName: "Asia-Pacific",
     regionApacCountries: "China · India · Malaysia · Indonesia · Japan · South Korea",
     regionAfricaName: "Africa",
@@ -161,8 +162,7 @@ export const network: Bundle = {
 
     joinEyebrow: "انضم إلى الشبكة",
     joinTitle: "هل أنت تاجر أو مستورد أو عضو في غرفة تجارية؟",
-    joinDesc:
-      "عرّفنا بشركتك والأسواق التي تخدمها. سنرد باقتراح شراكة خلال يوم عمل واحد.",
+    joinDesc: "عرّفنا بشركتك والأسواق التي تخدمها. سنرد باقتراح شراكة خلال يوم عمل واحد.",
     joinSendInquiry: "إرسال طلب شراكة",
     joinContact: "تواصل معنا مباشرة",
   },

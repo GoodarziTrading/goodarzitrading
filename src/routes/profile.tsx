@@ -8,10 +8,21 @@ export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
       { title: "Company Profile — Goodarzi Trading" },
-      { name: "keywords", content: "company profile, پروفایل شرکت, credentials, certificates, گواهینامه ها, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran" },
-      { name: "description", content: "Goodarzi Trading company profile: history, experience, countries, industries, certifications and achievements." },
+      {
+        name: "keywords",
+        content:
+          "company profile, پروفایل شرکت, credentials, certificates, گواهینامه ها, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran",
+      },
+      {
+        name: "description",
+        content:
+          "Goodarzi Trading company profile: history, experience, countries, industries, certifications and achievements.",
+      },
       { property: "og:title", content: "Company Profile — Goodarzi Trading" },
-      { property: "og:description", content: "An overview of our experience and global trade footprint." },
+      {
+        property: "og:description",
+        content: "An overview of our experience and global trade footprint.",
+      },
       { property: "og:url", content: `${getSiteIdentity().origin}/profile` },
     ],
     links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/profile` }],
@@ -79,22 +90,35 @@ function Profile() {
       <PageHero
         eyebrow={t("profile.hero.eyebrow", "Company Profile")}
         title={t("profile.hero.title", "Goodarzi Trading at a glance.")}
-        description={t("profile.hero.description", "History, experience, and the global footprint of an established Iranian trading house.")}
+        description={t(
+          "profile.hero.description",
+          "History, experience, and the global footprint of an established Iranian trading house.",
+        )}
       />
       <section className="py-24">
         <div className="container-x grid gap-12 lg:grid-cols-2">
           <div>
             <span className="eyebrow">{t("profile.history.eyebrow", "History")}</span>
-            <h2 className="mt-3 font-display text-3xl text-[color:var(--navy-deep)]">{t("profile.history.title", "Two decades of international trade")}</h2>
+            <h2 className="mt-3 font-display text-3xl text-[color:var(--navy-deep)]">
+              {t("profile.history.title", "Two decades of international trade")}
+            </h2>
             <p className="mt-4 text-[color:var(--navy)] leading-relaxed">
-              {t("profile.history.desc", "Goodarzi Trading was founded by Mr. Mehdi Goodarzi to bridge Iranian businesses with global suppliers and markets. Over the years the company has become a recognised name in Tehran's trade community and built deep relationships across the Middle East, Europe, Asia and beyond.")}
+              {t(
+                "profile.history.desc",
+                "Goodarzi Trading was founded by Mr. Mehdi Goodarzi to bridge Iranian businesses with global suppliers and markets. Over the years the company has become a recognised name in Tehran's trade community and built deep relationships across the Middle East, Europe, Asia and beyond.",
+              )}
             </p>
           </div>
           <div>
             <span className="eyebrow">{t("profile.experience.eyebrow", "Experience")}</span>
-            <h2 className="mt-3 font-display text-3xl text-[color:var(--navy-deep)]">{t("profile.experience.title", "A track record of complex shipments")}</h2>
+            <h2 className="mt-3 font-display text-3xl text-[color:var(--navy-deep)]">
+              {t("profile.experience.title", "A track record of complex shipments")}
+            </h2>
             <p className="mt-4 text-[color:var(--navy)] leading-relaxed">
-              {t("profile.experience.desc", "From industrial machinery and consumer electronics to agricultural commodities and specialty products like saffron, our team has executed thousands of shipments under every major Incoterm and payment instrument.")}
+              {t(
+                "profile.experience.desc",
+                "From industrial machinery and consumer electronics to agricultural commodities and specialty products like saffron, our team has executed thousands of shipments under every major Incoterm and payment instrument.",
+              )}
             </p>
           </div>
         </div>
@@ -107,7 +131,9 @@ function Profile() {
               <Icon className="h-7 w-7 text-[color:var(--gold)]" />
               <h3 className="mt-4 font-display text-lg text-[color:var(--navy-deep)]">{title}</h3>
               <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
-                {items.map((i) => <li key={i}>• {i}</li>)}
+                {items.map((i) => (
+                  <li key={i}>• {i}</li>
+                ))}
               </ul>
             </div>
           ))}
