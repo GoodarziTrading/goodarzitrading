@@ -67,10 +67,30 @@
   --input: oklch(0.94 0.01 260);
   --ring: var(--gold);
 
-  --gradient-hero: linear-gradient(135deg, oklch(0.18 0.06 260 / 0.92), oklch(0.27 0.08 260 / 0.78));
+  --gradient-hero: linear-gradient(
+    135deg,
+    oklch(0.18 0.06 260 / 0.92),
+    oklch(0.27 0.08 260 / 0.78)
+  );
   --gradient-gold: linear-gradient(135deg, var(--gold), var(--gold-soft));
   --shadow-elegant: 0 20px 60px -20px oklch(0.18 0.06 260 / 0.35);
   --shadow-card: 0 4px 20px -8px oklch(0.18 0.06 260 / 0.15);
+}
+
+[lang="zh-Hans"],
+[lang="zh-Hans"] h1,
+[lang="zh-Hans"] h2,
+[lang="zh-Hans"] h3,
+[lang="zh-Hans"] h4 {
+  font-family: "Noto Sans SC", sans-serif;
+}
+
+[lang="ja"],
+[lang="ja"] h1,
+[lang="ja"] h2,
+[lang="ja"] h3,
+[lang="ja"] h4 {
+  font-family: "Noto Sans JP", sans-serif;
 }
 
 @layer base {
@@ -86,7 +106,10 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.01em;
   }
