@@ -127,21 +127,12 @@ export const Route = createFileRoute("/export-products/")({
             item: {
               "@type": "Product",
               name: PRODUCT_SCHEMA[p.slug]?.name ?? p.slug,
+              url: `${getSiteIdentity().origin}/export-products/${p.slug}`,
               description: PRODUCT_SCHEMA[p.slug]?.description,
               image: `${getSiteIdentity().origin}${p.image}`,
               category: `HS ${p.hs}`,
               brand: { "@type": "Organization", name: "Goodarzi Trading" },
               countryOfOrigin: "IR",
-              offers: {
-                "@type": "AggregateOffer",
-                priceCurrency: "USD",
-                availability: "https://schema.org/InStock",
-                seller: {
-                  "@type": "Organization",
-                  name: "Goodarzi Trading",
-                  url: getSiteIdentity().origin,
-                },
-              },
             },
           })),
         }),

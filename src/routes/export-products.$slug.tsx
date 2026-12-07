@@ -92,16 +92,6 @@ export const Route = createFileRoute("/export-products/$slug")({
                 name,
                 value,
               })),
-            ...(d
-              ? {}
-              : {
-                  offers: {
-                    "@type": "AggregateOffer",
-                    priceCurrency: "USD",
-                    availability: "https://schema.org/InStock",
-                    seller: { "@type": "Organization", name: "Goodarzi Trading", url: SITE_URL },
-                  },
-                }),
           }),
         },
         {

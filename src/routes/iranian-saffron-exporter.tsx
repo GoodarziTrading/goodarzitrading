@@ -87,6 +87,8 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
         { property: "og:type", content: "website" },
         { property: "og:url", content: URL },
         { property: "og:image", content: IMAGE },
+        { name: "twitter:title", content: TITLE },
+        { name: "twitter:description", content: DESCRIPTION },
         { name: "twitter:image", content: IMAGE },
       ],
       links: [{ rel: "canonical", href: URL }, ...SAFFRON_HREFLANG(SITE_URL)],
@@ -117,12 +119,6 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
               },
               { "@type": "PropertyValue", name: "Minimum order", value: "1 kg" },
             ],
-            offers: {
-              "@type": "AggregateOffer",
-              priceCurrency: "USD",
-              availability: "https://schema.org/InStock",
-              seller: { "@type": "Organization", name: "Goodarzi Trading", url: SITE_URL },
-            },
           }),
         },
         {
