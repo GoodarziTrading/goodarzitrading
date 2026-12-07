@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 import { LegalDisclaimer } from "@/components/knowledge/LegalDisclaimer";
 import {
@@ -17,9 +18,10 @@ export const Route = createFileRoute("/knowledge/$category")({
     if (!cat) throw notFound();
     return { slug: cat.slug, title: cat.title.en };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, matches, match }) => {
+    if (matches.at(-1)?.routeId !== match.routeId) return {};
     const title = loaderData?.title ?? "Knowledge";
-    const url = `https://www.goodarzitrading.ir/knowledge/${loaderData?.slug ?? ""}`;
+    const url = `${getSiteIdentity().origin}/knowledge/${loaderData?.slug ?? ""}`;
     const desc = `${title} — conventions, uniform rules and model contracts used in international trade, with official sources. Reference library by Goodarzi Trading, Tehran.`;
     return {
       meta: [
@@ -175,7 +177,7 @@ function CategoryPage() {
           </div>
 
           <a
-            href="https://www.goodarzitrading.ir"
+            href="/"
             className="mt-6 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-[color:var(--navy)]"
           >
             GoodarziTrading <ExternalLink className="h-3 w-3" />

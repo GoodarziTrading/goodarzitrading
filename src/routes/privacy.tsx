@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { useT } from "@/i18n/useI18n";
+import { getSiteIdentity } from "@/lib/site-identity";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -8,15 +9,16 @@ export const Route = createFileRoute("/privacy")({
       { title: "Privacy Policy — Goodarzi Trading" },
       { name: "keywords", content: "privacy policy, حریم خصوصی, سیاست حفظ اطلاعات, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran" },
       { name: "description", content: "How Goodarzi Trading collects, uses and protects information submitted through our website and trade services." },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/privacy" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/privacy` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/privacy" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/privacy` }],
   }),
   component: Privacy,
 });
 
 function Privacy() {
   const t = useT();
+  const { email } = getSiteIdentity();
   return (
     <>
       <PageHero eyebrow={t("legal.privacy.eyebrow", "Legal")} title={t("legal.privacy.title", "Privacy Policy")} />
@@ -31,7 +33,7 @@ function Privacy() {
           <h2 className="font-display text-2xl text-[color:var(--navy-deep)]">{t("legal.privacy.sharing.title", "Sharing")}</h2>
           <p>{t("legal.privacy.sharing.body", "We do not sell personal information. We share details only with service providers (e.g. freight forwarders, customs brokers) strictly to fulfil your trade request.")}</p>
           <h2 className="font-display text-2xl text-[color:var(--navy-deep)]">{t("legal.privacy.contact.title", "Contact")}</h2>
-          <p>{t("legal.privacy.contact.body", "Questions about this policy:")} <a className="text-[color:var(--gold)]" href="mailto:info@goodarzitrading.ir">info@goodarzitrading.ir</a>.</p>
+          <p>{t("legal.privacy.contact.body", "Questions about this policy:")} <a className="text-[color:var(--gold)]" href={`mailto:${email}`}>{email}</a>.</p>
         </div>
       </section>
     </>

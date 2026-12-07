@@ -4,9 +4,7 @@ import { kc } from "@/data/knowledge-center";
 import { EXPORT_PRODUCTS } from "@/data/export-products";
 import { BUYER_GUIDES } from "@/data/buyer-guides";
 import { TARGET_MARKETS } from "@/data/target-markets";
-
-
-const BASE_URL = "https://www.goodarzitrading.ir";
+import { identityForHost } from "@/lib/site-identity";
 
 interface SitemapEntry {
   path: string;
@@ -17,7 +15,8 @@ interface SitemapEntry {
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
+        const BASE_URL = identityForHost(new URL(request.url).hostname).origin;
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 import { Award, Globe2, Factory, Trophy } from "lucide-react";
 import { useT } from "@/i18n/useI18n";
@@ -11,9 +12,9 @@ export const Route = createFileRoute("/profile")({
       { name: "description", content: "Goodarzi Trading company profile: history, experience, countries, industries, certifications and achievements." },
       { property: "og:title", content: "Company Profile — Goodarzi Trading" },
       { property: "og:description", content: "An overview of our experience and global trade footprint." },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/profile" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/profile` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/profile" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/profile` }],
   }),
   component: Profile,
 });

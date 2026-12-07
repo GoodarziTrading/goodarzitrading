@@ -5,9 +5,9 @@ import { z } from "zod";
 import { CheckCircle2, Send } from "lucide-react";
 import { useT } from "@/i18n/useI18n";
 import { sendToWhatsApp } from "@/lib/whatsapp";
+import { getSiteIdentity } from "@/lib/site-identity";
 
 const WHATSAPP = "989191238554";
-const EMAIL = "info@goodarzitrading.ir";
 
 export const Route = createFileRoute("/inquiry")({
   head: () => ({
@@ -30,9 +30,9 @@ export const Route = createFileRoute("/inquiry")({
           "Dedicated inquiry form for international importers, distributors and chamber-of-commerce members buying from Iran.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/inquiry" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/inquiry` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/inquiry" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/inquiry` }],
   }),
   component: InquiryPage,
 });
@@ -42,6 +42,7 @@ const INCOTERMS = ["FOB", "CIF", "CFR", "EXW", "DAP", "DDP", "OTHER"] as const;
 
 function InquiryPage() {
   const t = useT();
+  const EMAIL = getSiteIdentity().email;
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
 

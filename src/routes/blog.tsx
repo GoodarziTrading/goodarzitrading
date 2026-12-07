@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 
 export const Route = createFileRoute("/blog")({
@@ -9,9 +10,9 @@ export const Route = createFileRoute("/blog")({
       { name: "description", content: "Trade news, import/export guides, customs updates and market analysis from Goodarzi Trading." },
       { property: "og:title", content: "Insights & News — Goodarzi Trading" },
       { property: "og:description", content: "Global trade insights and Iranian market intelligence." },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/blog" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/blog` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/blog" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/blog` }],
   }),
   component: Blog,
 });

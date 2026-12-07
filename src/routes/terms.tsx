@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 import { useT } from "@/i18n/useI18n";
 
@@ -8,9 +9,9 @@ export const Route = createFileRoute("/terms")({
       { title: "Terms & Conditions — Goodarzi Trading" },
       { name: "keywords", content: "terms of service, شرایط استفاده, قوانین سایت, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran" },
       { name: "description", content: "Terms governing the use of the Goodarzi Trading website and inquiries." },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/terms" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/terms` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/terms" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/terms` }],
   }),
   component: Terms,
 });

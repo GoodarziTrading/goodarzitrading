@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 import { Globe2, Handshake, Building2, Users, ArrowRight } from "lucide-react";
 import { useI18n } from "@/i18n/useI18n";
@@ -35,9 +36,9 @@ export const Route = createFileRoute("/trade-network")({
           "Tehran-based trading house serving importers, established trading companies, chamber members and authorized representatives with defined buyer requirements worldwide.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/trade-network" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/trade-network` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/trade-network" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/trade-network` }],
   }),
   component: TradeNetworkPage,
 });

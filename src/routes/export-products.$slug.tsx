@@ -1,10 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Download, ExternalLink, FileText, MessageCircle, Package, Ship } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { EXPORT_PRODUCTS, SITE_URL, getExportProduct } from "@/data/export-products";
+import { EXPORT_PRODUCTS, getExportProduct } from "@/data/export-products";
 import { whatsappLink } from "@/lib/whatsapp";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { DETAIL_DOCS_NOTE, getProductDetail } from "@/data/product-details";
-import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
+import { SAFFRON_LOCALES } from "@/data/saffron-locales";
 
 function detailHs(slug: string, fallback: string) {
   const d = getProductDetail(slug);
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/export-products/$slug")({
   },
   head: ({ params, loaderData }) => {
     const product = loaderData?.product;
+    const SITE_URL = getSiteIdentity().origin;
     const url = `${SITE_URL}/export-products/${params.slug}`;
     if (!product) {
       return {
@@ -65,7 +67,7 @@ export const Route = createFileRoute("/export-products/$slug")({
         { name: "twitter:description", content: description },
         { name: "twitter:image", content: image },
       ],
-      links: [{ rel: "canonical", href: url }, ...(isSaffron ? SAFFRON_HREFLANG(SITE_URL) : [])],
+      links: [{ rel: "canonical", href: url }],
       scripts: [
         {
           type: "application/ld+json",
