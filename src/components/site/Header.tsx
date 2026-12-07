@@ -24,10 +24,10 @@ export function Header() {
   const { t, dir } = useI18n();
   return (
     <header dir={dir} className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-md">
-      <div className="container-x flex h-24 items-center justify-between md:h-28">
+      <div className="container-x flex h-24 items-center justify-between gap-3 md:h-28">
         <Link
           to="/"
-          className="flex items-center gap-3"
+          className="flex shrink-0 items-center gap-3"
           onClick={() => setOpen(false)}
           aria-label={t("common.nav.home_aria")}
         >
@@ -43,7 +43,7 @@ export function Header() {
 
         </Link>
 
-        <nav className="hidden items-center gap-6 xl:flex">
+        <nav className="hidden items-center gap-2 2xl:flex">
           {navItems.map((i) => (
             <Link
               key={i.to}
@@ -57,7 +57,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 xl:flex">
+        <div className="hidden items-center gap-3 2xl:flex">
           <LanguageSwitcher />
           <a
             href="tel:+982144511076"
@@ -74,10 +74,11 @@ export function Header() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex items-center gap-2 2xl:hidden">
           <LanguageSwitcher compact />
           <button
             aria-label={t("common.nav.menu")}
+            aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -86,7 +87,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background xl:hidden">
+        <div className="border-t border-border bg-background 2xl:hidden">
           <div className="container-x flex flex-col gap-1 py-4">
             {navItems.map((i) => (
               <Link

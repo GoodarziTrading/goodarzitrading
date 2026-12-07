@@ -8,7 +8,7 @@ import { HomeVideo } from "@/components/site/HomeVideo";
 import { useT } from "@/i18n/LanguageProvider";
 import { whatsappLink } from "@/lib/whatsapp";
 import { getSiteIdentity } from "@/lib/site-identity";
-const heroPort = "/hero-port-containers.jpg";
+const heroPort = "/hero-port-containers.webp";
 const membershipCert = { url: "/certificate-of-membership.jpg" };
 const brandCert = { url: "/brand-registration-certificate.jpg" };
 const logoAsset = { url: "/goodarzi-trading-logo.png" };
@@ -16,11 +16,11 @@ const logoAsset = { url: "/goodarzi-trading-logo.png" };
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Goodarzi Trading — Global Import & Export Solutions" },
-      { name: "keywords", content: "import export company Tehran, شرکت واردات صادرات, global trade Iran, freight forwarding, customs broker, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran" },
-      { name: "description", content: "International import, export, customs consulting and logistics from Tehran. Active member of Tehran Chamber of Commerce. Sales representative of Bedra products in Iran." },
-      { property: "og:title", content: "Goodarzi Trading — Global Import & Export Solutions" },
-      { property: "og:description", content: "Trusted international trade partner. Customs consulting, sourcing, freight, and trade documentation worldwide." },
+      { title: "Iranian Saffron Exporter & Trading Company | Goodarzi Trading" },
+      { name: "keywords", content: "import export company Tehran, شرکت واردات صادرات, global trade Iran, freight forwarding, customs broker, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran, Iranian saffron exporter, Iranian saffron supplier, saffron wholesale" },
+      { name: "description", content: "Goodarzi Trading supplies Iranian saffron and other export products to international buyers, with sourcing, customs and logistics support from Tehran." },
+      { property: "og:title", content: "Iranian Saffron Exporter & Trading Company | Goodarzi Trading" },
+      { property: "og:description", content: "Iranian saffron and other export products for international buyers, with sourcing, customs and logistics support from Tehran." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${getSiteIdentity().origin}/` },
     ],

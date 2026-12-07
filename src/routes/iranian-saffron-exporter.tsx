@@ -13,7 +13,7 @@ const DESCRIPTION =
 const GRADES = [
   {
     name: "Super Negin",
-    text: "The longest, thickest all-red stigmas with no yellow style attached. Selected for buyers who need the strongest colour and the most uniform appearance in the pack.",
+    text: "Long, thick all-red stigmas with no yellow style attached, selected for a uniform appearance. Colour strength is determined by testing the specific lot.",
   },
   {
     name: "Negin",
@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "What is Super Negin saffron?",
-    a: "Super Negin is the top Iranian saffron grade: long, thick, all-red stigmas with no yellow style attached, giving the most uniform appearance and the strongest colour of the commercial grades.",
+    a: "Super Negin is a commercial grade of long, thick, all-red stigmas with no yellow style attached. Appearance and measured colour strength depend on the particular lot and its laboratory results.",
   },
   {
     q: "How can I buy saffron from Iran?",
@@ -106,7 +106,7 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
             { "@type": "PropertyValue", name: "HS code", value: "0910.20" },
             { "@type": "PropertyValue", name: "Origin", value: "Khorasan, Iran" },
             { "@type": "PropertyValue", name: "Grades", value: "Super Negin, Negin, Sargol, Pushal" },
-            { "@type": "PropertyValue", name: "Quality standard", value: "ISO 3632 Category I" },
+            { "@type": "PropertyValue", name: "Quality testing", value: "ISO 3632 analysis on request; results depend on the lot" },
             { "@type": "PropertyValue", name: "Minimum order", value: "1 kg" },
           ],
           offers: {
@@ -201,7 +201,7 @@ function SaffronPage() {
           </div>
           <div className="overflow-hidden rounded-sm">
             <img
-              src="/saffron.jpg"
+              src="/iranian-saffron-export.webp"
               alt="Iranian saffron threads for export"
               width={1200}
               height={900}
@@ -285,6 +285,9 @@ function SaffronPage() {
               HS codes &amp; trade services
             </Link>
             .
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Explore our <Link to="/knowledge/buyer-guides/$slug" params={{ slug: "iranian-saffron-grades" }} className="underline hover:text-[color:var(--navy)]">guide to saffron grades</Link> and <Link to="/knowledge/buyer-guides/$slug" params={{ slug: "saffron-quality-iso-3632" }} className="underline hover:text-[color:var(--navy)]">guide to saffron quality and ISO 3632</Link>, or see information for buyers in <Link to="/es/azafran-irani-al-por-mayor" className="underline hover:text-[color:var(--navy)]">Spain</Link>, <Link to="/markets/$region" params={{ region: "iranian-saffron-europe" }} className="underline hover:text-[color:var(--navy)]">Europe</Link>, <Link to="/zh/iranian-saffron-supplier" className="underline hover:text-[color:var(--navy)]">China</Link> and <Link to="/ja/iranian-saffron-wholesale" className="underline hover:text-[color:var(--navy)]">Japan</Link>.
           </p>
         </div>
       </section>

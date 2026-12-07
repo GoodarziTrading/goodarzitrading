@@ -86,7 +86,7 @@ export function SaffronLocalePage({ k }: { k: SaffronLocaleKey }) {
             </div>
           </div>
           <div className="overflow-hidden rounded-sm">
-            <img src="/saffron.jpg" alt={l.breadcrumb} width={1200} height={900} className="h-full w-full object-cover" decoding="async" />
+            <img src="/iranian-saffron-export.webp" alt={l.breadcrumb} width={1200} height={900} className="h-full w-full object-cover" decoding="async" />
           </div>
         </div>
       </section>

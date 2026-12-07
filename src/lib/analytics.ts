@@ -25,7 +25,7 @@ export function initGoogleAnalytics() {
     window.dataLayer!.push(args);
   };
   window.gtag("js", new Date());
-  window.gtag("config", measurementId, { send_page_view: true });
+  window.gtag("config", measurementId, { send_page_view: false });
 }
 
 export function trackPageView(path: string) {
