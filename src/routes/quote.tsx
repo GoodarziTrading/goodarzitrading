@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { useMemo, useState } from "react";
 import { z } from "zod";
 import { PageHero } from "@/components/site/PageHero";
@@ -14,9 +15,9 @@ export const Route = createFileRoute("/quote")({
       { name: "description", content: "Request a tailored quote for import, export, sourcing or customs services. We respond within one business day." },
       { property: "og:title", content: "Request a Quote — Goodarzi Trading" },
       { property: "og:description", content: "Tell us about your shipment, supplier or sourcing need." },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/quote" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/quote` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/quote" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/quote` }],
   }),
   component: Quote,
 });

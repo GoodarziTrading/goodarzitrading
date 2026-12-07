@@ -19,6 +19,7 @@ import { EmailFab } from "../components/site/EmailFab";
 import { LanguageProvider } from "../i18n/LanguageProvider";
 import { Analytics } from "@vercel/analytics/react";
 import { initGoogleAnalytics, trackPageView } from "../lib/analytics";
+import { getSiteIdentity } from "../lib/site-identity";
 
 
 
@@ -93,6 +94,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Goodarzi Trading" },
       { name: "google-site-verification", content: "DVsriVrhxiWjRyJJaweJ1-xQMP3hNRqyWHvqVLKAYkk" },
       { property: "og:site_name", content: "Goodarzi Trading" },
+      { property: "og:image", content: `${getSiteIdentity().origin}/goodarzi-trading-logo.png` },
+      { name: "twitter:image", content: `${getSiteIdentity().origin}/goodarzi-trading-logo.png` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a1e3f" },
@@ -118,10 +121,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
+          "@id": `${getSiteIdentity().origin}/#organization`,
           name: "Goodarzi Trading",
           alternateName: "بازرگانی گودرزی",
-          url: "https://www.goodarzitrading.ir",
-          logo: "https://www.goodarzitrading.ir/goodarzi-trading-logo.png",
+          url: getSiteIdentity().origin,
+          logo: `${getSiteIdentity().origin}/goodarzi-trading-logo.png`,
+          image: `${getSiteIdentity().origin}/goodarzi-trading-logo.png`,
+          email: getSiteIdentity().email,
           description:
             "Iran-based international trading house. Import, export, customs consulting and logistics. Iran-based import and export company offering Iranian products, sourcing, customs consulting and international logistics.",
           founder: { "@type": "Person", name: "Mehdi Goodarzi" },
@@ -156,6 +162,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "Iranian barberry","Iranian dried fruits and nuts","Iranian Mamra almonds",
             "IRICA customs clearance","International freight forwarding","Incoterms 2020",
           ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${getSiteIdentity().origin}/#website`,
+          name: "Goodarzi Trading",
+          url: getSiteIdentity().origin,
+          publisher: { "@id": `${getSiteIdentity().origin}/#organization` },
+          inLanguage: ["en", "fa", "ar"],
         }),
       },
     ],

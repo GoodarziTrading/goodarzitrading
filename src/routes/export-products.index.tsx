@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 import { Package, ArrowRight } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
@@ -98,9 +99,9 @@ export const Route = createFileRoute("/export-products/")({
           "Premium Iranian saffron, pistachio, dates, barberry, Mamra almonds and nuts — with full export documentation.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/export-products" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/export-products` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/export-products" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/export-products` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -115,7 +116,7 @@ export const Route = createFileRoute("/export-products/")({
               "@type": "Product",
               name: PRODUCT_SCHEMA[p.slug]?.name ?? p.slug,
               description: PRODUCT_SCHEMA[p.slug]?.description,
-              image: `https://www.goodarzitrading.ir${p.image}`,
+              image: `${getSiteIdentity().origin}${p.image}`,
               category: `HS ${p.hs}`,
               brand: { "@type": "Organization", name: "Goodarzi Trading" },
               countryOfOrigin: "IR",
@@ -123,7 +124,7 @@ export const Route = createFileRoute("/export-products/")({
                 "@type": "AggregateOffer",
                 priceCurrency: "USD",
                 availability: "https://schema.org/InStock",
-                seller: { "@type": "Organization", name: "Goodarzi Trading", url: "https://www.goodarzitrading.ir" },
+                seller: { "@type": "Organization", name: "Goodarzi Trading", url: getSiteIdentity().origin },
               },
             },
           })),

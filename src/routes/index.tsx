@@ -7,6 +7,7 @@ import worldMap from "@/assets/world-map.jpg";
 import { HomeVideo } from "@/components/site/HomeVideo";
 import { useT } from "@/i18n/LanguageProvider";
 import { whatsappLink } from "@/lib/whatsapp";
+import { getSiteIdentity } from "@/lib/site-identity";
 const heroPort = "/hero-port-containers.jpg";
 const membershipCert = { url: "/certificate-of-membership.jpg" };
 const brandCert = { url: "/brand-registration-certificate.jpg" };
@@ -21,9 +22,9 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Goodarzi Trading — Global Import & Export Solutions" },
       { property: "og:description", content: "Trusted international trade partner. Customs consulting, sourcing, freight, and trade documentation worldwide." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/` }],
   }),
   component: Home,
 });

@@ -1,12 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { SITE_URL, getExportProduct } from "@/data/export-products";
+import { getExportProduct } from "@/data/export-products";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
-
-const URL = `${SITE_URL}/iranian-saffron-exporter`;
-const IMAGE = `${SITE_URL}/saffron.jpg`;
+import { getSiteIdentity } from "@/lib/site-identity";
 
 const TITLE = "Iranian Saffron Exporter & Supplier — Super Negin, Negin, Sargol | Goodarzi Trading";
 const DESCRIPTION =
@@ -71,7 +69,11 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/iranian-saffron-exporter")({
-  head: () => ({
+  head: () => {
+    const SITE_URL = getSiteIdentity().origin;
+    const URL = `${SITE_URL}/iranian-saffron-exporter`;
+    const IMAGE = `${SITE_URL}/saffron.jpg`;
+    return {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
@@ -123,7 +125,7 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
           mainEntity: FAQS.map((f) => ({
             "@type": "Question",
             name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
+            acceptedAnswer: { "@type": "Answer", text: f.a.replace("info@goodarzitrading.ir", getSiteIdentity().email) },
           })),
         }),
       },
@@ -138,11 +140,13 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
         ),
       },
     ],
-  }),
+  };
+  },
   component: SaffronPage,
 });
 
 function SaffronPage() {
+  const { email } = getSiteIdentity();
   const product = getExportProduct("iranian-saffron");
   const wa = whatsappLink(
     "Hello Goodarzi Trading, I would like a saffron quotation.\nGrade (Super Negin / Negin / Sargol / Pushal): \nQuantity: \nPacking: \nDestination port: ",
@@ -187,7 +191,7 @@ function SaffronPage() {
               </a>
             </div>
             <p className="mt-5 text-sm text-white/75">
-              Email: <a href="mailto:info@goodarzitrading.ir?subject=Saffron%20wholesale%20inquiry" className="font-semibold text-white underline">info@goodarzitrading.ir</a> · Tel: <a href="tel:+989191238554" className="font-semibold text-white">+98 919 123 8554</a>
+              Email: <a href={`mailto:${email}?subject=Saffron%20wholesale%20inquiry`} className="font-semibold text-white underline">{email}</a> · Tel: <a href="tel:+989191238554" className="font-semibold text-white">+98 919 123 8554</a>
             </p>
             <p className="mt-2 text-xs text-white/60">
               {Object.values(SAFFRON_LOCALES).map((l, i) => (
@@ -295,7 +299,7 @@ function SaffronPage() {
             {FAQS.map((f) => (
               <div key={f.q} className="py-6">
                 <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{f.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a.replace("info@goodarzitrading.ir", email)}</p>
               </div>
             ))}
           </div>

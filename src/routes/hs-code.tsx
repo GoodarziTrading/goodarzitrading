@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { useMemo, useState } from "react";
 import { Search, Filter, Database, ChevronDown, Briefcase, FileCheck, ExternalLink } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
@@ -15,9 +16,9 @@ export const Route = createFileRoute("/hs-code")({
       { name: "description", content: "Trade services and online HS Code tariff search: business card, order registration, currency allocation, permits, customs clearance, export statistical registration and FX commitment settlement." },
       { property: "og:title", content: "Trade Services & HS Code Tariff Search" },
       { property: "og:description", content: "HS Code lookup plus a complete guide to Iranian import and export trade services." },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/hs-code" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/hs-code` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/hs-code" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/hs-code` }],
   }),
   component: TradeServicesPage,
 });

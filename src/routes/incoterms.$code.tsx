@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 import { LegalDisclaimer } from "@/components/knowledge/LegalDisclaimer";
 import { kc, incotermByCode } from "@/data/knowledge-center";
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/incoterms/$code")({
     return { code: rule.code, name: rule.officialName, transport: rule.transport };
   },
   head: ({ loaderData }) => {
-    const url = `https://www.goodarzitrading.ir/incoterms/${loaderData?.code.toLowerCase()}`;
+    const url = `${getSiteIdentity().origin}/incoterms/${loaderData?.code.toLowerCase()}`;
     const desc = `${loaderData?.code} (${loaderData?.name}) under Incoterms® 2020 — ${loaderData?.transport}. Delivery point, risk transfer, cost allocation and documents explained for importers and exporters.`;
     return {
       meta: [

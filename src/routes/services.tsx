@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 import { useI18n } from "@/i18n/LanguageProvider";
 import {
@@ -15,9 +16,9 @@ export const Route = createFileRoute("/services")({
       { name: "description", content: "Import, export, customs clearance, consulting, international logistics, sourcing, supplier verification, trade documentation and freight services." },
       { property: "og:title", content: "Services — Goodarzi Trading" },
       { property: "og:description", content: "Full-spectrum international trade services from Tehran to the world." },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/services" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/services` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/services" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/services` }],
   }),
   component: Services,
 });

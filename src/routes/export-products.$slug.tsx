@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Download, ExternalLink, FileText, MessageCircle, Package, Ship } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { EXPORT_PRODUCTS, SITE_URL, getExportProduct } from "@/data/export-products";
+import { EXPORT_PRODUCTS, getExportProduct } from "@/data/export-products";
 import { whatsappLink } from "@/lib/whatsapp";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { DETAIL_DOCS_NOTE, getProductDetail } from "@/data/product-details";
 import { SAFFRON_LOCALES } from "@/data/saffron-locales";
 import datesCatalogue from "@/assets/catalogues/GoodarziTrading_Mazafati_Dates_Catalogue_EN.pdf.asset.json";
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/export-products/$slug")({
   },
   head: ({ params, loaderData }) => {
     const product = loaderData?.product;
+    const SITE_URL = getSiteIdentity().origin;
     const url = `${SITE_URL}/export-products/${params.slug}`;
     if (!product) {
       return {

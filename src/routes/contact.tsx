@@ -5,6 +5,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { MapPin, Phone, Mail, MessageCircle, Clock, CheckCircle2 } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
 import { composeMessage, sendToWhatsApp } from "@/lib/whatsapp";
+import { getSiteIdentity } from "@/lib/site-identity";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -14,15 +15,16 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Contact Goodarzi Trading in Tehran. Phone, email, WhatsApp, office address and office hours." },
       { property: "og:title", content: "Contact Goodarzi Trading" },
       { property: "og:description", content: "Reach our trade desk in Tehran by phone, email or WhatsApp." },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/contact" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/contact` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/contact" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/contact` }],
   }),
   component: Contact,
 });
 
 function Contact() {
   const t = useT();
+  const { email } = getSiteIdentity();
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -63,7 +65,7 @@ function Contact() {
     { icon: MapPin, title: t("contact.info.office.title", "Office"), value: t("contact.info.office.value", "No. 23/1, Ghazal Crossroads, Tenth Street, Tehransar, Tehran, Iran — Postal Code 1388619112") },
     { icon: Phone, title: t("contact.info.phone.title", "Phone"), value: "+98 21 44511076", href: "tel:+982144511076" },
     { icon: MessageCircle, title: t("contact.info.whatsapp.title", "Mobile / WhatsApp"), value: "+98 919 123 8554", href: "https://wa.me/989191238554" },
-    { icon: Mail, title: t("contact.info.email.title", "Email"), value: "info@goodarzitrading.ir", href: "mailto:info@goodarzitrading.ir" },
+    { icon: Mail, title: t("contact.info.email.title", "Email"), value: email, href: `mailto:${email}` },
     { icon: Clock, title: t("contact.info.hours.title", "Office Hours"), value: t("contact.info.hours.value", "Sat–Wed · 09:00 – 17:00 (IRST)") },
   ];
 

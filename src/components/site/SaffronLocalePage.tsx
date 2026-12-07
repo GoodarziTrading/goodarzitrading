@@ -1,14 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Mail, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { SITE_URL } from "@/data/export-products";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES, SAFFRON_EN_PATH, type SaffronLocaleKey } from "@/data/saffron-locales";
 import { whatsappLink } from "@/lib/whatsapp";
-
-const EMAIL = "info@goodarzitrading.ir";
+import { getSiteIdentity } from "@/lib/site-identity";
 
 export function saffronLocaleHead(key: SaffronLocaleKey) {
-  const l = SAFFRON_LOCALES[key];
+  const source = SAFFRON_LOCALES[key];
+  const SITE_URL = getSiteIdentity().origin;
+  const email = getSiteIdentity().email;
+  const l = { ...source, faqs: source.faqs.map((faq) => ({ ...faq, a: faq.a.replaceAll("info@goodarzitrading.ir", email) })) };
   const url = `${SITE_URL}${l.path}`;
   const image = `${SITE_URL}/saffron.jpg`;
   return {
@@ -51,7 +52,13 @@ export function saffronLocaleHead(key: SaffronLocaleKey) {
 }
 
 export function SaffronLocalePage({ k }: { k: SaffronLocaleKey }) {
-  const l = SAFFRON_LOCALES[k];
+  const source = SAFFRON_LOCALES[k];
+  const EMAIL = getSiteIdentity().email;
+  const l = {
+    ...source,
+    sections: source.sections.map((section) => ({ ...section, paras: section.paras?.map((text) => text.replaceAll("info@goodarzitrading.ir", EMAIL)) })),
+    faqs: source.faqs.map((faq) => ({ ...faq, a: faq.a.replaceAll("info@goodarzitrading.ir", EMAIL) })),
+  };
   const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(l.emailSubject)}&body=${encodeURIComponent(l.emailBody)}`;
   const wa = whatsappLink(l.waText);
   const others = Object.values(SAFFRON_LOCALES).filter((o) => o.key !== k);

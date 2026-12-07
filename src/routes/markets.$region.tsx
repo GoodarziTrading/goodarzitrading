@@ -1,8 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, FileText, MessageCircle, Package, Ship } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { SITE_URL } from "@/data/export-products";
-import { getMarketProduct, getTargetMarket, targetMarketUrl } from "@/data/target-markets";
+import { getSiteIdentity } from "@/lib/site-identity";
+import { getMarketProduct, getTargetMarket } from "@/data/target-markets";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/markets/$region")({
@@ -16,7 +16,8 @@ export const Route = createFileRoute("/markets/$region")({
   head: ({ params, loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Market page not found — Goodarzi Trading" }, { name: "robots", content: "noindex" }] };
     const { market, product } = loaderData;
-    const url = targetMarketUrl(params.region);
+    const SITE_URL = getSiteIdentity().origin;
+    const url = `${SITE_URL}/markets/${params.region}`;
     const image = `${SITE_URL}${product.image}`;
     return {
       meta: [

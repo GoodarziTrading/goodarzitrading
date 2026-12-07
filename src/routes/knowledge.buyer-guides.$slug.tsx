@@ -1,8 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { BUYER_GUIDES, buyerGuideUrl, getBuyerGuide } from "@/data/buyer-guides";
-import { SITE_URL } from "@/data/export-products";
+import { BUYER_GUIDES, getBuyerGuide } from "@/data/buyer-guides";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/knowledge/buyer-guides/$slug")({
@@ -14,7 +14,8 @@ export const Route = createFileRoute("/knowledge/buyer-guides/$slug")({
   head: ({ params, loaderData }) => {
     const guide = loaderData?.guide;
     if (!guide) return { meta: [{ title: "Guide not found — Goodarzi Trading" }, { name: "robots", content: "noindex" }] };
-    const url = buyerGuideUrl(params.slug);
+    const SITE_URL = getSiteIdentity().origin;
+    const url = `${SITE_URL}/knowledge/buyer-guides/${params.slug}`;
     const image = `${SITE_URL}${guide.image}`;
     return {
       meta: [
