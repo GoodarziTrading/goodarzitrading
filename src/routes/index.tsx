@@ -25,25 +25,29 @@ const logoAsset = { url: "/goodarzi-trading-logo.png" };
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Iranian Saffron Exporter & Trading Company | Goodarzi Trading" },
-      {
-        name: "keywords",
-        content:
-          "import export company Tehran, شرکت واردات صادرات, global trade Iran, freight forwarding, customs broker, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran, Iranian saffron exporter, Iranian saffron supplier, saffron wholesale",
-      },
+      { title: "Iranian Saffron, Pistachio & Dates Exporter | Goodarzi Trading" },
       {
         name: "description",
         content:
-          "Goodarzi Trading supplies Iranian saffron and other export products to international buyers, with sourcing, customs and logistics support from Tehran.",
+          "Source Iranian saffron, pistachios, dates, barberry and dried fruits. Goodarzi Trading supports international buyers with sourcing, customs and shipping.",
       },
       {
         property: "og:title",
-        content: "Iranian Saffron Exporter & Trading Company | Goodarzi Trading",
+        content: "Iranian Saffron, Pistachio & Dates Exporter | Goodarzi Trading",
       },
       {
         property: "og:description",
         content:
-          "Iranian saffron and other export products for international buyers, with sourcing, customs and logistics support from Tehran.",
+          "Source Iranian saffron, pistachios, dates, barberry and dried fruits. Goodarzi Trading supports international buyers with sourcing, customs and shipping.",
+      },
+      {
+        name: "twitter:title",
+        content: "Iranian Saffron, Pistachio & Dates Exporter | Goodarzi Trading",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Source Iranian saffron, pistachios, dates, barberry and dried fruits. Goodarzi Trading supports international buyers with sourcing, customs and shipping.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${getSiteIdentity().origin}/` },

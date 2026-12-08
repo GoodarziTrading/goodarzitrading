@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -22,6 +23,7 @@ import { LanguageProvider } from "../i18n/LanguageProvider";
 import { Analytics } from "@vercel/analytics/react";
 import { initGoogleAnalytics, trackPageView } from "../lib/analytics";
 import { getSiteIdentity } from "../lib/site-identity";
+import { pageLanguage } from "../lib/page-language";
 
 function NotFoundComponent() {
   return (
@@ -244,8 +246,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
   return (
-    <html lang="en">
+    <html lang={pageLanguage(pathname)}>
       <head>
         <HeadContent />
       </head>
