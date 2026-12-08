@@ -1,12 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { SITE_URL, getExportProduct } from "@/data/export-products";
+import { getExportProduct } from "@/data/export-products";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
-
-const URL = `${SITE_URL}/iranian-saffron-exporter`;
-const IMAGE = `${SITE_URL}/saffron.jpg`;
+import { getSiteIdentity } from "@/lib/site-identity";
 
 const TITLE = "Iranian Saffron Exporter & Supplier — Super Negin, Negin, Sargol | Goodarzi Trading";
 const DESCRIPTION =
@@ -15,7 +13,7 @@ const DESCRIPTION =
 const GRADES = [
   {
     name: "Super Negin",
-    text: "The longest, thickest all-red stigmas with no yellow style attached. Selected for buyers who need the strongest colour and the most uniform appearance in the pack.",
+    text: "Long, thick all-red stigmas with no yellow style attached, selected for a uniform appearance. Colour strength is determined by testing the specific lot.",
   },
   {
     name: "Negin",
@@ -38,7 +36,7 @@ const FAQS = [
   },
   {
     q: "What is Super Negin saffron?",
-    a: "Super Negin is the top Iranian saffron grade: long, thick, all-red stigmas with no yellow style attached, giving the most uniform appearance and the strongest colour of the commercial grades.",
+    a: "Super Negin is a commercial grade of long, thick, all-red stigmas with no yellow style attached. Appearance and measured colour strength depend on the particular lot and its laboratory results.",
   },
   {
     q: "How can I buy saffron from Iran?",
@@ -71,78 +69,91 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/iranian-saffron-exporter")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      {
-        name: "keywords",
-        content:
-          "Iranian saffron exporter, Iranian saffron supplier, buy saffron from Iran, Iranian Super Negin saffron, wholesale Iranian saffron, Super Negin saffron supplier, Iran saffron wholesale, saffron HS code 0910.20",
-      },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: URL },
-      { property: "og:image", content: IMAGE },
-      { name: "twitter:image", content: IMAGE },
-    ],
-    links: [{ rel: "canonical", href: URL }, ...SAFFRON_HREFLANG(SITE_URL)],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: "Iranian Saffron (Super Negin, Negin, Sargol, Pushal)",
-          description: DESCRIPTION,
-          image: IMAGE,
-          category: "HS 0910.20",
-          countryOfOrigin: { "@type": "Country", name: "Iran" },
-          brand: { "@type": "Organization", name: "Goodarzi Trading" },
-          additionalProperty: [
-            { "@type": "PropertyValue", name: "HS code", value: "0910.20" },
-            { "@type": "PropertyValue", name: "Origin", value: "Khorasan, Iran" },
-            { "@type": "PropertyValue", name: "Grades", value: "Super Negin, Negin, Sargol, Pushal" },
-            { "@type": "PropertyValue", name: "Quality standard", value: "ISO 3632 Category I" },
-            { "@type": "PropertyValue", name: "Minimum order", value: "1 kg" },
-          ],
-          offers: {
-            "@type": "AggregateOffer",
-            priceCurrency: "USD",
-            availability: "https://schema.org/InStock",
-            seller: { "@type": "Organization", name: "Goodarzi Trading", url: SITE_URL },
-          },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: FAQS.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(
-          breadcrumbSchema([
-            { name: "Home", url: `${SITE_URL}/` },
-            { name: "Export Products", url: `${SITE_URL}/export-products` },
-            { name: "Iranian Saffron Exporter", url: URL },
-          ]),
-        ),
-      },
-    ],
-  }),
+  head: () => {
+    const SITE_URL = getSiteIdentity().origin;
+    const URL = `${SITE_URL}/iranian-saffron-exporter`;
+    const IMAGE = `${SITE_URL}/saffron.jpg`;
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESCRIPTION },
+        {
+          name: "keywords",
+          content:
+            "Iranian saffron exporter, Iranian saffron supplier, buy saffron from Iran, Iranian Super Negin saffron, wholesale Iranian saffron, Super Negin saffron supplier, Iran saffron wholesale, saffron HS code 0910.20",
+        },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESCRIPTION },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: URL },
+        { property: "og:image", content: IMAGE },
+        { name: "twitter:title", content: TITLE },
+        { name: "twitter:description", content: DESCRIPTION },
+        { name: "twitter:image", content: IMAGE },
+      ],
+      links: [{ rel: "canonical", href: URL }, ...SAFFRON_HREFLANG(SITE_URL)],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: "Iranian Saffron (Super Negin, Negin, Sargol, Pushal)",
+            description: DESCRIPTION,
+            image: IMAGE,
+            category: "HS 0910.20",
+            countryOfOrigin: { "@type": "Country", name: "Iran" },
+            brand: { "@type": "Organization", name: "Goodarzi Trading" },
+            additionalProperty: [
+              { "@type": "PropertyValue", name: "HS code", value: "0910.20" },
+              { "@type": "PropertyValue", name: "Origin", value: "Khorasan, Iran" },
+              {
+                "@type": "PropertyValue",
+                name: "Grades",
+                value: "Super Negin, Negin, Sargol, Pushal",
+              },
+              {
+                "@type": "PropertyValue",
+                name: "Quality testing",
+                value: "ISO 3632 analysis on request; results depend on the lot",
+              },
+              { "@type": "PropertyValue", name: "Minimum order", value: "1 kg" },
+            ],
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQS.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: f.a.replace("info@goodarzitrading.ir", getSiteIdentity().email),
+              },
+            })),
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbSchema([
+              { name: "Home", url: `${SITE_URL}/` },
+              { name: "Export Products", url: `${SITE_URL}/export-products` },
+              { name: "Iranian Saffron Exporter", url: URL },
+            ]),
+          ),
+        },
+      ],
+    };
+  },
   component: SaffronPage,
 });
 
 function SaffronPage() {
+  const { email } = getSiteIdentity();
   const product = getExportProduct("iranian-saffron");
   const wa = whatsappLink(
     "Hello Goodarzi Trading, I would like a saffron quotation.\nGrade (Super Negin / Negin / Sargol / Pushal): \nQuantity: \nPacking: \nDestination port: ",
@@ -166,8 +177,9 @@ function SaffronPage() {
               Iranian Saffron Exporter &amp; Supplier
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
-              Goodarzi Trading exports Iranian saffron from Khorasan in Super Negin, Negin, Sargol and Pushal grades —
-              in bulk export packing or private-label retail packs, with ISO 3632 laboratory analysis on request.
+              Goodarzi Trading exports Iranian saffron from Khorasan in Super Negin, Negin, Sargol
+              and Pushal grades — in bulk export packing or private-label retail packs, with ISO
+              3632 laboratory analysis on request.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -187,17 +199,37 @@ function SaffronPage() {
               </a>
             </div>
             <p className="mt-5 text-sm text-white/75">
-              Email: <a href="mailto:info@goodarzitrading.ir?subject=Saffron%20wholesale%20inquiry" className="font-semibold text-white underline">info@goodarzitrading.ir</a> · Tel: <a href="tel:+989191238554" className="font-semibold text-white">+98 919 123 8554</a>
+              Email:{" "}
+              <a
+                href={`mailto:${email}?subject=Saffron%20wholesale%20inquiry`}
+                className="font-semibold text-white underline"
+              >
+                {email}
+              </a>{" "}
+              · Tel:{" "}
+              <a href="tel:+989191238554" className="font-semibold text-white">
+                +98 919 123 8554
+              </a>
             </p>
             <p className="mt-2 text-xs text-white/60">
               {Object.values(SAFFRON_LOCALES).map((l, i) => (
-                <span key={l.key}>{i > 0 && " · "}<a href={l.path} hrefLang={l.lang} lang={l.lang} className="underline hover:text-white">{l.breadcrumb}</a></span>
+                <span key={l.key}>
+                  {i > 0 && " · "}
+                  <a
+                    href={l.path}
+                    hrefLang={l.lang}
+                    lang={l.lang}
+                    className="underline hover:text-white"
+                  >
+                    {l.breadcrumb}
+                  </a>
+                </span>
               ))}
             </p>
           </div>
           <div className="overflow-hidden rounded-sm">
             <img
-              src="/saffron.jpg"
+              src="/iranian-saffron-export.webp"
               alt="Iranian saffron threads for export"
               width={1200}
               height={900}
@@ -214,16 +246,17 @@ function SaffronPage() {
             Buying Iranian saffron wholesale
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Saffron is Iran's best-known agricultural export and the crop is concentrated in Khorasan, in the north-east
-            of the country. Goodarzi Trading buys directly from growers and processing units in that region and prepares
-            each consignment for international shipment: grading, packing, laboratory analysis on request, export
-            clearance through the Iranian customs administration (IRICA) and freight booking.
+            Saffron is Iran's best-known agricultural export and the crop is concentrated in
+            Khorasan, in the north-east of the country. Goodarzi Trading buys directly from growers
+            and processing units in that region and prepares each consignment for international
+            shipment: grading, packing, laboratory analysis on request, export clearance through the
+            Iranian customs administration (IRICA) and freight booking.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            The company is registered in Tehran under number 485993 and is an active member of the Tehran Chamber of
-            Commerce, Industries, Mines &amp; Agriculture (TCCIMA), which issues the certificate of origin that
-            accompanies export consignments. Wholesale buyers, repackers, food manufacturers and distributors can order
-            from 1 kg upwards.
+            The company is registered in Tehran under number 485993 and is an active member of the
+            Tehran Chamber of Commerce, Industries, Mines &amp; Agriculture (TCCIMA), which issues
+            the certificate of origin that accompanies export consignments. Wholesale buyers,
+            repackers, food manufacturers and distributors can order from 1 kg upwards.
           </p>
 
           <h2 className="mt-14 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
@@ -231,8 +264,13 @@ function SaffronPage() {
           </h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             {GRADES.map((g) => (
-              <div key={g.name} className="rounded-sm border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{g.name}</h3>
+              <div
+                key={g.name}
+                className="rounded-sm border border-border bg-card p-6 shadow-[var(--shadow-card)]"
+              >
+                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">
+                  {g.name}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{g.text}</p>
               </div>
             ))}
@@ -247,7 +285,8 @@ function SaffronPage() {
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {(product?.packaging ?? []).map((p) => (
                   <li key={p} className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> {p}
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" />{" "}
+                    {p}
                   </li>
                 ))}
               </ul>
@@ -257,7 +296,8 @@ function SaffronPage() {
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {(product?.documentation ?? []).map((d) => (
                   <li key={d} className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> {d}
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" />{" "}
+                    {d}
                   </li>
                 ))}
               </ul>
@@ -282,6 +322,54 @@ function SaffronPage() {
             </Link>
             .
           </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Explore our{" "}
+            <Link
+              to="/knowledge/buyer-guides/$slug"
+              params={{ slug: "iranian-saffron-grades" }}
+              className="underline hover:text-[color:var(--navy)]"
+            >
+              guide to saffron grades
+            </Link>{" "}
+            and{" "}
+            <Link
+              to="/knowledge/buyer-guides/$slug"
+              params={{ slug: "saffron-quality-iso-3632" }}
+              className="underline hover:text-[color:var(--navy)]"
+            >
+              guide to saffron quality and ISO 3632
+            </Link>
+            , or see information for buyers in{" "}
+            <Link
+              to="/es/azafran-irani-al-por-mayor"
+              className="underline hover:text-[color:var(--navy)]"
+            >
+              Spain
+            </Link>
+            ,{" "}
+            <Link
+              to="/markets/$region"
+              params={{ region: "iranian-saffron-europe" }}
+              className="underline hover:text-[color:var(--navy)]"
+            >
+              Europe
+            </Link>
+            ,{" "}
+            <Link
+              to="/zh/iranian-saffron-supplier"
+              className="underline hover:text-[color:var(--navy)]"
+            >
+              China
+            </Link>{" "}
+            and{" "}
+            <Link
+              to="/ja/iranian-saffron-wholesale"
+              className="underline hover:text-[color:var(--navy)]"
+            >
+              Japan
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -294,8 +382,12 @@ function SaffronPage() {
           <div className="mt-8 divide-y divide-border border-y border-border">
             {FAQS.map((f) => (
               <div key={f.q} className="py-6">
-                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{f.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">
+                  {f.q}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {f.a.replace("info@goodarzitrading.ir", email)}
+                </p>
               </div>
             ))}
           </div>

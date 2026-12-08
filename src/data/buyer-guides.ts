@@ -20,7 +20,8 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     slug: "iranian-saffron-grades",
     title: "Iranian Saffron Grades: Super Negin, Negin, Sargol and Pushal",
     shortTitle: "Iranian saffron grades",
-    description: "A buyer-focused guide to Super Negin, Negin, Sargol and Pushal Iranian saffron, including appearance, selection criteria, packing and quotation details.",
+    description:
+      "A buyer-focused guide to Super Negin, Negin, Sargol and Pushal Iranian saffron, including appearance, selection criteria, packing and quotation details.",
     category: "Saffron buying guide",
     image: "/saffron.jpg",
     productSlug: "iranian-saffron",
@@ -48,7 +49,9 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
       {
         heading: "What to include in a saffron inquiry",
-        paragraphs: ["For a comparable quotation, send the following information to the export team:"],
+        paragraphs: [
+          "For a comparable quotation, send the following information to the export team:",
+        ],
         bullets: [
           "Required grade: Super Negin, Negin, Sargol or Pushal",
           "Quantity and preferred retail or bulk packing",
@@ -59,9 +62,18 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
     ],
     faqs: [
-      { q: "Which Iranian saffron grade has the most uniform appearance?", a: "Super Negin is selected for long, thick, all-red stigmas and the most uniform visual presentation among the listed commercial grades." },
-      { q: "Is a grade name enough to confirm saffron quality?", a: "No. Buyers should also agree a written specification, inspect a representative sample and request relevant laboratory analysis." },
-      { q: "What is the minimum order shown by Goodarzi Trading?", a: "The published minimum order for Iranian saffron is 1 kg." },
+      {
+        q: "Which Iranian saffron grade has the most uniform appearance?",
+        a: "Super Negin is selected for long, thick, all-red stigmas and the most uniform visual presentation among the listed commercial grades.",
+      },
+      {
+        q: "Is a grade name enough to confirm saffron quality?",
+        a: "No. Buyers should also agree a written specification, inspect a representative sample and request relevant laboratory analysis.",
+      },
+      {
+        q: "What is the minimum order shown by Goodarzi Trading?",
+        a: "The published minimum order for Iranian saffron is 1 kg.",
+      },
     ],
     links: [
       { label: "Iranian saffron specifications", to: "/export-products/iranian-saffron" },
@@ -73,7 +85,8 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     slug: "saffron-quality-iso-3632",
     title: "Saffron Quality Measurement and ISO 3632 for International Buyers",
     shortTitle: "Saffron quality and ISO 3632",
-    description: "Understand how saffron quality is evaluated, what crocin, picrocrocin and safranal indicate, and how buyers should read an ISO 3632 laboratory report.",
+    description:
+      "Understand how saffron quality is evaluated, what crocin, picrocrocin and safranal indicate, and how buyers should read an ISO 3632 laboratory report.",
     category: "Saffron quality",
     image: "/saffron.jpg",
     productSlug: "iranian-saffron",
@@ -94,7 +107,9 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
       {
         heading: "Physical inspection still matters",
-        paragraphs: ["Laboratory values should be considered alongside the physical condition of the shipment."],
+        paragraphs: [
+          "Laboratory values should be considered alongside the physical condition of the shipment.",
+        ],
         bullets: [
           "Uniformity and proportion of red stigma to yellow style",
           "Evidence of foreign matter or broken material",
@@ -110,9 +125,18 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
     ],
     faqs: [
-      { q: "Does ISO 3632 identify the saffron grade?", a: "ISO 3632 provides test methods and quality classification. Commercial names such as Super Negin or Sargol also describe physical presentation, so buyers should specify both the grade and required test results." },
-      { q: "What does crocin measure?", a: "Crocin is associated with saffron colouring strength and is one of the key values commonly reviewed on an ISO 3632 laboratory report." },
-      { q: "Can a buyer request laboratory analysis?", a: "Yes. Goodarzi Trading lists ISO 3632 laboratory analysis on request for saffron consignments." },
+      {
+        q: "Does ISO 3632 identify the saffron grade?",
+        a: "ISO 3632 provides test methods and quality classification. Commercial names such as Super Negin or Sargol also describe physical presentation, so buyers should specify both the grade and required test results.",
+      },
+      {
+        q: "What does crocin measure?",
+        a: "Crocin is associated with saffron colouring strength and is one of the key values commonly reviewed on an ISO 3632 laboratory report.",
+      },
+      {
+        q: "Can a buyer request laboratory analysis?",
+        a: "Yes. Goodarzi Trading lists ISO 3632 laboratory analysis on request for saffron consignments.",
+      },
     ],
     links: [
       { label: "Saffron product page", to: "/export-products/iranian-saffron" },
@@ -124,7 +148,8 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     slug: "pistachio-ounce-size-calculation",
     title: "How Pistachio Ounce Size Is Calculated",
     shortTitle: "Pistachio ounce size explained",
-    description: "A practical explanation of pistachio ounce count, why a lower count means larger nuts, and what international buyers should include in a pistachio specification.",
+    description:
+      "A practical explanation of pistachio ounce count, why a lower count means larger nuts, and what international buyers should include in a pistachio specification.",
     category: "Pistachio buying guide",
     image: "/iranian-pistachios.jpg",
     productSlug: "iranian-pistachio",
@@ -156,9 +181,18 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
     ],
     faqs: [
-      { q: "Does a lower pistachio ounce count mean larger nuts?", a: "Yes. The count records how many nuts make one ounce, so a lower count indicates a larger average nut size." },
-      { q: "Is ounce size the same as pistachio variety?", a: "No. Variety identifies the cultivar or commercial type, while ounce count describes average in-shell nut size." },
-      { q: "What is the published MOQ for Iranian pistachios?", a: "Goodarzi Trading lists a minimum order of 1 metric tonne for Iranian pistachios." },
+      {
+        q: "Does a lower pistachio ounce count mean larger nuts?",
+        a: "Yes. The count records how many nuts make one ounce, so a lower count indicates a larger average nut size.",
+      },
+      {
+        q: "Is ounce size the same as pistachio variety?",
+        a: "No. Variety identifies the cultivar or commercial type, while ounce count describes average in-shell nut size.",
+      },
+      {
+        q: "What is the published MOQ for Iranian pistachios?",
+        a: "Goodarzi Trading lists a minimum order of 1 metric tonne for Iranian pistachios.",
+      },
     ],
     links: [
       { label: "Iranian pistachio specifications", to: "/export-products/iranian-pistachio" },
@@ -170,7 +204,8 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     slug: "iranian-pistachio-varieties-grades",
     title: "Iranian Pistachio Varieties and Export Specifications",
     shortTitle: "Iranian pistachio varieties",
-    description: "Compare Akbari, Ahmad Aghaei, Kalleh Ghouchi and Fandoghi Iranian pistachios and prepare a clear wholesale specification for export purchasing.",
+    description:
+      "Compare Akbari, Ahmad Aghaei, Kalleh Ghouchi and Fandoghi Iranian pistachios and prepare a clear wholesale specification for export purchasing.",
     category: "Pistachio buying guide",
     image: "/iranian-pistachios.jpg",
     productSlug: "iranian-pistachio",
@@ -202,9 +237,18 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
     ],
     faqs: [
-      { q: "Which Iranian pistachio varieties are available?", a: "The published range includes Akbari, Ahmad Aghaei, Kalleh Ghouchi and Fandoghi." },
-      { q: "Can pistachios be supplied as kernels?", a: "Yes. The listed supply formats include in-shell pistachios and kernels, with raw, roasted or salted processing options." },
-      { q: "Which HS code is listed for pistachios?", a: "The site lists HS 0802.51 for Iranian pistachios. The importer should confirm the destination tariff line for the exact product form." },
+      {
+        q: "Which Iranian pistachio varieties are available?",
+        a: "The published range includes Akbari, Ahmad Aghaei, Kalleh Ghouchi and Fandoghi.",
+      },
+      {
+        q: "Can pistachios be supplied as kernels?",
+        a: "Yes. The listed supply formats include in-shell pistachios and kernels, with raw, roasted or salted processing options.",
+      },
+      {
+        q: "Which HS code is listed for pistachios?",
+        a: "The site lists HS 0802.51 for Iranian pistachios. The importer should confirm the destination tariff line for the exact product form.",
+      },
     ],
     links: [
       { label: "Iranian pistachio product page", to: "/export-products/iranian-pistachio" },
@@ -216,7 +260,8 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     slug: "iranian-dates-varieties-export-specifications",
     title: "Iranian Dates: Varieties, Grades and Export Specifications",
     shortTitle: "Iranian dates export guide",
-    description: "A buyer guide to Mazafati, Piarom, Zahedi, Rabbi and Kabkab Iranian dates, packing, cold-chain planning, HS code and export inquiry details.",
+    description:
+      "A buyer guide to Mazafati, Piarom, Zahedi, Rabbi and Kabkab Iranian dates, packing, cold-chain planning, HS code and export inquiry details.",
     category: "Dates buying guide",
     image: "/dates.jpg",
     productSlug: "iranian-dates",
@@ -248,9 +293,18 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
     ],
     faqs: [
-      { q: "Which Iranian date varieties are listed?", a: "Mazafati, Piarom, Zahedi, Rabbi and Kabkab are listed for export." },
-      { q: "What is the HS code for dates?", a: "Fresh and dried dates are listed under HS heading 0804.10." },
-      { q: "What is the published MOQ for dates?", a: "Goodarzi Trading lists a minimum order of 5 metric tonnes." },
+      {
+        q: "Which Iranian date varieties are listed?",
+        a: "Mazafati, Piarom, Zahedi, Rabbi and Kabkab are listed for export.",
+      },
+      {
+        q: "What is the HS code for dates?",
+        a: "Fresh and dried dates are listed under HS heading 0804.10.",
+      },
+      {
+        q: "What is the published MOQ for dates?",
+        a: "Goodarzi Trading lists a minimum order of 5 metric tonnes.",
+      },
     ],
     links: [
       { label: "Iranian dates specifications", to: "/export-products/iranian-dates" },
@@ -262,7 +316,8 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     slug: "iranian-barberry-export-specifications",
     title: "Iranian Barberry Export Specifications for Wholesale Buyers",
     shortTitle: "Iranian barberry export guide",
-    description: "A practical guide to Puffy, Anari and seedless Iranian barberry, including origin, packing, MOQ, HS code, documents and shipment planning.",
+    description:
+      "A practical guide to Puffy, Anari and seedless Iranian barberry, including origin, packing, MOQ, HS code, documents and shipment planning.",
     category: "Barberry buying guide",
     image: "/barberry.jpg",
     productSlug: "iranian-barberry",
@@ -294,9 +349,18 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
     ],
     faqs: [
-      { q: "What is the difference between Puffy and Anari barberry?", a: "Puffy barberry is shade or air dried and keeps a lighter, fuller berry, while Anari barberry is denser and darker red." },
-      { q: "What HS code is listed for barberry?", a: "The site lists dried barberry under HS heading 0810.90. The importer should confirm the exact national tariff line." },
-      { q: "What is the published MOQ?", a: "The published minimum order for Iranian barberry is 500 kg." },
+      {
+        q: "What is the difference between Puffy and Anari barberry?",
+        a: "Puffy barberry is shade or air dried and keeps a lighter, fuller berry, while Anari barberry is denser and darker red.",
+      },
+      {
+        q: "What HS code is listed for barberry?",
+        a: "The site lists dried barberry under HS heading 0810.90. The importer should confirm the exact national tariff line.",
+      },
+      {
+        q: "What is the published MOQ?",
+        a: "The published minimum order for Iranian barberry is 500 kg.",
+      },
     ],
     links: [
       { label: "Iranian barberry specifications", to: "/export-products/iranian-barberry" },
@@ -308,13 +372,16 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     slug: "hs-codes-iranian-export-products",
     title: "HS Codes for Iranian Export Products: A Buyer Reference",
     shortTitle: "HS codes for Iranian exports",
-    description: "Reference HS headings for Iranian saffron, pistachios, dates, barberry, dried fruits, nuts and handwoven carpets, plus practical classification checks.",
+    description:
+      "Reference HS headings for Iranian saffron, pistachios, dates, barberry, dried fruits, nuts and handwoven carpets, plus practical classification checks.",
     category: "Trade classification",
     image: "/hero-port-containers.jpg",
     sections: [
       {
         heading: "Product headings used in this catalogue",
-        paragraphs: ["The Goodarzi Trading catalogue uses the following HS headings as product references:"],
+        paragraphs: [
+          "The Goodarzi Trading catalogue uses the following HS headings as product references:",
+        ],
         bullets: [
           "Saffron — 0910.20",
           "Pistachios — 0802.51",
@@ -344,9 +411,18 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
     ],
     faqs: [
-      { q: "Is an HS code identical in every country?", a: "The six-digit HS structure is internationally harmonized, but countries may add more digits and local tariff measures. Confirm the destination tariff line before shipment." },
-      { q: "Who should confirm the final import classification?", a: "The destination importer or its customs broker should confirm the final national tariff line for the exact product and presentation." },
-      { q: "Where can I search the site's trade data?", a: "Use the Goodarzi Trading HS Code and Trade Services page for the current site reference data." },
+      {
+        q: "Is an HS code identical in every country?",
+        a: "The six-digit HS structure is internationally harmonized, but countries may add more digits and local tariff measures. Confirm the destination tariff line before shipment.",
+      },
+      {
+        q: "Who should confirm the final import classification?",
+        a: "The destination importer or its customs broker should confirm the final national tariff line for the exact product and presentation.",
+      },
+      {
+        q: "Where can I search the site's trade data?",
+        a: "Use the Goodarzi Trading HS Code and Trade Services page for the current site reference data.",
+      },
     ],
     links: [
       { label: "HS Code & Trade Services", to: "/hs-code" },
@@ -358,7 +434,8 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     slug: "incoterms-2020-international-buyers",
     title: "Incoterms 2020 for International Buyers",
     shortTitle: "Incoterms 2020 for buyers",
-    description: "A practical buyer guide to EXW, FCA, FOB, CFR, CIF and DAP, including risk transfer, freight, insurance and quotation comparisons.",
+    description:
+      "A practical buyer guide to EXW, FCA, FOB, CFR, CIF and DAP, including risk transfer, freight, insurance and quotation comparisons.",
     category: "Delivery terms",
     image: "/hero-port-containers.jpg",
     sections: [
@@ -389,9 +466,18 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
     ],
     faqs: [
-      { q: "Does CIF mean the seller carries risk to the destination port?", a: "No. Under CIF the seller pays cost, freight and specified insurance to the named destination port, but risk transfers earlier when the goods are on board at the port of shipment." },
-      { q: "Which Incoterms rules can be used for air freight?", a: "Rules for any mode, including EXW, FCA, CPT, CIP, DAP, DPU and DDP, can apply to air freight. FOB, CFR and CIF are reserved for sea and inland waterway transport." },
-      { q: "Should the place and version be written in the contract?", a: "Yes. State the chosen rule, the precise named place or port and ‘Incoterms 2020’ in the quotation and contract." },
+      {
+        q: "Does CIF mean the seller carries risk to the destination port?",
+        a: "No. Under CIF the seller pays cost, freight and specified insurance to the named destination port, but risk transfers earlier when the goods are on board at the port of shipment.",
+      },
+      {
+        q: "Which Incoterms rules can be used for air freight?",
+        a: "Rules for any mode, including EXW, FCA, CPT, CIP, DAP, DPU and DDP, can apply to air freight. FOB, CFR and CIF are reserved for sea and inland waterway transport.",
+      },
+      {
+        q: "Should the place and version be written in the contract?",
+        a: "Yes. State the chosen rule, the precise named place or port and ‘Incoterms 2020’ in the quotation and contract.",
+      },
     ],
     links: [
       { label: "Full Incoterms 2020 guide", to: "/incoterms" },
@@ -403,7 +489,8 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     slug: "importing-products-from-iran",
     title: "Importing Products from Iran: Commercial and Logistics Considerations",
     shortTitle: "Importing products from Iran",
-    description: "A practical due-diligence checklist for international buyers sourcing Iranian products, covering specifications, HS codes, documents, payment, logistics and compliance.",
+    description:
+      "A practical due-diligence checklist for international buyers sourcing Iranian products, covering specifications, HS codes, documents, payment, logistics and compliance.",
     category: "Import planning",
     image: "/hero-port-containers.jpg",
     sections: [
@@ -441,9 +528,18 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
     ],
     faqs: [
-      { q: "What information is needed for an export quotation from Iran?", a: "Provide the product, grade or variety, quantity, packing, destination port or airport, required documents and preferred delivery term." },
-      { q: "Who confirms destination import requirements?", a: "The overseas importer or appointed customs broker should confirm local classification, permits, registration, labelling, duties and admissibility before shipment." },
-      { q: "How can I contact Goodarzi Trading?", a: "Send the buyer inquiry form or contact the export team on WhatsApp at +98 919 123 8554." },
+      {
+        q: "What information is needed for an export quotation from Iran?",
+        a: "Provide the product, grade or variety, quantity, packing, destination port or airport, required documents and preferred delivery term.",
+      },
+      {
+        q: "Who confirms destination import requirements?",
+        a: "The overseas importer or appointed customs broker should confirm local classification, permits, registration, labelling, duties and admissibility before shipment.",
+      },
+      {
+        q: "How can I contact Goodarzi Trading?",
+        a: "Send the buyer inquiry form or contact the export team on WhatsApp at +98 919 123 8554.",
+      },
     ],
     links: [
       { label: "Iranian export products", to: "/export-products" },

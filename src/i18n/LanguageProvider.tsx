@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { LANG_DIR, LANGS, type Lang } from "./types";
 import { dictionary } from "./dictionary";
 
@@ -53,8 +61,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const t = useCallback(
-    (key: string, fallback?: string) =>
-      TABLES[lang][key] ?? TABLES.en[key] ?? fallback ?? key,
+    (key: string, fallback?: string) => TABLES[lang][key] ?? TABLES.en[key] ?? fallback ?? key,
     [lang],
   );
 

@@ -11,9 +11,7 @@ export default defineConfig({
     server: {
       // Vite dev-server allowlist for this v0 preview host only; production builds do not use it.
       allowedHosts:
-        process.env.NODE_ENV === "development"
-          ? ["sb-1u4sgakzl9pk.vercel.run"]
-          : undefined,
+        process.env.NODE_ENV === "development" ? ["sb-1u4sgakzl9pk.vercel.run"] : undefined,
     },
   },
   tanstackStart: {

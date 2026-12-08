@@ -58,7 +58,14 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     image: saffronImg,
     imageAlt: "Iranian saffron threads for wholesale export",
     gradesHeading: "Commercial saffron grades",
-    grades: ["Super Negin", "Negin", "Sargol", "Pushal", "Bunch (Dokhtar Pich)", "Broken Threads (Narmah)"],
+    grades: [
+      "Super Negin",
+      "Negin",
+      "Sargol",
+      "Pushal",
+      "Bunch (Dokhtar Pich)",
+      "Broken Threads (Narmah)",
+    ],
     sections: [
       {
         heading: "Sourcing from Qainat, South Khorasan",
@@ -70,12 +77,27 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
       {
         heading: "Saffron grades explained",
         items: [
-          { name: "Super Negin", text: "Long, separated red stigmas with the style removed; the most selective all-red cut." },
-          { name: "Negin", text: "All-red stigmas with the style removed, with slightly less strict selection than Super Negin." },
-          { name: "Sargol", text: "Red stigma tips only, with the style removed; threads are shorter." },
+          {
+            name: "Super Negin",
+            text: "Long, separated red stigmas with the style removed; the most selective all-red cut.",
+          },
+          {
+            name: "Negin",
+            text: "All-red stigmas with the style removed, with slightly less strict selection than Super Negin.",
+          },
+          {
+            name: "Sargol",
+            text: "Red stigma tips only, with the style removed; threads are shorter.",
+          },
           { name: "Pushal", text: "Red stigmas with a small part of the style attached." },
-          { name: "Bunch (Dokhtar Pich)", text: "Complete stigmas with the style, tied in bunches." },
-          { name: "Broken Threads (Narmah)", text: "Broken red stigma pieces offered as their own commercial grade." },
+          {
+            name: "Bunch (Dokhtar Pich)",
+            text: "Complete stigmas with the style, tied in bunches.",
+          },
+          {
+            name: "Broken Threads (Narmah)",
+            text: "Broken red stigma pieces offered as their own commercial grade.",
+          },
         ],
       },
       {
@@ -116,7 +138,10 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
         q: "What packaging is available?",
         a: "Decorative metal tins with 250 g net weight. Bulk export and custom packaging can be discussed according to buyer requirements.",
       },
-      { q: "What is the HS code for saffron?", a: "Saffron is classified under HS heading 0910.20. The importing country's tariff classification should be confirmed." },
+      {
+        q: "What is the HS code for saffron?",
+        a: "Saffron is classified under HS heading 0910.20. The importing country's tariff classification should be confirmed.",
+      },
       QUOTE_FAQ("Iranian saffron"),
     ],
   },
@@ -136,9 +161,15 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
       {
         heading: "Iranian pistachio varieties",
         items: [
-          { name: "Akbari", text: "A long, large-kernel variety, widely traded in the premium segment." },
+          {
+            name: "Akbari",
+            text: "A long, large-kernel variety, widely traded in the premium segment.",
+          },
           { name: "Ahmad Aghaei", text: "A long variety with an elongated nut shape." },
-          { name: "Kalleh Ghouchi (Jumbo)", text: "A round, large variety commonly traded as Jumbo." },
+          {
+            name: "Kalleh Ghouchi (Jumbo)",
+            text: "A round, large variety commonly traded as Jumbo.",
+          },
           { name: "Fandoghi", text: "A round, smaller variety widely used for volume trade." },
         ],
       },
@@ -167,7 +198,10 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
       ["Price", "On request"],
     ],
     faqs: [
-      { q: "Which Iranian pistachio varieties are available?", a: "Akbari, Ahmad Aghaei, Kalleh Ghouchi (Jumbo) and Fandoghi." },
+      {
+        q: "Which Iranian pistachio varieties are available?",
+        a: "Akbari, Ahmad Aghaei, Kalleh Ghouchi (Jumbo) and Fandoghi.",
+      },
       {
         q: "How is pistachio ounce size measured?",
         a: "A 142 g sample of in-shell pistachios is divided into groups of five nuts. The number of groups is the ounce size; for example, 26 groups equal 26 ounce. A lower number means larger nuts, a higher number means smaller nuts.",
@@ -199,13 +233,28 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
       {
         heading: "Iranian date varieties",
         items: [
-          { name: "Mazafati", text: "A soft, dark date with a moist texture, popular for direct consumption." },
-          { name: "Piarom", text: "A semi-dry date with a dark skin, a premium variety for retail markets." },
+          {
+            name: "Mazafati",
+            text: "A soft, dark date with a moist texture, popular for direct consumption.",
+          },
+          {
+            name: "Piarom",
+            text: "A semi-dry date with a dark skin, a premium variety for retail markets.",
+          },
           { name: "Zahedi", text: "A dry, golden date suited to bulk trade and food processing." },
-          { name: "Kabkab", text: "A soft to semi-soft date with a sweet taste, traded widely in the region." },
+          {
+            name: "Kabkab",
+            text: "A soft to semi-soft date with a sweet taste, traded widely in the region.",
+          },
           { name: "Rabbi", text: "A semi-dry, dark date with an elongated shape." },
-          { name: "Sayer (Stamaran)", text: "A soft to semi-dry date commonly used for bulk export and processing." },
-          { name: "Shahani", text: "A soft date with a light-brown colour, used for direct consumption." },
+          {
+            name: "Sayer (Stamaran)",
+            text: "A soft to semi-dry date commonly used for bulk export and processing.",
+          },
+          {
+            name: "Shahani",
+            text: "A soft date with a light-brown colour, used for direct consumption.",
+          },
         ],
       },
       {
@@ -225,13 +274,22 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
       ["Price", "On request"],
     ],
     faqs: [
-      { q: "Which Iranian date varieties are available?", a: "Mazafati, Piarom, Zahedi, Kabkab, Rabbi, Sayer (Stamaran) and Shahani." },
-      { q: "What packaging options are available?", a: "Bulk export packaging, retail packaging and custom packaging." },
+      {
+        q: "Which Iranian date varieties are available?",
+        a: "Mazafati, Piarom, Zahedi, Kabkab, Rabbi, Sayer (Stamaran) and Shahani.",
+      },
+      {
+        q: "What packaging options are available?",
+        a: "Bulk export packaging, retail packaging and custom packaging.",
+      },
       {
         q: "What storage and transport conditions are required?",
         a: "They depend on the variety, moisture level, packaging and destination, and are agreed for each order.",
       },
-      { q: "What is the HS code for dates?", a: "Dates are classified under HS heading 0804.10. The importing country's classification should be confirmed." },
+      {
+        q: "What is the HS code for dates?",
+        a: "Dates are classified under HS heading 0804.10. The importing country's classification should be confirmed.",
+      },
       QUOTE_FAQ("Iranian dates"),
     ],
   },
@@ -258,9 +316,18 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
         heading: "Applications",
         items: [
           { name: "Food manufacturing", text: "An ingredient for producers using dried fruit." },
-          { name: "Rice dishes and culinary use", text: "A traditional ingredient in Persian rice dishes such as zereshk polo." },
-          { name: "Food ingredients and processing", text: "For blending, mixes and processed food applications." },
-          { name: "Wholesale distribution", text: "For importers and distributors supplying retail and food-service markets." },
+          {
+            name: "Rice dishes and culinary use",
+            text: "A traditional ingredient in Persian rice dishes such as zereshk polo.",
+          },
+          {
+            name: "Food ingredients and processing",
+            text: "For blending, mixes and processed food applications.",
+          },
+          {
+            name: "Wholesale distribution",
+            text: "For importers and distributors supplying retail and food-service markets.",
+          },
         ],
       },
       {
@@ -307,7 +374,9 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     sections: [
       {
         heading: "Sourced from Saman, Chaharmahal and Bakhtiari",
-        paragraphs: ["Mamra almond kernels are sourced from Saman, in Chaharmahal and Bakhtiari Province, Iran."],
+        paragraphs: [
+          "Mamra almond kernels are sourced from Saman, in Chaharmahal and Bakhtiari Province, Iran.",
+        ],
       },
       {
         heading: "Grades and kernel counts",

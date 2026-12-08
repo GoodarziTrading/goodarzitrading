@@ -4,9 +4,7 @@ import { kc } from "@/data/knowledge-center";
 import { EXPORT_PRODUCTS } from "@/data/export-products";
 import { BUYER_GUIDES } from "@/data/buyer-guides";
 import { TARGET_MARKETS } from "@/data/target-markets";
-
-
-const BASE_URL = "https://www.goodarzitrading.ir";
+import { identityForHost } from "@/lib/site-identity";
 
 interface SitemapEntry {
   path: string;
@@ -17,7 +15,8 @@ interface SitemapEntry {
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
+        const BASE_URL = identityForHost(new URL(request.url).hostname).origin;
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },
@@ -43,11 +42,19 @@ export const Route = createFileRoute("/sitemap.xml")({
         ];
 
         for (const p of EXPORT_PRODUCTS) {
-          entries.push({ path: `/export-products/${p.slug}`, changefreq: "monthly", priority: "0.9" });
+          entries.push({
+            path: `/export-products/${p.slug}`,
+            changefreq: "monthly",
+            priority: "0.9",
+          });
         }
 
         for (const guide of BUYER_GUIDES) {
-          entries.push({ path: `/knowledge/buyer-guides/${guide.slug}`, changefreq: "monthly", priority: "0.8" });
+          entries.push({
+            path: `/knowledge/buyer-guides/${guide.slug}`,
+            changefreq: "monthly",
+            priority: "0.8",
+          });
         }
         for (const market of TARGET_MARKETS) {
           entries.push({ path: `/markets/${market.slug}`, changefreq: "monthly", priority: "0.8" });
@@ -57,10 +64,18 @@ export const Route = createFileRoute("/sitemap.xml")({
           entries.push({ path: `/knowledge/${cat.slug}`, changefreq: "monthly", priority: "0.6" });
         }
         for (const e of kc.registry.entries) {
-          entries.push({ path: `/knowledge/${e.category}/${e.id}`, changefreq: "yearly", priority: "0.55" });
+          entries.push({
+            path: `/knowledge/${e.category}/${e.id}`,
+            changefreq: "yearly",
+            priority: "0.55",
+          });
         }
         for (const r of kc.incoterms.rules) {
-          entries.push({ path: `/incoterms/${r.code.toLowerCase()}`, changefreq: "yearly", priority: "0.6" });
+          entries.push({
+            path: `/incoterms/${r.code.toLowerCase()}`,
+            changefreq: "yearly",
+            priority: "0.6",
+          });
         }
 
         const urls = entries.map((e) =>
@@ -70,7 +85,9 @@ export const Route = createFileRoute("/sitemap.xml")({
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,
-          ].filter(Boolean).join("\n"),
+          ]
+            .filter(Boolean)
+            .join("\n"),
         );
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,

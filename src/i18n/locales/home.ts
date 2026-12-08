@@ -2,11 +2,13 @@ import type { Bundle } from "../types";
 
 export const home: Bundle = {
   en: {
-    "hero.eyebrow": "Iran-based B2B trading company · Tehran",
-    "hero.title.line1": "Iranian Products for",
-    "hero.title.highlight": "International Buyers",
+    "hero.eyebrow": "GOODARZI TRADING",
+    "hero.title.line1": "From Iran to the",
+    "hero.title.highlight": "World.",
+    "hero.values": "Credibility. Commitment. Confidence. Follow-through.",
+    "hero.company": "Iranian Trading & Export Company",
     "hero.desc":
-      "Goodarzi Trading is an Iran-based import and export company and sourcing partner for overseas buyers. We supply Iranian products and coordinate trade documentation, customs, logistics and transit services.",
+      "Delivering direct international trade solutions through reliable business relationships, professional export operations, and a commitment to quality and long-term cooperation.",
     "hero.cta.quote": "Request a Quote",
     "hero.cta.services": "Explore Services",
     "hero.stat.countries.value": "6",
@@ -55,11 +57,14 @@ export const home: Bundle = {
     "services.desc":
       "From sourcing your supplier abroad to clearing goods at the destination port — we handle every link in the chain.",
     "services.importExport.title": "Import & Export",
-    "services.importExport.desc": "Full inbound and outbound trade execution with verified partners.",
+    "services.importExport.desc":
+      "Full inbound and outbound trade execution with verified partners.",
     "services.customsClearance.title": "Customs Clearance",
-    "services.customsClearance.desc": "Documentation, tariffs, declarations and broker coordination.",
+    "services.customsClearance.desc":
+      "Documentation, tariffs, declarations and broker coordination.",
     "services.customsConsulting.title": "Customs Consulting",
-    "services.customsConsulting.desc": "Strategic advice on duties, regulations and trade compliance.",
+    "services.customsConsulting.desc":
+      "Strategic advice on duties, regulations and trade compliance.",
     "services.logistics.title": "International Logistics",
     "services.logistics.desc": "Multi-modal freight: sea, air, land and rail across continents.",
     "services.sourcing.title": "Product Sourcing",
@@ -90,10 +95,12 @@ export const home: Bundle = {
       "Goodarzi Trading streamlined our entire supply chain into Iran. Customs cleared in record time.",
     "testimonials.t1.name": "A. Hosseini",
     "testimonials.t1.role": "Procurement Director",
-    "testimonials.t2.quote": "Professional, reliable and deeply knowledgeable about international trade regulations.",
+    "testimonials.t2.quote":
+      "Professional, reliable and deeply knowledgeable about international trade regulations.",
     "testimonials.t2.name": "M. Karimi",
     "testimonials.t2.role": "CEO, Industrial Group",
-    "testimonials.t3.quote": "Their sourcing team found us a better supplier in 3 weeks. Highly recommended.",
+    "testimonials.t3.quote":
+      "Their sourcing team found us a better supplier in 3 weeks. Highly recommended.",
     "testimonials.t3.name": "S. Ahmadi",
     "testimonials.t3.role": "Founder, Retail Chain",
 
@@ -141,11 +148,13 @@ export const home: Bundle = {
     "cta.contact": "Contact Us",
   },
   fa: {
-    "hero.eyebrow": "تهران · خانه تجاری معتبر",
-    "hero.title.line1": "راهکارهای واردات و صادرات",
-    "hero.title.highlight": "جهانی",
+    "hero.eyebrow": "GOODARZI TRADING",
+    "hero.title.line1": "From Iran to the",
+    "hero.title.highlight": "World.",
+    "hero.values": "Credibility. Commitment. Confidence. Follow-through.",
+    "hero.company": "شرکت بازرگانی و صادراتی ایرانی",
     "hero.desc":
-      "بازرگانی گودرزی، تولیدکنندگان، تأمین‌کنندگان و خریداران را در سراسر قاره‌ها به هم متصل می‌کند — با تخصصی در گمرک، لجستیک و تأمین کالا که ریشه در دهه‌ها تجارت بین‌المللی دارد.",
+      "ارائه راهکارهای مستقیم تجارت بین‌المللی از طریق روابط تجاری قابل‌اعتماد، عملیات حرفه‌ای صادرات و تعهد به کیفیت و همکاری بلندمدت.",
     "hero.cta.quote": "درخواست استعلام قیمت",
     "hero.cta.services": "مشاهده خدمات",
     "hero.stat.countries.value": "+۴۰",
@@ -206,7 +215,8 @@ export const home: Bundle = {
     "services.verification.title": "راستی‌آزمایی تأمین‌کننده",
     "services.verification.desc": "بازرسی، ممیزی و بررسی دقیق پیش از تعهد.",
     "services.documentation.title": "مستندات تجاری",
-    "services.documentation.desc": "فاکتور، بارنامه، اعتبار اسنادی، گواهی مبدأ و لیست بسته‌بندی طبق استاندارد.",
+    "services.documentation.desc":
+      "فاکتور، بارنامه، اعتبار اسنادی، گواهی مبدأ و لیست بسته‌بندی طبق استاندارد.",
     "services.freight.title": "حمل هوایی و دریایی",
     "services.freight.desc": "مسیریابی بهینه و شرکای حمل‌ونقل مقرون‌به‌صرفه.",
     "services.intelligence.title": "اطلاعات بازار",
@@ -229,10 +239,12 @@ export const home: Bundle = {
       "بازرگانی گودرزی کل زنجیره تأمین ما به ایران را ساده کرد. ترخیص گمرکی در زمانی رکوردی انجام شد.",
     "testimonials.t1.name": "الف. حسینی",
     "testimonials.t1.role": "مدیر تدارکات",
-    "testimonials.t2.quote": "حرفه‌ای، قابل‌اعتماد و دارای دانش عمیق در مورد مقررات تجارت بین‌المللی.",
+    "testimonials.t2.quote":
+      "حرفه‌ای، قابل‌اعتماد و دارای دانش عمیق در مورد مقررات تجارت بین‌المللی.",
     "testimonials.t2.name": "م. کریمی",
     "testimonials.t2.role": "مدیرعامل گروه صنعتی",
-    "testimonials.t3.quote": "تیم تأمین کالای آن‌ها در ۳ هفته تأمین‌کننده بهتری برای ما پیدا کرد. بسیار توصیه می‌شود.",
+    "testimonials.t3.quote":
+      "تیم تأمین کالای آن‌ها در ۳ هفته تأمین‌کننده بهتری برای ما پیدا کرد. بسیار توصیه می‌شود.",
     "testimonials.t3.name": "س. احمدی",
     "testimonials.t3.role": "بنیان‌گذار زنجیره خرده‌فروشی",
 
@@ -280,11 +292,13 @@ export const home: Bundle = {
     "cta.contact": "تماس با ما",
   },
   ar: {
-    "hero.eyebrow": "طهران · بيت تجاري عريق",
-    "hero.title.line1": "حلول الاستيراد والتصدير",
-    "hero.title.highlight": "العالمية",
+    "hero.eyebrow": "GOODARZI TRADING",
+    "hero.title.line1": "From Iran to the",
+    "hero.title.highlight": "World.",
+    "hero.values": "Credibility. Commitment. Confidence. Follow-through.",
+    "hero.company": "شركة إيرانية للتجارة والتصدير",
     "hero.desc":
-      "تربط شركة كودرزي التجارية المصنّعين والموردين والمشترين عبر القارات — بخبرة متكاملة في الجمارك واللوجستيات والتوريد متجذرة في عقود من التجارة الدولية.",
+      "نقدم حلولاً مباشرة للتجارة الدولية من خلال علاقات تجارية موثوقة، وعمليات تصدير احترافية، والتزام بالجودة والتعاون طويل الأمد.",
     "hero.cta.quote": "طلب عرض سعر",
     "hero.cta.services": "استكشاف الخدمات",
     "hero.stat.countries.value": "+40",
@@ -345,7 +359,8 @@ export const home: Bundle = {
     "services.verification.title": "التحقق من الموردين",
     "services.verification.desc": "عمليات تدقيق وتفتيش وعناية واجبة قبل الالتزام.",
     "services.documentation.title": "التوثيق التجاري",
-    "services.documentation.desc": "فواتير، بوليصة شحن، اعتماد مستندي، شهادة منشأ وقوائم تعبئة حسب المعايير.",
+    "services.documentation.desc":
+      "فواتير، بوليصة شحن، اعتماد مستندي، شهادة منشأ وقوائم تعبئة حسب المعايير.",
     "services.freight.title": "الشحن الجوي والبحري",
     "services.freight.desc": "توجيه محسّن وشركاء شحن فعّالون من حيث التكلفة.",
     "services.intelligence.title": "استخبارات السوق",

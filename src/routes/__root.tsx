@@ -10,16 +10,18 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import "@fontsource/noto-sans-sc/400.css";
+import "@fontsource/noto-sans-jp/400.css";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import { WhatsAppFab } from "../components/site/WhatsAppFab";
+import { EmailFab } from "../components/site/EmailFab";
 import { LanguageProvider } from "../i18n/LanguageProvider";
 import { Analytics } from "@vercel/analytics/react";
 import { initGoogleAnalytics, trackPageView } from "../lib/analytics";
-
-
+import { getSiteIdentity } from "../lib/site-identity";
 
 function NotFoundComponent() {
   return (
@@ -87,20 +89,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Goodarzi Trading — Global Import & Export Solutions" },
-      { name: "keywords", content: "import export Iran, buy from Iran, Iranian saffron exporter, Iran pistachio supplier, Iranian Mamra almonds, buy Iranian dates, Iran bitumen supplier, international trade Iran, freight forwarding, IRICA customs, Tehran Chamber of Commerce, world traders, chamber of commerce members, goodarzi trading, بازرگانی گودرزی, واردات صادرات ایران, تجارت بین الملل, صادرات زعفران, صادرات پسته, بازرگانان جهان" },
-      { name: "description", content: "Iran-based import & export company. Buy Iranian saffron, pistachio, dates, barberry, dried fruits, nuts and Mamra almonds. Trade, customs and logistics support from Tehran." },
+      {
+        name: "keywords",
+        content:
+          "import export Iran, buy from Iran, Iranian saffron exporter, Iran pistachio supplier, Iranian Mamra almonds, buy Iranian dates, Iran bitumen supplier, international trade Iran, freight forwarding, IRICA customs, Tehran Chamber of Commerce, world traders, chamber of commerce members, goodarzi trading, بازرگانی گودرزی, واردات صادرات ایران, تجارت بین الملل, صادرات زعفران, صادرات پسته, بازرگانان جهان",
+      },
+      {
+        name: "description",
+        content:
+          "Iran-based import & export company. Buy Iranian saffron, pistachio, dates, barberry, dried fruits, nuts and Mamra almonds. Trade, customs and logistics support from Tehran.",
+      },
       { name: "author", content: "Goodarzi Trading" },
       { name: "google-site-verification", content: "DVsriVrhxiWjRyJJaweJ1-xQMP3hNRqyWHvqVLKAYkk" },
       { property: "og:site_name", content: "Goodarzi Trading" },
-      { property: "og:image", content: "https://www.goodarzitrading.ir/goodarzi-trading-logo.png" },
-      { name: "twitter:image", content: "https://www.goodarzitrading.ir/goodarzi-trading-logo.png" },
+      { property: "og:image", content: `${getSiteIdentity().origin}/goodarzi-trading-logo.png` },
+      { name: "twitter:image", content: `${getSiteIdentity().origin}/goodarzi-trading-logo.png` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a1e3f" },
       { property: "og:title", content: "Goodarzi Trading — Global Import & Export Solutions" },
       { name: "twitter:title", content: "Goodarzi Trading — Global Import & Export Solutions" },
-      { property: "og:description", content: "International import, export, customs consulting and logistics from Tehran. Active member of Tehran Chamber of Commerce." },
-      { name: "twitter:description", content: "International import, export, customs consulting and logistics from Tehran. Active member of Tehran Chamber of Commerce." },
+      {
+        property: "og:description",
+        content:
+          "International import, export, customs consulting and logistics from Tehran. Active member of Tehran Chamber of Commerce.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "International import, export, customs consulting and logistics from Tehran. Active member of Tehran Chamber of Commerce.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -119,13 +137,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          "@id": "https://www.goodarzitrading.ir/#organization",
+          "@id": `${getSiteIdentity().origin}/#organization`,
           name: "Goodarzi Trading",
           alternateName: "بازرگانی گودرزی",
-          url: "https://www.goodarzitrading.ir",
-          logo: "https://www.goodarzitrading.ir/goodarzi-trading-logo.png",
-          image: "https://www.goodarzitrading.ir/goodarzi-trading-logo.png",
-          email: "info@goodarzitrading.ir",
+          url: getSiteIdentity().origin,
+          logo: `${getSiteIdentity().origin}/goodarzi-trading-logo.png`,
+          image: `${getSiteIdentity().origin}/goodarzi-trading-logo.png`,
+          email: getSiteIdentity().email,
           description:
             "Iran-based import and export company providing sourcing, customs consulting, and international logistics support.",
           founder: { "@type": "Person", name: "Mehdi Goodarzi" },
@@ -140,25 +158,68 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "ContactPoint",
               telephone: "+98-21-44511076",
               contactType: "sales",
-              areaServed: ["AE","SA","QA","OM","KW","IQ","TR","DE","FR","ES","IT","NL","RU","AM","AZ","KZ","UZ","TM","CN","IN","MY","ID","JP","KR","KE","ZA","EG","NG","MA","CA","BR","AR","MX","CL"],
-              availableLanguage: ["English","Persian","Arabic"],
+              areaServed: [
+                "AE",
+                "SA",
+                "QA",
+                "OM",
+                "KW",
+                "IQ",
+                "TR",
+                "DE",
+                "FR",
+                "ES",
+                "IT",
+                "NL",
+                "RU",
+                "AM",
+                "AZ",
+                "KZ",
+                "UZ",
+                "TM",
+                "CN",
+                "IN",
+                "MY",
+                "ID",
+                "JP",
+                "KR",
+                "KE",
+                "ZA",
+                "EG",
+                "NG",
+                "MA",
+                "CA",
+                "BR",
+                "AR",
+                "MX",
+                "CL",
+              ],
+              availableLanguage: ["English", "Persian", "Arabic"],
             },
             {
               "@type": "ContactPoint",
               telephone: "+98-919-123-8554",
               contactType: "customer service",
-              contactOption: "TollFree",
-              availableLanguage: ["English","Persian","Arabic"],
+              availableLanguage: ["English", "Persian", "Arabic"],
             },
           ],
           sameAs: [],
           memberOf: [
-            { "@type": "Organization", name: "Tehran Chamber of Commerce, Industries, Mines & Agriculture (TCCIMA)" },
+            {
+              "@type": "Organization",
+              name: "Tehran Chamber of Commerce, Industries, Mines & Agriculture (TCCIMA)",
+            },
           ],
           knowsAbout: [
-            "Iranian saffron export","Iranian pistachio export","Iranian dates export",
-            "Iranian barberry","Iranian dried fruits and nuts","Iranian Mamra almonds",
-            "IRICA customs clearance","International freight forwarding","Incoterms 2020",
+            "Iranian saffron export",
+            "Iranian pistachio export",
+            "Iranian dates export",
+            "Iranian barberry",
+            "Iranian dried fruits and nuts",
+            "Iranian Mamra almonds",
+            "IRICA customs clearance",
+            "International freight forwarding",
+            "Incoterms 2020",
           ],
         }),
       },
@@ -167,10 +228,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          "@id": "https://www.goodarzitrading.ir/#website",
+          "@id": `${getSiteIdentity().origin}/#website`,
           name: "Goodarzi Trading",
-          url: "https://www.goodarzitrading.ir",
-          publisher: { "@id": "https://www.goodarzitrading.ir/#organization" },
+          url: getSiteIdentity().origin,
+          publisher: { "@id": `${getSiteIdentity().origin}/#organization` },
           inLanguage: ["en", "fa", "ar"],
         }),
       },
@@ -181,7 +242,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
-
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
@@ -213,16 +273,25 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <Header />
-        <main className="min-h-screen">
-          <Outlet />
-        </main>
-        <Footer />
-        <WhatsAppFab />
+        <div
+          data-scroll-restoration-id="site-content"
+          role="region"
+          aria-label="Page content"
+          tabIndex={0}
+          className="h-[calc(100dvh-5rem)] overflow-y-auto sm:contents"
+        >
+          <Header />
+          <main className="min-h-screen">
+            <Outlet />
+          </main>
+          <Footer />
+        </div>
+        <div className="fixed inset-x-0 bottom-0 z-40 flex h-20 items-center justify-end gap-4 border-t border-border bg-background px-5 sm:contents">
+          <EmailFab />
+          <WhatsAppFab />
+        </div>
         <Analytics />
       </LanguageProvider>
     </QueryClientProvider>
   );
-
 }
-

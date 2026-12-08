@@ -17,9 +17,11 @@ export const network: Bundle = {
     chambersTitle: "Chamber of Commerce Members",
     chambersDesc: "TCCIMA, joint chambers, and international chamber networks.",
     manufacturersTitle: "Manufacturers & Producers",
-    manufacturersDesc: "Iranian producers seeking qualified export representation for defined markets or identified buyer requirements.",
+    manufacturersDesc:
+      "Iranian producers seeking qualified export representation for defined markets or identified buyer requirements.",
     tradingHousesTitle: "Established Trading Companies & Authorized Representatives",
-    tradingHousesDesc: "Established overseas trading companies and authorized representatives acting for an identified buyer or defined sourcing requirement.",
+    tradingHousesDesc:
+      "Established overseas trading companies and authorized representatives acting for an identified buyer or defined sourcing requirement.",
 
     affiliationsEyebrow: "Chamber affiliations",
     affiliationsTitle: "Verified through official chambers",
@@ -41,7 +43,8 @@ export const network: Bundle = {
     regionEuName: "European Union",
     regionEuCountries: "Germany · France · Spain · Italy · Netherlands · Poland",
     regionEurasiaName: "Eurasia & CIS",
-    regionEurasiaCountries: "Russia · Armenia · Azerbaijan · Kazakhstan · Uzbekistan · Turkmenistan",
+    regionEurasiaCountries:
+      "Russia · Armenia · Azerbaijan · Kazakhstan · Uzbekistan · Turkmenistan",
     regionApacName: "Asia-Pacific",
     regionApacCountries: "China · India · Malaysia · Indonesia · Japan · South Korea",
     regionAfricaName: "Africa",
@@ -50,7 +53,8 @@ export const network: Bundle = {
     regionAmericasCountries: "Canada · Brazil · Argentina · Mexico · Chile",
 
     joinEyebrow: "Qualified business inquiries",
-    joinTitle: "Are you an importer, established trading company, distributor, manufacturer, or chamber member?",
+    joinTitle:
+      "Are you an importer, established trading company, distributor, manufacturer, or chamber member?",
     joinDesc:
       "Introduce your registered company, the markets you serve, and your specific sourcing, distribution, or export requirement. Authorized representatives should identify the buyer or organization they represent. We review qualified business inquiries and reply within one business day.",
     joinSendInquiry: "Submit a Qualified Business Inquiry",
@@ -161,8 +165,7 @@ export const network: Bundle = {
 
     joinEyebrow: "انضم إلى الشبكة",
     joinTitle: "هل أنت تاجر أو مستورد أو عضو في غرفة تجارية؟",
-    joinDesc:
-      "عرّفنا بشركتك والأسواق التي تخدمها. سنرد باقتراح شراكة خلال يوم عمل واحد.",
+    joinDesc: "عرّفنا بشركتك والأسواق التي تخدمها. سنرد باقتراح شراكة خلال يوم عمل واحد.",
     joinSendInquiry: "إرسال طلب شراكة",
     joinContact: "تواصل معنا مباشرة",
   },

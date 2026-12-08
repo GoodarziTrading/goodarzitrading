@@ -69,7 +69,10 @@ export const TRANSLATION_UNAVAILABLE: Record<Lang, string> = {
 };
 
 /** Localized text without machine translation: falls back to English with a notice flag. */
-export function localized(text: I18nText | undefined, lang: Lang): { value: string; fallback: boolean } {
+export function localized(
+  text: I18nText | undefined,
+  lang: Lang,
+): { value: string; fallback: boolean } {
   if (!text) return { value: "", fallback: false };
   const v = (text as Record<string, string | undefined>)[lang];
   if (v && v.trim()) return { value: v, fallback: false };

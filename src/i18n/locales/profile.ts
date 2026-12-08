@@ -48,8 +48,7 @@ export const profile: Bundle = {
   fa: {
     "hero.eyebrow": "پروفایل شرکت",
     "hero.title": "نگاهی به بازرگانی گودرزی.",
-    "hero.description":
-      "تاریخچه، تجربه و ردپای جهانی یک خانه تجاری ایرانی معتبر.",
+    "hero.description": "تاریخچه، تجربه و ردپای جهانی یک خانه تجاری ایرانی معتبر.",
     "history.eyebrow": "تاریخچه",
     "history.title": "دو دهه تجارت بین‌المللی",
     "history.desc":
@@ -92,8 +91,7 @@ export const profile: Bundle = {
   ar: {
     "hero.eyebrow": "ملف الشركة",
     "hero.title": "شركة كودرزي التجارية في لمحة.",
-    "hero.description":
-      "التاريخ والخبرة والانتشار العالمي لبيت تجاري إيراني عريق.",
+    "hero.description": "التاريخ والخبرة والانتشار العالمي لبيت تجاري إيراني عريق.",
     "history.eyebrow": "التاريخ",
     "history.title": "عقدان من التجارة الدولية",
     "history.desc":
