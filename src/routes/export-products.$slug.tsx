@@ -181,6 +181,14 @@ function ProductPage() {
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp Export Sales
               </a>
+              {product.slug === "iranian-saffron" && (
+                <a
+                  href="#saffron-documents"
+                  className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10"
+                >
+                  View saffron price list <ArrowRight className="h-4 w-4" />
+                </a>
+              )}
             </div>
           </div>
           <div className="overflow-hidden rounded-sm">
@@ -265,10 +273,18 @@ function ProductPage() {
                   Iranian Saffron Price List &amp; Catalogue
                 </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                  Review the official Iranian Saffron Price List for current price-per-kg references
-                  by grade, then use the catalogue for approved product, packaging and ordering
-                  information. Contact export sales for a quotation for your grade, quantity and
-                  destination.
+                  View our saffron price list in US dollars per kilogram for Super Negin, Negin,
+                  Sargol, Pushal, Dasteh, Narmeh and white saffron. The list is a reference and does
+                  not show a validity date; prices and availability may change. Contact export sales
+                  for a current quotation based on your grade, quantity, packing and destination.
+                </p>
+                <p
+                  lang="fa"
+                  dir="rtl"
+                  className="mt-3 text-sm leading-relaxed text-muted-foreground"
+                >
+                  لیست قیمت زعفران صادراتی بر اساس نوع زعفران و به دلار برای هر کیلوگرم در تصویر زیر
+                  آمده است. برای استعلام قیمت روز و شرایط صادرات با ما تماس بگیرید.
                 </p>
                 <div className="mt-6 grid gap-5 md:grid-cols-2">
                   <article className="overflow-hidden rounded-sm border border-border bg-card">
