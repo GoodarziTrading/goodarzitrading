@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
 import { SITE_URL, getExportProduct } from "@/data/export-products";
 import { whatsappLink } from "@/lib/whatsapp";
+import { SaffronPriceTable } from "@/components/site/SaffronPriceTable";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
 
 const URL = `${SITE_URL}/iranian-saffron-exporter`;
@@ -226,6 +227,7 @@ function SaffronPage() {
             from 1 kg upwards.
           </p>
 
+          <SaffronPriceTable />
           <h2 className="mt-14 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
             Saffron grades
           </h2>
