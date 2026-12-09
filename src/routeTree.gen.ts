@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExportProductsRouteImport } from './routes/export-products'
@@ -36,6 +37,8 @@ import { Route as KnowledgeIndexRouteImport } from './routes/knowledge.index'
 import { Route as KnowledgeCategoryRouteImport } from './routes/knowledge.$category'
 import { Route as MarketsRegionRouteImport } from './routes/markets.$region'
 import { Route as ZhIranianSaffronSupplierRouteImport } from './routes/zh.iranian-saffron-supplier'
+import { Route as ApiAdminAuthRouteImport } from './routes/api.admin.auth'
+import { Route as ApiAdminPublishRouteImport } from './routes/api.admin.publish'
 import { Route as KnowledgeCategoryEntryRouteImport } from './routes/knowledge.$category.$entry'
 import { Route as KnowledgeBuyerGuidesSlugRouteImport } from './routes/knowledge.buyer-guides.$slug'
 
@@ -47,6 +50,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -177,6 +185,16 @@ const ZhIranianSaffronSupplierRoute =
     path: '/zh/iranian-saffron-supplier',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiAdminAuthRoute = ApiAdminAuthRouteImport.update({
+  id: '/api/admin/auth',
+  path: '/api/admin/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminPublishRoute = ApiAdminPublishRouteImport.update({
+  id: '/api/admin/publish',
+  path: '/api/admin/publish',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KnowledgeCategoryEntryRoute = KnowledgeCategoryEntryRouteImport.update({
   id: '/$entry',
   path: '/$entry',
@@ -192,6 +210,7 @@ const KnowledgeBuyerGuidesSlugRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/export-products': typeof ExportProductsRouteWithChildren
@@ -217,12 +236,15 @@ export interface FileRoutesByFullPath {
   '/export-products/': typeof ExportProductsIndexRoute
   '/incoterms/': typeof IncotermsIndexRoute
   '/knowledge/': typeof KnowledgeIndexRoute
+  '/api/admin/auth': typeof ApiAdminAuthRoute
+  '/api/admin/publish': typeof ApiAdminPublishRoute
   '/knowledge/$category/$entry': typeof KnowledgeCategoryEntryRoute
   '/knowledge/buyer-guides/$slug': typeof KnowledgeBuyerGuidesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -247,6 +269,8 @@ export interface FileRoutesByTo {
   '/export-products': typeof ExportProductsIndexRoute
   '/incoterms': typeof IncotermsIndexRoute
   '/knowledge': typeof KnowledgeIndexRoute
+  '/api/admin/auth': typeof ApiAdminAuthRoute
+  '/api/admin/publish': typeof ApiAdminPublishRoute
   '/knowledge/$category/$entry': typeof KnowledgeCategoryEntryRoute
   '/knowledge/buyer-guides/$slug': typeof KnowledgeBuyerGuidesSlugRoute
 }
@@ -254,6 +278,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/blog': typeof BlogRoute
   '/contact': typeof ContactRoute
   '/export-products': typeof ExportProductsRouteWithChildren
@@ -279,6 +304,8 @@ export interface FileRoutesById {
   '/export-products/': typeof ExportProductsIndexRoute
   '/incoterms/': typeof IncotermsIndexRoute
   '/knowledge/': typeof KnowledgeIndexRoute
+  '/api/admin/auth': typeof ApiAdminAuthRoute
+  '/api/admin/publish': typeof ApiAdminPublishRoute
   '/knowledge/$category/$entry': typeof KnowledgeCategoryEntryRoute
   '/knowledge/buyer-guides/$slug': typeof KnowledgeBuyerGuidesSlugRoute
 }
@@ -287,6 +314,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/blog'
     | '/contact'
     | '/export-products'
@@ -312,12 +340,15 @@ export interface FileRouteTypes {
     | '/export-products/'
     | '/incoterms/'
     | '/knowledge/'
+    | '/api/admin/auth'
+    | '/api/admin/publish'
     | '/knowledge/$category/$entry'
     | '/knowledge/buyer-guides/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/admin'
     | '/blog'
     | '/contact'
     | '/faq'
@@ -342,12 +373,15 @@ export interface FileRouteTypes {
     | '/export-products'
     | '/incoterms'
     | '/knowledge'
+    | '/api/admin/auth'
+    | '/api/admin/publish'
     | '/knowledge/$category/$entry'
     | '/knowledge/buyer-guides/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/blog'
     | '/contact'
     | '/export-products'
@@ -373,6 +407,8 @@ export interface FileRouteTypes {
     | '/export-products/'
     | '/incoterms/'
     | '/knowledge/'
+    | '/api/admin/auth'
+    | '/api/admin/publish'
     | '/knowledge/$category/$entry'
     | '/knowledge/buyer-guides/$slug'
   fileRoutesById: FileRoutesById
@@ -380,6 +416,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
   BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
   ExportProductsRoute: typeof ExportProductsRouteWithChildren
@@ -403,6 +440,8 @@ export interface RootRouteChildren {
   ZhIranianSaffronSupplierRoute: typeof ZhIranianSaffronSupplierRoute
   IncotermsIndexRoute: typeof IncotermsIndexRoute
   KnowledgeIndexRoute: typeof KnowledgeIndexRoute
+  ApiAdminAuthRoute: typeof ApiAdminAuthRoute
+  ApiAdminPublishRoute: typeof ApiAdminPublishRoute
   KnowledgeBuyerGuidesSlugRoute: typeof KnowledgeBuyerGuidesSlugRoute
 }
 
@@ -420,6 +459,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -597,6 +643,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZhIranianSaffronSupplierRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/auth': {
+      id: '/api/admin/auth'
+      path: '/api/admin/auth'
+      fullPath: '/api/admin/auth'
+      preLoaderRoute: typeof ApiAdminAuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/publish': {
+      id: '/api/admin/publish'
+      path: '/api/admin/publish'
+      fullPath: '/api/admin/publish'
+      preLoaderRoute: typeof ApiAdminPublishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/knowledge/$category/$entry': {
       id: '/knowledge/$category/$entry'
       path: '/$entry'
@@ -642,6 +702,7 @@ const KnowledgeCategoryRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
   BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
   ExportProductsRoute: ExportProductsRouteWithChildren,
@@ -665,6 +726,8 @@ const rootRouteChildren: RootRouteChildren = {
   ZhIranianSaffronSupplierRoute: ZhIranianSaffronSupplierRoute,
   IncotermsIndexRoute: IncotermsIndexRoute,
   KnowledgeIndexRoute: KnowledgeIndexRoute,
+  ApiAdminAuthRoute: ApiAdminAuthRoute,
+  ApiAdminPublishRoute: ApiAdminPublishRoute,
   KnowledgeBuyerGuidesSlugRoute: KnowledgeBuyerGuidesSlugRoute,
 }
 export const routeTree = rootRouteImport
