@@ -3,35 +3,43 @@
   "prices": [
     {
       "grade": "Super Negin",
-      "usdPerKg": 1327.5
+      "usdPerKg": 1356.3
     },
     {
       "grade": "Negin",
-      "usdPerKg": 1278
+      "usdPerKg": 1310.04
     },
     {
       "grade": "Sargol Super",
-      "usdPerKg": 1240.2
+      "usdPerKg": 1263.73
     },
     {
       "grade": "Sargol Qaenat",
-      "usdPerKg": 1179
+      "usdPerKg": 1217.41
+    },
+    {
+      "grade": "Pushal Ghalamdar Super",
+      "usdPerKg": 1175.51
+    },
+    {
+      "grade": "Pushal Ghalamdar",
+      "usdPerKg": 1100.89
     },
     {
       "grade": "Pushal Regular",
-      "usdPerKg": 1026.9
+      "usdPerKg": 1063.76
     },
     {
       "grade": "Dasteh (Dokhtarpich)",
-      "usdPerKg": 954.9
+      "usdPerKg": 990.25
     },
     {
       "grade": "Narmeh",
-      "usdPerKg": 1050.3
+      "usdPerKg": 1085.09
     },
     {
-      "grade": "White Saffron (Risheh)",
-      "usdPerKg": 108.9
+      "grade": "White Saffron (Rishe)",
+      "usdPerKg": 113.95
     }
   ]
 }
