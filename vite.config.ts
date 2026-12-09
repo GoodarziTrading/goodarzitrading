@@ -10,7 +10,7 @@ import cmsConfig from "./v0-cms.config";
 
 const cms = createCms({ config: cmsConfig });
 const virtualPriceId = "virtual:saffron-prices";
-const resolvedPriceId = `\\0${virtualPriceId}`;
+const resolvedPriceId = `\0${virtualPriceId}`;
 
 export default defineConfig({
   vite: {
