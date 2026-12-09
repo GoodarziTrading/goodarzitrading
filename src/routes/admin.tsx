@@ -1,18 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import prices from "virtual:saffron-prices";
 
-const initialPrices = [
-  ["Super Negin", 1356.35],
-  ["Negin", 1310.04],
-  ["Sargol Super", 1263.73],
-  ["Sargol Qaenat", 1217.41],
-  ["Pushal Ghalamdar Super", 1175.51],
-  ["Pushal Ghalamdar", 1100.89],
-  ["Pushal Regular", 1063.76],
-  ["Dasteh (Dokhtarpich)", 990.25],
-  ["Narmeh", 1085.09],
-  ["White Saffron (Rishe)", 113.95],
-] as const;
+const initialPrices = prices.map(({ grade, usdPerKg }) => ({
+  grade,
+  price: usdPerKg.toFixed(2),
+}));
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -26,14 +19,11 @@ export const Route = createFileRoute("/admin")({
 
 function SaffronAdminPreview() {
   const [prices, setPrices] = useState(() =>
-    initialPrices.map(([grade, price]) => ({ grade, price: price.toFixed(2) })),
+    initialPrices.map((item) => ({ ...item })),
   );
   const [notice, setNotice] = useState("");
   const changed = useMemo(
-    () =>
-      prices.some(
-        (item, index) => item.price !== initialPrices[index][1].toFixed(2),
-      ),
+    () => prices.some((item, index) => item.price !== initialPrices[index].price),
     [prices],
   );
 
@@ -78,10 +68,10 @@ function SaffronAdminPreview() {
                 Preview mode — changes are not saved
               </h2>
               <p className="mt-1 text-sm leading-6 text-amber-900">
-                This is a visual draft. Secure administrator sign-in and the
-                database connection have not been activated. Prices edited here
-                stay only in this browser session and do not change the public
-                website.
+                This preview reads the same approved price source as the public saffron
+                table and price graphic. Editing values here only changes this browser
+                session. Secure administrator sign-in and persistent saving are not
+                enabled, so the public website is not changed.
               </p>
             </div>
           </div>
@@ -92,7 +82,7 @@ function SaffronAdminPreview() {
             <div>
               <h2 className="font-semibold">Current saffron grades</h2>
               <p className="mt-1 text-xs text-slate-500">
-                {prices.length} products · draft values
+                {prices.length} products · values loaded from the website price source
               </p>
             </div>
             <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
@@ -131,19 +121,14 @@ function SaffronAdminPreview() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-5 py-4 sm:px-6">
             <p className="text-xs text-slate-500">
-              {changed ? "Unsaved local preview edits" : "Showing approved reference prices"}
+              {changed ? "Unsaved local preview edits" : "Showing current website reference prices"}
             </p>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => {
-                  setPrices(
-                    initialPrices.map(([grade, price]) => ({
-                      grade,
-                      price: price.toFixed(2),
-                    })),
-                  );
-                  setNotice("Preview values reset.");
+                  setPrices(initialPrices.map((item) => ({ ...item })));
+                  setNotice("Preview values reset to the website price source.");
                 }}
                 className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-50"
               >
@@ -152,7 +137,7 @@ function SaffronAdminPreview() {
               <button
                 type="button"
                 disabled
-                title="Secure sign-in and database setup are required first"
+                title="Secure sign-in and persistent storage are required first"
                 className="cursor-not-allowed rounded-lg bg-slate-300 px-4 py-2 text-sm font-semibold text-slate-600"
               >
                 Save prices
@@ -167,10 +152,9 @@ function SaffronAdminPreview() {
         </section>
 
         <p className="mt-5 text-xs leading-5 text-slate-500">
-          Security note: this preview intentionally has no login form, secret,
-          or write endpoint. Production price changes remain disabled until
-          server-side authentication, database permissions, and audit logging
-          are configured and tested.
+          Security: this preview has no login form, secret, or write endpoint. Production
+          changes remain disabled until server-side authentication, database permissions,
+          and audit logging are configured and tested.
         </p>
       </div>
     </main>
