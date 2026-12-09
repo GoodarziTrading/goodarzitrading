@@ -1,7 +1,21 @@
-import prices from "virtual:saffron-prices";
+import saffronPriceData from "virtual:saffron-prices";
+
+const { prices, updatedAt } = saffronPriceData;
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
+
+const formatUpdatedAt = (value: string | null) => {
+  if (!value) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+};
 
 const imageGrades = [
   "Super Negin", "Negin", "Sargol Super", "Sargol Qaenat", "Pushal Ghalamdar Super",
@@ -9,8 +23,15 @@ const imageGrades = [
 ];
 
 export function SaffronPriceTable() {
+  const publishedDate = formatUpdatedAt(updatedAt);
+
   return (
     <div className="mt-6 overflow-hidden rounded-sm border border-border bg-card">
+      {publishedDate && (
+        <p className="border-b border-border px-5 py-3 text-sm text-muted-foreground">
+          Last updated: <time dateTime={updatedAt ?? undefined}>{publishedDate}</time>
+        </p>
+      )}
       <div className="relative w-full [container-type:inline-size]" aria-hidden="true">
         <img
           src="/saffron-price-template.jpg"
