@@ -39,11 +39,11 @@ export const Route = createFileRoute("/api/admin/publish")({
         if (!get.ok) return Response.json({ error: "Could not read the current price source from GitHub." }, { status: 502 });
         const file: any = await get.json();
         const decoded = Buffer.from(file.content.replace(/\n/g, ""), "base64").toString("utf8");
-        const updated = decoded.replace(/^updatedAt:\s*.*$/m, `updatedAt: "${new Date().toISOString().slice(0, 10)}"`).replace(/(usdPerKg:\s*)[0-9]+(?:\.[0-9]+)?/g, (_match, prefix, index) => prefix + prices.shift?.() );
         // Rebuild only numeric values in source order; preserve all other Markdown/frontmatter.
         const numeric = body.prices.map((p: any) => p.usdPerKg.toFixed(2));
         let cursor = 0;
         const finalContent = decoded.replace(/^updatedAt:\s*.*$/m, `updatedAt: "${new Date().toISOString().slice(0, 10)}"`).replace(/(usdPerKg:\s*)[0-9]+(?:\.[0-9]+)?/g, (_match, prefix) => prefix + numeric[cursor++]);
+        if (cursor !== numeric.length) return Response.json({ error: "The price source does not contain the expected 10 price entries." }, { status: 500 });
         const put = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
           method: "PUT",
           headers: { ...headers, "Content-Type": "application/json" },
