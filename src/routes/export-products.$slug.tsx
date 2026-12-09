@@ -5,6 +5,7 @@ import { EXPORT_PRODUCTS, SITE_URL, getExportProduct } from "@/data/export-produ
 import { whatsappLink } from "@/lib/whatsapp";
 import { DETAIL_DOCS_NOTE, getProductDetail } from "@/data/product-details";
 import { SAFFRON_LOCALES } from "@/data/saffron-locales";
+import { SaffronPriceTable } from "@/components/site/SaffronPriceTable";
 import datesCatalogue from "@/assets/catalogues/GoodarziTrading_Mazafati_Dates_Catalogue_EN.pdf.asset.json";
 import { Button } from "@/components/ui/button";
 
@@ -241,28 +242,11 @@ function ProductPage() {
                   Review the official Iranian Saffron Price List for current price-per-kg references by grade, then use the catalogue for approved product, packaging and ordering information. Contact export sales for a quotation for your grade, quantity and destination.
                 </p>
                 <div className="mt-6 grid gap-5 md:grid-cols-2">
-                  <article className="overflow-hidden rounded-sm border border-border bg-card">
-                    <img
-                      src="/goodarzi-saffron-price-list.jpg"
-                      alt="Official Iranian Saffron Price List showing wholesale saffron prices by grade in USD per kilogram"
-                      width={3072}
-                      height={2568}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-auto w-full object-contain"
-                    />
-                    <div className="p-5">
-                      <h3 className="font-display text-xl font-semibold text-[color:var(--navy-deep)]">Saffron Price List</h3>
-                      <p className="mt-2 text-sm text-muted-foreground">Official Iranian saffron price list with grade specifications and USD/kg references.</p>
-                      <div className="mt-4 flex flex-wrap gap-3">
-                        <a href="/goodarzi-saffron-price-list.jpg" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white">
-                          <ExternalLink className="h-4 w-4" /> View price list
-                        </a>
-                        <a href="/goodarzi-saffron-price-list.jpg" download className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]">
-                          <Download className="h-4 w-4" /> Download
-                        </a>
-                      </div>
-                    </div>
+                  <article id="saffron-live-prices" className="rounded-sm border border-border bg-card p-5 md:p-6">
+                    <span className="eyebrow">Live prices · USD per kg</span>
+                    <h3 className="mt-2 font-display text-xl font-semibold text-[color:var(--navy-deep)]">Current Saffron Price List</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">The figures below are managed from the secure admin panel and updated together with the website.</p>
+                    <SaffronPriceTable />
                   </article>
                   <article className="flex flex-col rounded-sm border border-border bg-card p-5 md:p-6">
                     <div className="flex-1">
