@@ -1,0 +1,43 @@
+import saffronPriceData from "@/data/saffron-prices.json";
+
+const formatPrice = (price: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
+
+const formatDate = (value: string) => {
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" }).format(date);
+};
+
+export function SaffronPriceTable() {
+  return (
+    <section className="mt-14">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span className="eyebrow">GoodarziTrading · USD per kg</span>
+          <h2 className="mt-2 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Iranian saffron price list</h2>
+        </div>
+        <p className="text-xs text-muted-foreground">Last updated: {formatDate(saffronPriceData.updatedAt)}</p>
+      </div>
+      <div className="mt-5 overflow-hidden rounded-sm border border-border bg-card">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-secondary text-[color:var(--navy-deep)]">
+            <tr>
+              <th scope="col" className="px-5 py-3 font-semibold">Saffron grade</th>
+              <th scope="col" className="px-5 py-3 text-right font-semibold">Reference price (USD/kg)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {saffronPriceData.prices.map(({ grade, usdPerKg }) => (
+              <tr key={grade} className="border-t border-border">
+                <th scope="row" className="px-5 py-3 font-medium">{grade}</th>
+                <td className="px-5 py-3 text-right tabular-nums">{formatPrice(usdPerKg)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Reference prices may change. Please request a current quotation before ordering.</p>
+    </section>
+  );
+}
