@@ -1,5 +1,6 @@
 ---
 title: Iranian saffron price list
+updatedAt: "2026-12-09"
 prices:
   - grade: Super Negin
     usdPerKg: 1356.35
