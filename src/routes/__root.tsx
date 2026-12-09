@@ -161,40 +161,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               telephone: "+98-21-44511076",
               contactType: "sales",
               areaServed: [
-                "AE",
-                "SA",
-                "QA",
-                "OM",
-                "KW",
-                "IQ",
-                "TR",
-                "DE",
-                "FR",
-                "ES",
-                "IT",
-                "NL",
-                "RU",
-                "AM",
-                "AZ",
-                "KZ",
-                "UZ",
-                "TM",
-                "CN",
-                "IN",
-                "MY",
-                "ID",
-                "JP",
-                "KR",
-                "KE",
-                "ZA",
-                "EG",
-                "NG",
-                "MA",
-                "CA",
-                "BR",
-                "AR",
-                "MX",
-                "CL",
+                "AE", "SA", "QA", "OM", "KW", "IQ", "TR", "DE", "FR", "ES", "IT", "NL",
+                "RU", "AM", "AZ", "KZ", "UZ", "TM", "CN", "IN", "MY", "ID", "JP", "KR",
+                "KE", "ZA", "EG", "NG", "MA", "CA", "BR", "AR", "MX", "CL",
               ],
               availableLanguage: ["English", "Persian", "Arabic"],
             },
@@ -213,15 +182,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             },
           ],
           knowsAbout: [
-            "Iranian saffron export",
-            "Iranian pistachio export",
-            "Iranian dates export",
-            "Iranian barberry",
-            "Iranian dried fruits and nuts",
-            "Iranian Mamra almonds",
-            "IRICA customs clearance",
-            "International freight forwarding",
-            "Incoterms 2020",
+            "Iranian saffron export", "Iranian pistachio export", "Iranian dates export",
+            "Iranian barberry", "Iranian dried fruits and nuts", "Iranian Mamra almonds",
+            "IRICA customs clearance", "International freight forwarding", "Incoterms 2020",
           ],
         }),
       },
@@ -263,8 +226,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
-  const pathname = router.state.location.pathname;
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
     initGoogleAnalytics();
@@ -277,23 +239,29 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <div
-          data-scroll-restoration-id="site-content"
-          role="region"
-          aria-label="Page content"
-          tabIndex={0}
-          className="h-[calc(100dvh-5rem)] overflow-y-auto sm:contents"
-        >
-          <Header />
-          <main className="min-h-screen">
-            <Outlet />
-          </main>
-          <Footer />
-        </div>
-        <div className="fixed inset-x-0 bottom-0 z-40 flex h-20 items-center justify-end gap-4 border-t border-border bg-background px-5 sm:contents">
-          <EmailFab />
-          <WhatsAppFab />
-        </div>
+        {pathname === "/admin" ? (
+          <Outlet />
+        ) : (
+          <>
+            <div
+              data-scroll-restoration-id="site-content"
+              role="region"
+              aria-label="Page content"
+              tabIndex={0}
+              className="h-[calc(100dvh-5rem)] overflow-y-auto sm:contents"
+            >
+              <Header />
+              <main className="min-h-screen">
+                <Outlet />
+              </main>
+              <Footer />
+            </div>
+            <div className="fixed inset-x-0 bottom-0 z-40 flex h-20 items-center justify-end gap-4 border-t border-border bg-background px-5 sm:contents">
+              <EmailFab />
+              <WhatsAppFab />
+            </div>
+          </>
+        )}
         <Analytics />
       </LanguageProvider>
     </QueryClientProvider>
