@@ -4,6 +4,7 @@ import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
 import { SITE_URL } from "@/data/export-products";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES, SAFFRON_EN_PATH, type SaffronLocaleKey } from "@/data/saffron-locales";
 import { whatsappLink } from "@/lib/whatsapp";
+import { SaffronPriceTable } from "@/components/site/SaffronPriceTable";
 
 const EMAIL = "info@goodarzitrading.ir";
 
@@ -100,6 +101,7 @@ export function SaffronLocalePage({ k }: { k: SaffronLocaleKey }) {
             </div>
           ))}
 
+          <SaffronPriceTable />
           <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">{l.gradesTitle}</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             {l.grades.map((g) => (
