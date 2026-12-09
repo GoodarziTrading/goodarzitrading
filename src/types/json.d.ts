@@ -1,4 +1,7 @@
 declare module "*.json" {
-  const value: any;
+  const value: {
+    updatedAt: string;
+    prices: { grade: string; usdPerKg: number }[];
+  };
   export default value;
 }
