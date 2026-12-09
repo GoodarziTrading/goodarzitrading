@@ -260,6 +260,20 @@ function SaffronPage() {
           </p>
 
           <h2 className="mt-14 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
+            Iranian saffron price list
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Compare our reference saffron prices by grade in US dollars per kilogram. Prices and
+            availability may change, so contact our export sales team for a current quotation.
+          </p>
+          <a
+            href="/export-products/iranian-saffron#saffron-documents"
+            className="mt-4 inline-flex items-center gap-2 font-semibold text-[color:var(--navy-deep)] underline"
+          >
+            View the saffron price list <ArrowRight className="h-4 w-4" />
+          </a>
+
+          <h2 className="mt-14 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
             Saffron grades
           </h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">

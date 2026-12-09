@@ -49,9 +49,9 @@ const QUOTE_FAQ = (product: string) => ({
 
 export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
   "iranian-saffron": {
-    seoTitle: "Iranian Saffron for Export | Wholesale Saffron Grades – GoodarziTrading",
+    seoTitle: "Iranian Saffron Price List & Wholesale Export | Goodarzi Trading",
     seoDescription:
-      "Explore Iranian saffron grades including Super Negin, Negin, Sargol, Pushal, Bunch and Broken Threads. Contact GoodarziTrading for wholesale enquiries, specifications and export options.",
+      "View our Iranian saffron price list in USD per kg for Super Negin, Negin, Sargol and Pushal. Contact Goodarzi Trading for a current wholesale export quotation.",
     h1: "Iranian Saffron for Export — Wholesale Saffron Grades",
     intro:
       "Wholesale Iranian saffron sourced from farmers in Qainat, South Khorasan, sorted and cleaned by grade, and supplied to international buyers with batch-specific laboratory analysis.",
