@@ -1,0 +1,15 @@
+.git
+node_modules
+dist
+dist-ssr
+.output
+.vinxi
+.tanstack
+.nitro
+.wrangler
+.env
+.env.*
+.dev.vars
+*.local
+*.log
+ffmpeg2pass-0.log.mbtree

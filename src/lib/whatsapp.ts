@@ -11,9 +11,7 @@ export function whatsappLink(text: string) {
 export function composeMessage(title: string, fields: Array<[string, string | undefined]>) {
   return [
     `*${title}*`,
-    ...fields
-      .filter(([, v]) => v && String(v).trim().length > 0)
-      .map(([k, v]) => `${k}: ${v}`),
+    ...fields.filter(([, v]) => v && String(v).trim().length > 0).map(([k, v]) => `${k}: ${v}`),
   ].join("\n");
 }
 

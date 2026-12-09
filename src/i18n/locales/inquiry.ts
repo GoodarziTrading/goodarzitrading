@@ -4,7 +4,8 @@ export const inquiry: Bundle = {
   en: {
     "hero.eyebrow": "International Buyers",
     "hero.title": "Send your import inquiry to Iran",
-    "hero.description": "Dedicated form for overseas importers, distributors and chamber-of-commerce members. We reply within one business day with pricing, availability and shipping options.",
+    "hero.description":
+      "Dedicated form for overseas importers, distributors and chamber-of-commerce members. We reply within one business day with pricing, availability and shipping options.",
     "field.companyName": "Company Name *",
     "field.contactName": "Your Name *",
     "field.email": "Email *",
@@ -19,9 +20,11 @@ export const inquiry: Bundle = {
     "field.quantity": "Quantity *",
     "field.quantity.placeholder": "e.g. 500 kg / 1 FCL",
     "field.message": "Additional Notes",
-    "field.message.placeholder": "Packaging preferences, delivery timeline, quality specs, certificates required…",
-    "success.text": "Your inquiry was sent to our WhatsApp and a copy opened in your email client to {email}. We reply within 1 business day.",
-    "submit": "Send Inquiry",
+    "field.message.placeholder":
+      "Packaging preferences, delivery timeline, quality specs, certificates required…",
+    "success.text":
+      "Your inquiry was sent to our WhatsApp and a copy opened in your email client to {email}. We reply within 1 business day.",
+    submit: "Send Inquiry",
     "aside.direct.title": "Direct contact",
     "aside.direct.email": "Email",
     "aside.direct.whatsapp": "WhatsApp",
@@ -50,7 +53,8 @@ export const inquiry: Bundle = {
   fa: {
     "hero.eyebrow": "خریداران بین‌المللی",
     "hero.title": "استعلام واردات خود از ایران را ارسال کنید",
-    "hero.description": "فرم اختصاصی برای واردکنندگان، توزیع‌کنندگان و اعضای اتاق بازرگانی خارج از کشور. ظرف یک روز کاری با قیمت، موجودی و گزینه‌های حمل پاسخ خواهیم داد.",
+    "hero.description":
+      "فرم اختصاصی برای واردکنندگان، توزیع‌کنندگان و اعضای اتاق بازرگانی خارج از کشور. ظرف یک روز کاری با قیمت، موجودی و گزینه‌های حمل پاسخ خواهیم داد.",
     "field.companyName": "نام شرکت *",
     "field.contactName": "نام شما *",
     "field.email": "ایمیل *",
@@ -65,9 +69,11 @@ export const inquiry: Bundle = {
     "field.quantity": "مقدار *",
     "field.quantity.placeholder": "مثال: ۵۰۰ کیلوگرم / یک کانتینر",
     "field.message": "توضیحات تکمیلی",
-    "field.message.placeholder": "ترجیحات بسته‌بندی، زمان‌بندی تحویل، مشخصات کیفی، گواهی‌های مورد نیاز...",
-    "success.text": "استعلام شما به واتس‌اپ ما ارسال شد و کپی آن در ایمیل شما به {email} باز شد. ظرف ۱ روز کاری پاسخ خواهیم داد.",
-    "submit": "ارسال استعلام",
+    "field.message.placeholder":
+      "ترجیحات بسته‌بندی، زمان‌بندی تحویل، مشخصات کیفی، گواهی‌های مورد نیاز...",
+    "success.text":
+      "استعلام شما به واتس‌اپ ما ارسال شد و کپی آن در ایمیل شما به {email} باز شد. ظرف ۱ روز کاری پاسخ خواهیم داد.",
+    submit: "ارسال استعلام",
     "aside.direct.title": "تماس مستقیم",
     "aside.direct.email": "ایمیل",
     "aside.direct.whatsapp": "واتس‌اپ",
@@ -96,7 +102,8 @@ export const inquiry: Bundle = {
   ar: {
     "hero.eyebrow": "المشترون الدوليون",
     "hero.title": "أرسل استفسار الاستيراد الخاص بك من إيران",
-    "hero.description": "نموذج مخصص للمستوردين والموزعين وأعضاء الغرف التجارية في الخارج. نرد خلال يوم عمل واحد بالأسعار والتوفر وخيارات الشحن.",
+    "hero.description":
+      "نموذج مخصص للمستوردين والموزعين وأعضاء الغرف التجارية في الخارج. نرد خلال يوم عمل واحد بالأسعار والتوفر وخيارات الشحن.",
     "field.companyName": "اسم الشركة *",
     "field.contactName": "اسمك *",
     "field.email": "البريد الإلكتروني *",
@@ -111,9 +118,11 @@ export const inquiry: Bundle = {
     "field.quantity": "الكمية *",
     "field.quantity.placeholder": "مثال: 500 كجم / حاوية واحدة",
     "field.message": "ملاحظات إضافية",
-    "field.message.placeholder": "تفضيلات التغليف، الجدول الزمني للتسليم، المواصفات، الشهادات المطلوبة...",
-    "success.text": "تم إرسال استفسارك إلى واتساب لدينا، وفُتحت نسخة في بريدك الإلكتروني إلى {email}. سنرد خلال يوم عمل واحد.",
-    "submit": "إرسال الاستفسار",
+    "field.message.placeholder":
+      "تفضيلات التغليف، الجدول الزمني للتسليم، المواصفات، الشهادات المطلوبة...",
+    "success.text":
+      "تم إرسال استفسارك إلى واتساب لدينا، وفُتحت نسخة في بريدك الإلكتروني إلى {email}. سنرد خلال يوم عمل واحد.",
+    submit: "إرسال الاستفسار",
     "aside.direct.title": "تواصل مباشر",
     "aside.direct.email": "البريد الإلكتروني",
     "aside.direct.whatsapp": "واتساب",

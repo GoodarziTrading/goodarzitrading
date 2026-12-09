@@ -27,7 +27,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Iran acceded to the New York Convention (Act of 2001 / 1380) with the commercial and reciprocity reservations. Foreign awards rendered in other contracting states are therefore enforceable in Iran through the competent court, and Iranian awards travel abroad on the same basis.",
       fa: "ایران در سال ۱۳۸۰ با اعلام شرط تجاری و شرط عمل متقابل به کنوانسیون نیویورک ملحق شده است؛ بنابراین آرای داوری صادره در دیگر کشورهای عضو از طریق دادگاه صالح در ایران قابل اجراست و آرای ایرانی نیز در خارج بر همین مبنا اجرا می‌شوند.",
     },
-    status: { en: "In force since 1959; over 170 contracting states.", fa: "لازم‌الاجرا از ۱۹۵۹؛ بیش از ۱۷۰ کشور عضو." },
+    status: {
+      en: "In force since 1959; over 170 contracting states.",
+      fa: "لازم‌الاجرا از ۱۹۵۹؛ بیش از ۱۷۰ کشور عضو.",
+    },
   },
 
   "uncitral-arbitration-rules": {
@@ -57,7 +60,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Widely used in Iranian cross-border contracts as the procedural framework for ad hoc arbitration, frequently combined with an Iranian or neutral seat and the Tehran Regional Arbitration Centre (TRAC) or ICC as appointing authority.",
       fa: "در قراردادهای برون‌مرزی ایرانی به‌عنوان چارچوب شکلی داوری موردی پرکاربرد است و معمولاً با تعیین مقر ایران یا کشور ثالث و انتخاب مرکز منطقه‌ای داوری تهران (TRAC) یا ICC به‌عنوان مرجع ناصب همراه می‌شود.",
     },
-    status: { en: "Model rules; binding only when the parties adopt them.", fa: "قواعد نمونه؛ تنها با پذیرش طرفین الزام‌آور می‌شود." },
+    status: {
+      en: "Model rules; binding only when the parties adopt them.",
+      fa: "قواعد نمونه؛ تنها با پذیرش طرفین الزام‌آور می‌شود.",
+    },
   },
 
   "uncitral-model-law-on-international-commercial-arbitration": {
@@ -87,7 +93,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Iran's Law on International Commercial Arbitration (1997 / 1376) is closely modelled on the 1985 Model Law, which makes Iranian-seated international arbitration structurally familiar to foreign counterparties.",
       fa: "قانون داوری تجاری بین‌المللی ایران (مصوب ۱۳۷۶) عمدتاً بر پایه قانون نمونه ۱۹۸۵ تدوین شده و همین امر داوری بین‌المللی با مقر ایران را برای طرف‌های خارجی آشنا و قابل‌فهم می‌سازد.",
     },
-    status: { en: "Model law; enacted in some form by 90+ jurisdictions.", fa: "قانون نمونه؛ در بیش از ۹۰ کشور به شکلی تصویب شده است." },
+    status: {
+      en: "Model law; enacted in some form by 90+ jurisdictions.",
+      fa: "قانون نمونه؛ در بیش از ۹۰ کشور به شکلی تصویب شده است.",
+    },
   },
 
   "icc-arbitration-rules": {
@@ -117,7 +126,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Commonly chosen in contracts between Iranian companies and foreign partners, usually with a neutral seat. Iranian parties should budget the ICC cost scale in advance and check sanctions-related payment routes for advances on costs.",
       fa: "در قراردادهای شرکت‌های ایرانی با طرف‌های خارجی رایج است و معمولاً با مقر بی‌طرف انتخاب می‌شود. طرف ایرانی باید هزینه‌های جدول ICC را از پیش بودجه‌بندی کند و مسیر پرداخت علی‌الحساب هزینه‌ها را از منظر تحریم بررسی نماید.",
     },
-    status: { en: "Current version in force from 2021 (as amended 2023).", fa: "نسخه جاری از سال ۲۰۲۱ (با اصلاحات ۲۰۲۳) لازم‌الاجراست." },
+    status: {
+      en: "Current version in force from 2021 (as amended 2023).",
+      fa: "نسخه جاری از سال ۲۰۲۱ (با اصلاحات ۲۰۲۳) لازم‌الاجراست.",
+    },
   },
 
   "singapore-convention-on-mediation-2019": {
@@ -145,7 +157,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Iran is among the states that signed the Convention at Singapore in August 2019; enforcement in Iran depends on completion of domestic ratification, so mediated settlements with Iranian parties should still include a fallback arbitration clause.",
       fa: "ایران از جمله کشورهای امضاکننده کنوانسیون در سنگاپور (اوت ۲۰۱۹) است؛ اجرای آن در ایران منوط به تکمیل تشریفات تصویب داخلی است. بنابراین در توافق‌های سازش با طرف ایرانی، درج شرط داوری جایگزین توصیه می‌شود.",
     },
-    status: { en: "In force internationally since 12 September 2020.", fa: "در سطح بین‌المللی از ۱۲ سپتامبر ۲۰۲۰ لازم‌الاجراست." },
+    status: {
+      en: "In force internationally since 12 September 2020.",
+      fa: "در سطح بین‌المللی از ۱۲ سپتامبر ۲۰۲۰ لازم‌الاجراست.",
+    },
   },
 
   "un-convention-on-electronic-communications-in-international-contracts": {
@@ -175,7 +190,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Iran is not a contracting state; however, Iran's Electronic Commerce Act (2003 / 1382) applies comparable functional-equivalence principles domestically. In cross-border deals, state expressly in the contract that electronic signatures and e-mail exchanges are binding.",
       fa: "ایران عضو این کنوانسیون نیست؛ اما قانون تجارت الکترونیکی ایران (مصوب ۱۳۸۲) اصول مشابه هم‌ارزی کارکردی را در سطح داخلی پذیرفته است. در معاملات فرامرزی بهتر است در متن قرارداد تصریح شود که امضای الکترونیکی و تبادل ایمیل الزام‌آور است.",
     },
-    status: { en: "In force since 2013 for contracting states.", fa: "از سال ۲۰۱۳ برای کشورهای عضو لازم‌الاجراست." },
+    status: {
+      en: "In force since 2013 for contracting states.",
+      fa: "از سال ۲۰۱۳ برای کشورهای عضو لازم‌الاجراست.",
+    },
   },
 
   "uncitral-model-law-on-electronic-commerce": {
@@ -203,7 +221,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Iran's Electronic Commerce Act 2003 is substantially inspired by this Model Law, so Iranian law already recognises data messages, secure electronic signatures and electronic records.",
       fa: "قانون تجارت الکترونیکی ۱۳۸۲ ایران عمدتاً از همین قانون نمونه الهام گرفته است؛ بنابراین حقوق ایران پیام داده، امضای الکترونیکی مطمئن و سوابق الکترونیکی را به رسمیت می‌شناسد.",
     },
-    status: { en: "Model law; enacted in 80+ jurisdictions.", fa: "قانون نمونه؛ در بیش از ۸۰ کشور تصویب شده است." },
+    status: {
+      en: "Model law; enacted in 80+ jurisdictions.",
+      fa: "قانون نمونه؛ در بیش از ۸۰ کشور تصویب شده است.",
+    },
   },
 
   "uncitral-model-law-on-electronic-signatures": {
@@ -231,7 +252,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Reflected in Iran's Electronic Commerce Act and the national PKI framework (Root Certification Authority under the Ministry of Industry, Mine and Trade). Foreign counterparties usually accept scanned signatures plus company stamp for commercial documents.",
       fa: "در قانون تجارت الکترونیکی ایران و ساختار زیرساخت کلید عمومی کشور (مرکز ریشه صدور گواهی الکترونیکی زیر نظر وزارت صمت) بازتاب یافته است. در عمل، طرف‌های خارجی معمولاً امضای اسکن‌شده به‌همراه مهر شرکت را برای اسناد تجاری می‌پذیرند.",
     },
-    status: { en: "Model law; widely enacted.", fa: "قانون نمونه؛ در کشورهای متعدد تصویب شده است." },
+    status: {
+      en: "Model law; widely enacted.",
+      fa: "قانون نمونه؛ در کشورهای متعدد تصویب شده است.",
+    },
   },
 
   "uncitral-model-law-on-electronic-transferable-records": {
@@ -259,7 +283,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Not yet enacted in Iran. Electronic bills of lading used with Iranian cargo therefore rely on contractual rulebooks (e.g. carrier e-B/L systems) rather than statute; keep a paper original option in the letter of credit.",
       fa: "هنوز در ایران تصویب نشده است. بنابراین بارنامه‌های الکترونیکی در محموله‌های ایرانی به جای قانون، بر آیین‌نامه‌های قراردادی (مانند سامانه‌های e-B/L خطوط کشتیرانی) تکیه دارند؛ توصیه می‌شود امکان بارنامه کاغذی در اعتبار اسنادی حفظ شود.",
     },
-    status: { en: "Model law 2017; adopted by a growing group of states.", fa: "قانون نمونه ۲۰۱۷؛ شمار کشورهای پذیرنده در حال افزایش است." },
+    status: {
+      en: "Model law 2017; adopted by a growing group of states.",
+      fa: "قانون نمونه ۲۰۱۷؛ شمار کشورهای پذیرنده در حال افزایش است.",
+    },
   },
 
   "uncitral-model-law-on-automated-contracting": {
@@ -285,7 +312,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "No Iranian implementation. For automated ordering portals with Iranian sellers, define expressly in the terms of sale when an automated confirmation constitutes acceptance.",
       fa: "در ایران اجرا نشده است. در درگاه‌های سفارش خودکار با فروشندگان ایرانی، بهتر است در شرایط فروش تصریح شود که تأیید خودکار در چه لحظه‌ای قبول محسوب می‌شود.",
     },
-    status: { en: "Model text; national adoption at an early stage.", fa: "متن نمونه؛ پذیرش ملی در مراحل ابتدایی است." },
+    status: {
+      en: "Model text; national adoption at an early stage.",
+      fa: "متن نمونه؛ پذیرش ملی در مراحل ابتدایی است.",
+    },
   },
 
   "uncitral-model-law-on-cross-border-insolvency": {
@@ -313,7 +343,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Not adopted in Iran; Iranian bankruptcy remains governed by the Commercial Code and Civil Procedure rules, with no automatic recognition of foreign insolvency proceedings. Secure your position with advance payment, credit insurance or bank guarantees instead.",
       fa: "در ایران پذیرفته نشده است؛ ورشکستگی همچنان تابع قانون تجارت و آیین دادرسی مدنی است و رسیدگی ورشکستگی خارجی به‌طور خودکار شناسایی نمی‌شود. جایگزین عملی: پیش‌پرداخت، بیمه اعتبار صادراتی یا ضمانت‌نامه بانکی.",
     },
-    status: { en: "Model law 1997; enacted in 60+ jurisdictions.", fa: "قانون نمونه ۱۹۹۷؛ در بیش از ۶۰ کشور تصویب شده است." },
+    status: {
+      en: "Model law 1997; enacted in 60+ jurisdictions.",
+      fa: "قانون نمونه ۱۹۹۷؛ در بیش از ۶۰ کشور تصویب شده است.",
+    },
   },
 
   "uncitral-model-law-on-secured-transactions": {
@@ -341,7 +374,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Iran has not enacted the Model Law, but the movable collateral registry (سامانه ثبت وثایق منقول) operated under the Registration Organization performs a comparable notice-filing function for domestic lending.",
       fa: "ایران این قانون نمونه را تصویب نکرده است؛ اما «سامانه ثبت وثایق منقول» زیر نظر سازمان ثبت اسناد و املاک، کارکردی مشابه اعلان‌ثبتی برای تأمین مالی داخلی ایفا می‌کند.",
     },
-    status: { en: "Model law 2016, with a Practice Guide (2019).", fa: "قانون نمونه ۲۰۱۶، همراه با راهنمای عملی ۲۰۱۹." },
+    status: {
+      en: "Model law 2016, with a Practice Guide (2019).",
+      fa: "قانون نمونه ۲۰۱۶، همراه با راهنمای عملی ۲۰۱۹.",
+    },
   },
 
   "icsid-convention": {
@@ -367,7 +403,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Iran is not a party to the ICSID Convention. Investment disputes involving Iran are handled under bilateral investment treaties (BITs) with UNCITRAL or institutional arbitration, or under the Foreign Investment Promotion and Protection Act (FIPPA) mechanism.",
       fa: "ایران عضو کنوانسیون ICSID نیست. اختلافات سرمایه‌گذاری مرتبط با ایران بر پایه معاهدات دوجانبه سرمایه‌گذاری با قواعد آنسیترال یا داوری نهادی، و یا از طریق سازوکار قانون تشویق و حمایت سرمایه‌گذاری خارجی (FIPPA) رسیدگی می‌شود.",
     },
-    status: { en: "In force since 1966; over 160 contracting states.", fa: "لازم‌الاجرا از ۱۹۶۶؛ بیش از ۱۶۰ کشور عضو." },
+    status: {
+      en: "In force since 1966; over 160 contracting states.",
+      fa: "لازم‌الاجرا از ۱۹۶۶؛ بیش از ۱۶۰ کشور عضو.",
+    },
   },
 
   "unidroit-principles-international-commercial-contracts": {
@@ -395,7 +434,10 @@ export const contentB: Record<string, EntryContent> = {
       en: "Frequently used by tribunals as supplementary reasoning in Iran-related arbitration, and a practical drafting reference for Iranian exporters negotiating hardship and force majeure clauses.",
       fa: "در داوری‌های مرتبط با ایران به‌عنوان استدلال تکمیلی به‌کار می‌رود و برای صادرکنندگان ایرانی مرجع عملی مفیدی در تنظیم شروط عسر و حرج و فورس‌ماژور است.",
     },
-    status: { en: "Soft law; applies when chosen or referred to.", fa: "حقوق نرم؛ در صورت انتخاب یا ارجاع طرفین اعمال می‌شود." },
+    status: {
+      en: "Soft law; applies when chosen or referred to.",
+      fa: "حقوق نرم؛ در صورت انتخاب یا ارجاع طرفین اعمال می‌شود.",
+    },
   },
 
   "geneva-convention-agency-international-sale-of-goods-1983": {
@@ -423,6 +465,9 @@ export const contentB: Record<string, EntryContent> = {
       en: "Not in force internationally (insufficient ratifications) and Iran is not a party. Agency questions in Iranian trade are governed by the Civil Code (وکالت) and the Commercial Code rules on commercial agents; define the agent's authority expressly in writing.",
       fa: "به دلیل نرسیدن به حد نصاب تصویب، در سطح بین‌المللی لازم‌الاجرا نشده و ایران عضو آن نیست. مسائل نمایندگی در تجارت ایران تابع مقررات وکالت در قانون مدنی و قواعد قانون تجارت درباره نمایندگان تجاری است؛ حدود اختیار نماینده را صریحاً و کتبی تعیین کنید.",
     },
-    status: { en: "Concluded 1983; not yet in force.", fa: "منعقدشده در ۱۹۸۳؛ هنوز لازم‌الاجرا نشده است." },
+    status: {
+      en: "Concluded 1983; not yet in force.",
+      fa: "منعقدشده در ۱۹۸۳؛ هنوز لازم‌الاجرا نشده است.",
+    },
   },
 };

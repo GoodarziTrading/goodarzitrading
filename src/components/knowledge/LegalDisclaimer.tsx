@@ -12,7 +12,11 @@ export function LegalDisclaimer() {
     >
       <div className="mb-2 flex items-center gap-2 font-semibold text-[color:var(--navy-deep)]">
         <ShieldAlert className="h-4 w-4" aria-hidden />
-        {lang === "fa" ? "سلب مسئولیت حقوقی" : lang === "ar" ? "إخلاء المسؤولية القانونية" : "Legal disclaimer"}
+        {lang === "fa"
+          ? "سلب مسئولیت حقوقی"
+          : lang === "ar"
+            ? "إخلاء المسؤولية القانونية"
+            : "Legal disclaimer"}
       </div>
       <p>{value}</p>
     </aside>

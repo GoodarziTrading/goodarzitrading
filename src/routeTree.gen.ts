@@ -18,6 +18,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HsCodeRouteImport } from './routes/hs-code'
 import { Route as InquiryRouteImport } from './routes/inquiry'
 import { Route as IranianSaffronExporterRouteImport } from './routes/iranian-saffron-exporter'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as QuoteRouteImport } from './routes/quote'
@@ -82,6 +83,11 @@ const InquiryRoute = InquiryRouteImport.update({
 const IranianSaffronExporterRoute = IranianSaffronExporterRouteImport.update({
   id: '/iranian-saffron-exporter',
   path: '/iranian-saffron-exporter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/hs-code': typeof HsCodeRoute
   '/inquiry': typeof InquiryRoute
   '/iranian-saffron-exporter': typeof IranianSaffronExporterRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/quote': typeof QuoteRoute
@@ -229,6 +236,7 @@ export interface FileRoutesByTo {
   '/hs-code': typeof HsCodeRoute
   '/inquiry': typeof InquiryRoute
   '/iranian-saffron-exporter': typeof IranianSaffronExporterRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/quote': typeof QuoteRoute
@@ -261,6 +269,7 @@ export interface FileRoutesById {
   '/hs-code': typeof HsCodeRoute
   '/inquiry': typeof InquiryRoute
   '/iranian-saffron-exporter': typeof IranianSaffronExporterRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/quote': typeof QuoteRoute
@@ -294,6 +303,7 @@ export interface FileRouteTypes {
     | '/hs-code'
     | '/inquiry'
     | '/iranian-saffron-exporter'
+    | '/llms.txt'
     | '/privacy'
     | '/profile'
     | '/quote'
@@ -324,6 +334,7 @@ export interface FileRouteTypes {
     | '/hs-code'
     | '/inquiry'
     | '/iranian-saffron-exporter'
+    | '/llms.txt'
     | '/privacy'
     | '/profile'
     | '/quote'
@@ -355,6 +366,7 @@ export interface FileRouteTypes {
     | '/hs-code'
     | '/inquiry'
     | '/iranian-saffron-exporter'
+    | '/llms.txt'
     | '/privacy'
     | '/profile'
     | '/quote'
@@ -387,6 +399,7 @@ export interface RootRouteChildren {
   HsCodeRoute: typeof HsCodeRoute
   InquiryRoute: typeof InquiryRoute
   IranianSaffronExporterRoute: typeof IranianSaffronExporterRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   QuoteRoute: typeof QuoteRoute
@@ -469,6 +482,13 @@ declare module '@tanstack/react-router' {
       path: '/iranian-saffron-exporter'
       fullPath: '/iranian-saffron-exporter'
       preLoaderRoute: typeof IranianSaffronExporterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -649,6 +669,7 @@ const rootRouteChildren: RootRouteChildren = {
   HsCodeRoute: HsCodeRoute,
   InquiryRoute: InquiryRoute,
   IranianSaffronExporterRoute: IranianSaffronExporterRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   QuoteRoute: QuoteRoute,

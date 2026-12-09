@@ -27,7 +27,10 @@ export const contentA: Record<string, EntryContent> = {
       en: "Iran is not a Contracting State to the CISG. Iranian exporters and importers may nevertheless incorporate the CISG contractually as the governing law of the contract, and it applies where the contract is governed by the law of a Contracting State.",
       fa: "ایران عضو کنوانسیون بیع بین‌المللی کالا نیست. با این حال صادرکنندگان و واردکنندگان ایرانی می‌توانند آن را به‌صورت قراردادی به‌عنوان قانون حاکم انتخاب کنند و در صورتی که قانون حاکم، قانون یک کشور عضو باشد نیز اعمال می‌شود.",
     },
-    status: { en: "In force since 1 January 1988; adopted by more than 95 States.", fa: "از اول ژانویه ۱۹۸۸ لازم‌الاجراست و بیش از ۹۵ کشور به آن پیوسته‌اند." },
+    status: {
+      en: "In force since 1 January 1988; adopted by more than 95 States.",
+      fa: "از اول ژانویه ۱۹۸۸ لازم‌الاجراست و بیش از ۹۵ کشور به آن پیوسته‌اند.",
+    },
   },
   "convention-on-the-limitation-period-in-the-international-sale-of-goods": {
     purpose: {
@@ -52,7 +55,10 @@ export const contentA: Record<string, EntryContent> = {
       en: "Iran is not a party. Where an Iranian contract is subject to a foreign governing law, that law's limitation rules — potentially this Convention — will decide the time bar.",
       fa: "ایران عضو نیست. اگر قانون حاکم بر قرارداد ایرانی، قانون خارجی باشد، قواعد مرور زمان آن قانون — و احتمالاً همین کنوانسیون — تعیین‌کننده است.",
     },
-    status: { en: "In force since 1988 (as amended by the 1980 Protocol).", fa: "از سال ۱۹۸۸ (با اصلاحات پروتکل ۱۹۸۰) لازم‌الاجراست." },
+    status: {
+      en: "In force since 1988 (as amended by the 1980 Protocol).",
+      fa: "از سال ۱۹۸۸ (با اصلاحات پروتکل ۱۹۸۰) لازم‌الاجراست.",
+    },
   },
 
   "hague-rules": {
@@ -80,7 +86,10 @@ export const contentA: Record<string, EntryContent> = {
       en: "Iran's Maritime Code of 1964 is largely modelled on the Hague Rules, so their structure is familiar to Iranian courts and carriers.",
       fa: "قانون دریایی ایران مصوب ۱۳۴۳ عمدتاً بر پایه مقررات لاهه تنظیم شده و ساختار آن برای دادگاه‌ها و متصدیان ایرانی آشناست.",
     },
-    status: { en: "In force since 1931; still applied by many States and incorporated in bills of lading by paramount clause.", fa: "از ۱۹۳۱ لازم‌الاجراست و هنوز در بسیاری کشورها و از طریق شرط برتر در بارنامه‌ها اعمال می‌شود." },
+    status: {
+      en: "In force since 1931; still applied by many States and incorporated in bills of lading by paramount clause.",
+      fa: "از ۱۹۳۱ لازم‌الاجراست و هنوز در بسیاری کشورها و از طریق شرط برتر در بارنامه‌ها اعمال می‌شود.",
+    },
   },
   "hague-visby-rules": {
     purpose: {
@@ -105,7 +114,10 @@ export const contentA: Record<string, EntryContent> = {
       en: "Not ratified by Iran, but frequently incorporated contractually through paramount clauses in bills of lading used on Iranian trades.",
       fa: "ایران تصویب نکرده است، اما از طریق شرط برتر در بارنامه‌های مورد استفاده در خطوط ایران به‌صورت قراردادی اعمال می‌شود.",
     },
-    status: { en: "In force since 1977; SDR Protocol 1979 in force since 1984.", fa: "از ۱۹۷۷ و پروتکل SDR از ۱۹۸۴ لازم‌الاجراست." },
+    status: {
+      en: "In force since 1977; SDR Protocol 1979 in force since 1984.",
+      fa: "از ۱۹۷۷ و پروتکل SDR از ۱۹۸۴ لازم‌الاجراست.",
+    },
   },
   "hamburg-rules": {
     purpose: {
@@ -151,8 +163,14 @@ export const contentA: Record<string, EntryContent> = {
         "قواعد تفصیلی درباره حق کنترل، تحویل بدون سند و قراردادهای حجمی.",
       ],
     },
-    iran: { en: "Not ratified by Iran; the Convention is not yet in force internationally, so it matters mainly as a drafting reference.", fa: "ایران تصویب نکرده و کنوانسیون هنوز در سطح بین‌المللی لازم‌الاجرا نشده است؛ بیشتر به‌عنوان مرجع تنظیم قرارداد اهمیت دارد." },
-    status: { en: "Adopted 2008; awaiting the required number of ratifications.", fa: "در سال ۲۰۰۸ تصویب شد و در انتظار تعداد لازم الحاق است." },
+    iran: {
+      en: "Not ratified by Iran; the Convention is not yet in force internationally, so it matters mainly as a drafting reference.",
+      fa: "ایران تصویب نکرده و کنوانسیون هنوز در سطح بین‌المللی لازم‌الاجرا نشده است؛ بیشتر به‌عنوان مرجع تنظیم قرارداد اهمیت دارد.",
+    },
+    status: {
+      en: "Adopted 2008; awaiting the required number of ratifications.",
+      fa: "در سال ۲۰۰۸ تصویب شد و در انتظار تعداد لازم الحاق است.",
+    },
   },
   "un-convention-on-liability-of-operators-of-transport-terminals": {
     purpose: {
@@ -173,7 +191,10 @@ export const contentA: Record<string, EntryContent> = {
         "مهلت اقامه دعوا دو سال است.",
       ],
     },
-    iran: { en: "Not in force internationally; Iranian terminal liability is governed by domestic port regulations and the terminal's contractual terms.", fa: "در سطح بین‌المللی لازم‌الاجرا نیست؛ مسئولیت ترمینال در ایران تابع مقررات بندری و شرایط قراردادی ترمینال است." },
+    iran: {
+      en: "Not in force internationally; Iranian terminal liability is governed by domestic port regulations and the terminal's contractual terms.",
+      fa: "در سطح بین‌المللی لازم‌الاجرا نیست؛ مسئولیت ترمینال در ایران تابع مقررات بندری و شرایط قراردادی ترمینال است.",
+    },
     status: { en: "Adopted 1991; not yet in force.", fa: "مصوب ۱۹۹۱؛ هنوز لازم‌الاجرا نشده است." },
   },
 
@@ -202,7 +223,10 @@ export const contentA: Record<string, EntryContent> = {
       en: "Iran is a Contracting Party to the CMR Convention; Iranian road hauliers issue CMR consignment notes for international trucking to Turkey, the Caucasus, Central Asia and Europe.",
       fa: "ایران عضو کنوانسیون CMR است و شرکت‌های حمل جاده‌ای ایرانی برای حمل بین‌المللی به ترکیه، قفقاز، آسیای میانه و اروپا بارنامه CMR صادر می‌کنند.",
     },
-    status: { en: "In force since 1961; widely ratified across Europe, the CIS and the Middle East.", fa: "از ۱۹۶۱ لازم‌الاجراست و در اروپا، کشورهای مشترک‌المنافع و خاورمیانه به‌طور گسترده پذیرفته شده است." },
+    status: {
+      en: "In force since 1961; widely ratified across Europe, the CIS and the Middle East.",
+      fa: "از ۱۹۶۱ لازم‌الاجراست و در اروپا، کشورهای مشترک‌المنافع و خاورمیانه به‌طور گسترده پذیرفته شده است.",
+    },
   },
   "e-cmr-additional-protocol-2008": {
     purpose: {
@@ -221,8 +245,14 @@ export const contentA: Record<string, EntryContent> = {
         "طرفین باید بر رویه صدور، اصلاح و تکمیل e-CMR توافق کنند.",
       ],
     },
-    iran: { en: "Adoption of the e-CMR Protocol expands paperless corridors; Iranian operators should confirm acceptance by each transit country on the route.", fa: "پذیرش پروتکل e-CMR کریدورهای بدون کاغذ را گسترش می‌دهد؛ متصدیان ایرانی باید پذیرش آن را در هر کشور مسیر بررسی کنند." },
-    status: { en: "In force since 2011; adopted by a growing number of European and Asian States.", fa: "از ۲۰۱۱ لازم‌الاجراست و شمار کشورهای اروپایی و آسیایی عضو رو به افزایش است." },
+    iran: {
+      en: "Adoption of the e-CMR Protocol expands paperless corridors; Iranian operators should confirm acceptance by each transit country on the route.",
+      fa: "پذیرش پروتکل e-CMR کریدورهای بدون کاغذ را گسترش می‌دهد؛ متصدیان ایرانی باید پذیرش آن را در هر کشور مسیر بررسی کنند.",
+    },
+    status: {
+      en: "In force since 2011; adopted by a growing number of European and Asian States.",
+      fa: "از ۲۰۱۱ لازم‌الاجراست و شمار کشورهای اروپایی و آسیایی عضو رو به افزایش است.",
+    },
   },
 
   cotif: {
@@ -242,8 +272,14 @@ export const contentA: Record<string, EntryContent> = {
         "مبنای حقوقی واحدی برای ترافیک ریلی سراسری میان کشورهای عضو فراهم می‌کند.",
       ],
     },
-    iran: { en: "Iran is a member State of OTIF, which supports rail corridors towards Turkey and Europe alongside the SMGS regime used with CIS countries.", fa: "ایران عضو OTIF است؛ این عضویت در کنار نظام SMGS که با کشورهای مشترک‌المنافع به‌کار می‌رود، از کریدورهای ریلی به سمت ترکیه و اروپا پشتیبانی می‌کند." },
-    status: { en: "COTIF 1980 as amended by the Vilnius Protocol 1999, in force since 2006.", fa: "کوتیف ۱۹۸۰ با اصلاحات پروتکل ویلنیوس ۱۹۹۹، لازم‌الاجرا از ۲۰۰۶." },
+    iran: {
+      en: "Iran is a member State of OTIF, which supports rail corridors towards Turkey and Europe alongside the SMGS regime used with CIS countries.",
+      fa: "ایران عضو OTIF است؛ این عضویت در کنار نظام SMGS که با کشورهای مشترک‌المنافع به‌کار می‌رود، از کریدورهای ریلی به سمت ترکیه و اروپا پشتیبانی می‌کند.",
+    },
+    status: {
+      en: "COTIF 1980 as amended by the Vilnius Protocol 1999, in force since 2006.",
+      fa: "کوتیف ۱۹۸۰ با اصلاحات پروتکل ویلنیوس ۱۹۹۹، لازم‌الاجرا از ۲۰۰۶.",
+    },
   },
   "cim-uniform-rules": {
     purpose: {
@@ -264,7 +300,10 @@ export const contentA: Record<string, EntryContent> = {
         "مطالبه باید به متصدی ارائه شود و مرور زمان یک سال (و در صورت عمد دو سال) است.",
       ],
     },
-    iran: { en: "Relevant to Iranian rail exports via the Razi/Kapikoy corridor to Turkey and Europe, where CIM or CIM/SMGS notes are used.", fa: "برای صادرات ریلی ایران از کریدور رازی/کاپیکوی به ترکیه و اروپا کاربرد دارد و بارنامه CIM یا CIM/SMGS استفاده می‌شود." },
+    iran: {
+      en: "Relevant to Iranian rail exports via the Razi/Kapikoy corridor to Turkey and Europe, where CIM or CIM/SMGS notes are used.",
+      fa: "برای صادرات ریلی ایران از کریدور رازی/کاپیکوی به ترکیه و اروپا کاربرد دارد و بارنامه CIM یا CIM/SMGS استفاده می‌شود.",
+    },
     status: { en: "In force as Appendix B to COTIF.", fa: "به‌عنوان ضمیمه B کوتیف لازم‌الاجراست." },
   },
   "civ-uniform-rules": {
@@ -284,7 +323,10 @@ export const contentA: Record<string, EntryContent> = {
         "سقف‌ها و قواعد جبران مشخص برای توشه ثبت‌شده و وسایل نقلیه.",
       ],
     },
-    iran: { en: "Applies to international passenger rail services operated between Iran and neighbouring OTIF member States.", fa: "در خدمات ریلی مسافری بین‌المللی میان ایران و کشورهای همسایه عضو OTIF کاربرد دارد." },
+    iran: {
+      en: "Applies to international passenger rail services operated between Iran and neighbouring OTIF member States.",
+      fa: "در خدمات ریلی مسافری بین‌المللی میان ایران و کشورهای همسایه عضو OTIF کاربرد دارد.",
+    },
     status: { en: "In force as Appendix A to COTIF.", fa: "به‌عنوان ضمیمه A کوتیف لازم‌الاجراست." },
   },
 
@@ -307,8 +349,14 @@ export const contentA: Record<string, EntryContent> = {
         "مهلت اعتراض کتبی و مرور زمان دو ساله.",
       ],
     },
-    iran: { en: "Iran is a party to the Warsaw system; for carriage between States that are both parties to Montreal 1999, that later convention prevails.", fa: "ایران عضو نظام ورشو است؛ در حملی که هر دو کشور عضو کنوانسیون مونترال ۱۹۹۹ باشند، کنوانسیون مؤخر حاکم است." },
-    status: { en: "In force since 1933, as amended by The Hague Protocol 1955 and Montreal Protocols.", fa: "از ۱۹۳۳ لازم‌الاجراست و با پروتکل لاهه ۱۹۵۵ و پروتکل‌های مونترال اصلاح شده است." },
+    iran: {
+      en: "Iran is a party to the Warsaw system; for carriage between States that are both parties to Montreal 1999, that later convention prevails.",
+      fa: "ایران عضو نظام ورشو است؛ در حملی که هر دو کشور عضو کنوانسیون مونترال ۱۹۹۹ باشند، کنوانسیون مؤخر حاکم است.",
+    },
+    status: {
+      en: "In force since 1933, as amended by The Hague Protocol 1955 and Montreal Protocols.",
+      fa: "از ۱۹۳۳ لازم‌الاجراست و با پروتکل لاهه ۱۹۵۵ و پروتکل‌های مونترال اصلاح شده است.",
+    },
   },
   "montreal-convention-1999": {
     purpose: {
@@ -329,8 +377,14 @@ export const contentA: Record<string, EntryContent> = {
         "صلاحیت پنجم و مرور زمان دو ساله برای اقامه دعوا.",
       ],
     },
-    iran: { en: "Applies to Iranian air cargo where both origin and destination States are parties; airlines contract on Montreal terms in their conditions of carriage.", fa: "در حمل هوایی ایران، در صورتی که کشور مبدأ و مقصد هر دو عضو باشند اعمال می‌شود و شرکت‌های هواپیمایی در شرایط حمل خود به آن استناد می‌کنند." },
-    status: { en: "In force since 4 November 2003; ratified by more than 130 States.", fa: "از ۴ نوامبر ۲۰۰۳ لازم‌الاجراست و بیش از ۱۳۰ کشور آن را تصویب کرده‌اند." },
+    iran: {
+      en: "Applies to Iranian air cargo where both origin and destination States are parties; airlines contract on Montreal terms in their conditions of carriage.",
+      fa: "در حمل هوایی ایران، در صورتی که کشور مبدأ و مقصد هر دو عضو باشند اعمال می‌شود و شرکت‌های هواپیمایی در شرایط حمل خود به آن استناد می‌کنند.",
+    },
+    status: {
+      en: "In force since 4 November 2003; ratified by more than 130 States.",
+      fa: "از ۴ نوامبر ۲۰۰۳ لازم‌الاجراست و بیش از ۱۳۰ کشور آن را تصویب کرده‌اند.",
+    },
   },
 
   "un-convention-on-international-multimodal-transport-of-goods-1980": {
@@ -352,7 +406,10 @@ export const contentA: Record<string, EntryContent> = {
         "مرور زمان دو ساله برای دعاوی.",
       ],
     },
-    iran: { en: "Not in force internationally. In practice Iranian multimodal shipments rely on FIATA FBL documents and the UNCTAD/ICC Rules for Multimodal Transport Documents.", fa: "در سطح بین‌المللی لازم‌الاجرا نشده است. در عمل حمل چندوجهی ایران بر اسناد FIATA FBL و قواعد آنکتاد/ICC برای اسناد حمل چندوجهی تکیه دارد." },
+    iran: {
+      en: "Not in force internationally. In practice Iranian multimodal shipments rely on FIATA FBL documents and the UNCTAD/ICC Rules for Multimodal Transport Documents.",
+      fa: "در سطح بین‌المللی لازم‌الاجرا نشده است. در عمل حمل چندوجهی ایران بر اسناد FIATA FBL و قواعد آنکتاد/ICC برای اسناد حمل چندوجهی تکیه دارد.",
+    },
     status: { en: "Adopted 1980; not yet in force.", fa: "مصوب ۱۹۸۰؛ هنوز لازم‌الاجرا نشده است." },
   },
 
@@ -381,7 +438,10 @@ export const contentA: Record<string, EntryContent> = {
       en: "Iran is a long-standing Contracting Party. TIR Carnets are issued in Iran through the national guaranteeing association affiliated to the IRU, and TIR is central to Iran's road transit corridors (Turkey, Iraq, Central Asia, Caucasus).",
       fa: "ایران از دیرباز عضو این کنوانسیون است. کارنه تیر در ایران از طریق انجمن ضامن ملی وابسته به IRU صادر می‌شود و تیر نقش محوری در کریدورهای ترانزیت جاده‌ای ایران (ترکیه، عراق، آسیای میانه، قفقاز) دارد.",
     },
-    status: { en: "In force since 1978; more than 75 Contracting Parties.", fa: "از ۱۹۷۸ لازم‌الاجراست و بیش از ۷۵ کشور عضو دارد." },
+    status: {
+      en: "In force since 1978; more than 75 Contracting Parties.",
+      fa: "از ۱۹۷۸ لازم‌الاجراست و بیش از ۷۵ کشور عضو دارد.",
+    },
   },
   "ata-convention---ata-carnet": {
     purpose: {
@@ -402,8 +462,14 @@ export const contentA: Record<string, EntryContent> = {
         "کالا باید به همان وضعیت صادر مجدد شود، در غیر این صورت حقوق ورودی مطالبه می‌گردد.",
       ],
     },
-    iran: { en: "The Iran Chamber of Commerce, Industries, Mines and Agriculture issues and guarantees ATA Carnets, which Iranian firms use for trade fairs abroad.", fa: "اتاق بازرگانی، صنایع، معادن و کشاورزی ایران کارنه ATA را صادر و تضمین می‌کند و شرکت‌های ایرانی از آن برای حضور در نمایشگاه‌های خارجی استفاده می‌کنند." },
-    status: { en: "In force since 1963; complemented by the Istanbul Convention.", fa: "از ۱۹۶۳ لازم‌الاجراست و کنوانسیون استانبول مکمل آن است." },
+    iran: {
+      en: "The Iran Chamber of Commerce, Industries, Mines and Agriculture issues and guarantees ATA Carnets, which Iranian firms use for trade fairs abroad.",
+      fa: "اتاق بازرگانی، صنایع، معادن و کشاورزی ایران کارنه ATA را صادر و تضمین می‌کند و شرکت‌های ایرانی از آن برای حضور در نمایشگاه‌های خارجی استفاده می‌کنند.",
+    },
+    status: {
+      en: "In force since 1963; complemented by the Istanbul Convention.",
+      fa: "از ۱۹۶۳ لازم‌الاجراست و کنوانسیون استانبول مکمل آن است.",
+    },
   },
   "istanbul-convention-on-temporary-admission": {
     purpose: {
@@ -422,8 +488,14 @@ export const contentA: Record<string, EntryContent> = {
         "کارنه‌های ATA و CPD را به‌عنوان سند گمرکی و تضمین می‌پذیرد.",
       ],
     },
-    iran: { en: "Temporary admission in Iran is operated by the Customs Administration (IRICA) under the Customs Act and its executive regulation, in line with ATA carnet practice.", fa: "ورود موقت در ایران توسط گمرک ایران بر پایه قانون امور گمرکی و آیین‌نامه اجرایی آن و هماهنگ با رویه کارنه ATA انجام می‌شود." },
-    status: { en: "In force since 1993, administered by the World Customs Organization.", fa: "از ۱۹۹۳ لازم‌الاجراست و سازمان جهانی گمرک آن را اداره می‌کند." },
+    iran: {
+      en: "Temporary admission in Iran is operated by the Customs Administration (IRICA) under the Customs Act and its executive regulation, in line with ATA carnet practice.",
+      fa: "ورود موقت در ایران توسط گمرک ایران بر پایه قانون امور گمرکی و آیین‌نامه اجرایی آن و هماهنگ با رویه کارنه ATA انجام می‌شود.",
+    },
+    status: {
+      en: "In force since 1993, administered by the World Customs Organization.",
+      fa: "از ۱۹۹۳ لازم‌الاجراست و سازمان جهانی گمرک آن را اداره می‌کند.",
+    },
   },
   "revised-kyoto-convention": {
     purpose: {
@@ -444,8 +516,14 @@ export const contentA: Record<string, EntryContent> = {
         "رویه‌های ویژه برای اشخاص مجاز با سابقه تطبیق مطلوب.",
       ],
     },
-    iran: { en: "Iran's customs modernisation — the EPL/comprehensive customs system, risk management and the Single Window (NTSW) — follows the RKC model.", fa: "نوسازی گمرک ایران — سامانه جامع امور گمرکی، مدیریت ریسک و پنجره واحد تجارت فرامرزی — بر الگوی این کنوانسیون استوار است." },
-    status: { en: "Revised text in force since 3 February 2006.", fa: "متن بازنگری‌شده از ۳ فوریه ۲۰۰۶ لازم‌الاجراست." },
+    iran: {
+      en: "Iran's customs modernisation — the EPL/comprehensive customs system, risk management and the Single Window (NTSW) — follows the RKC model.",
+      fa: "نوسازی گمرک ایران — سامانه جامع امور گمرکی، مدیریت ریسک و پنجره واحد تجارت فرامرزی — بر الگوی این کنوانسیون استوار است.",
+    },
+    status: {
+      en: "Revised text in force since 3 February 2006.",
+      fa: "متن بازنگری‌شده از ۳ فوریه ۲۰۰۶ لازم‌الاجراست.",
+    },
   },
   "harmonized-system-convention": {
     purpose: {
@@ -466,8 +544,14 @@ export const contentA: Record<string, EntryContent> = {
         "کد HS تعیین‌کننده نرخ حقوق ورودی، ممنوعیت‌ها، مجوزها، قواعد مبدأ و آمار تجاری است.",
       ],
     },
-    iran: { en: "Iran applies the HS through its national tariff book; our HS Code / Trade Services tool lets you look up Iranian tariff lines and duty components.", fa: "ایران HS را در کتاب مقررات صادرات و واردات اعمال می‌کند؛ ابزار «خدمات تجاری / کد HS» ما امکان جست‌وجوی ردیف تعرفه و اجزای حقوق ورودی را می‌دهد." },
-    status: { en: "In force since 1 January 1988; more than 160 Contracting Parties.", fa: "از اول ژانویه ۱۹۸۸ لازم‌الاجراست و بیش از ۱۶۰ کشور عضو دارد." },
+    iran: {
+      en: "Iran applies the HS through its national tariff book; our HS Code / Trade Services tool lets you look up Iranian tariff lines and duty components.",
+      fa: "ایران HS را در کتاب مقررات صادرات و واردات اعمال می‌کند؛ ابزار «خدمات تجاری / کد HS» ما امکان جست‌وجوی ردیف تعرفه و اجزای حقوق ورودی را می‌دهد.",
+    },
+    status: {
+      en: "In force since 1 January 1988; more than 160 Contracting Parties.",
+      fa: "از اول ژانویه ۱۹۸۸ لازم‌الاجراست و بیش از ۱۶۰ کشور عضو دارد.",
+    },
   },
   "wto-customs-valuation-agreement": {
     purpose: {
@@ -488,8 +572,14 @@ export const contentA: Record<string, EntryContent> = {
         "واردکننده حق دریافت توضیح کتبی و اعتراض به تصمیم ارزش‌گذاری دارد.",
       ],
     },
-    iran: { en: "Iran is a WTO observer, not a member, but its Customs Act adopts transaction-value principles; in practice customs may reference declared value databases.", fa: "ایران عضو ناظر سازمان جهانی تجارت است، اما قانون امور گمرکی اصول ارزش معامله را پذیرفته است؛ در عمل گمرک ممکن است به بانک‌های اطلاعاتی ارزش استناد کند." },
-    status: { en: "In force since 1995 as part of the WTO Agreement.", fa: "از ۱۹۹۵ به‌عنوان بخشی از موافقت‌نامه سازمان جهانی تجارت لازم‌الاجراست." },
+    iran: {
+      en: "Iran is a WTO observer, not a member, but its Customs Act adopts transaction-value principles; in practice customs may reference declared value databases.",
+      fa: "ایران عضو ناظر سازمان جهانی تجارت است، اما قانون امور گمرکی اصول ارزش معامله را پذیرفته است؛ در عمل گمرک ممکن است به بانک‌های اطلاعاتی ارزش استناد کند.",
+    },
+    status: {
+      en: "In force since 1995 as part of the WTO Agreement.",
+      fa: "از ۱۹۹۵ به‌عنوان بخشی از موافقت‌نامه سازمان جهانی تجارت لازم‌الاجراست.",
+    },
   },
   "wto-agreement-on-rules-of-origin": {
     purpose: {
@@ -510,8 +600,14 @@ export const contentA: Record<string, EntryContent> = {
         "مبدأ ترجیحی در موافقت‌نامه‌های تجارت آزاد موضوع اعلامیه مشترک جداگانه است.",
       ],
     },
-    iran: { en: "Certificates of origin for Iranian exports are issued by the Chambers of Commerce; preferential origin applies under the ECO agreement and the Iran–EAEU FTA.", fa: "گواهی مبدأ صادرات ایران توسط اتاق‌های بازرگانی صادر می‌شود؛ مبدأ ترجیحی در موافقت‌نامه اکو و موافقت‌نامه تجارت آزاد ایران–اتحادیه اقتصادی اوراسیا اعمال می‌گردد." },
-    status: { en: "In force since 1995; harmonisation work programme ongoing.", fa: "از ۱۹۹۵ لازم‌الاجراست و برنامه کاری هماهنگ‌سازی ادامه دارد." },
+    iran: {
+      en: "Certificates of origin for Iranian exports are issued by the Chambers of Commerce; preferential origin applies under the ECO agreement and the Iran–EAEU FTA.",
+      fa: "گواهی مبدأ صادرات ایران توسط اتاق‌های بازرگانی صادر می‌شود؛ مبدأ ترجیحی در موافقت‌نامه اکو و موافقت‌نامه تجارت آزاد ایران–اتحادیه اقتصادی اوراسیا اعمال می‌گردد.",
+    },
+    status: {
+      en: "In force since 1995; harmonisation work programme ongoing.",
+      fa: "از ۱۹۹۵ لازم‌الاجراست و برنامه کاری هماهنگ‌سازی ادامه دارد.",
+    },
   },
 
   "un-convention-on-assignment-of-receivables-in-international-trade": {
@@ -533,7 +629,10 @@ export const contentA: Record<string, EntryContent> = {
         "از بدهکار حمایت می‌کند: وضعیت او نباید در اثر انتقال بدتر شود.",
       ],
     },
-    iran: { en: "Not ratified by Iran. Receivables finance for Iranian exporters is normally structured contractually under the law of the financier's jurisdiction.", fa: "ایران تصویب نکرده است. تأمین مالی مطالبات برای صادرکنندگان ایرانی معمولاً به‌صورت قراردادی و تحت قانون کشور تأمین‌کننده مالی ساختاردهی می‌شود." },
+    iran: {
+      en: "Not ratified by Iran. Receivables finance for Iranian exporters is normally structured contractually under the law of the financier's jurisdiction.",
+      fa: "ایران تصویب نکرده است. تأمین مالی مطالبات برای صادرکنندگان ایرانی معمولاً به‌صورت قراردادی و تحت قانون کشور تأمین‌کننده مالی ساختاردهی می‌شود.",
+    },
     status: { en: "Adopted 2001; limited ratifications.", fa: "مصوب ۲۰۰۱ با تعداد محدود الحاق." },
   },
 
@@ -558,8 +657,14 @@ export const contentA: Record<string, EntryContent> = {
         "اعتبار قابل انتقال (ماده ۳۸) و واگذاری عواید (ماده ۳۹).",
       ],
     },
-    iran: { en: "Iranian banks issue and advise credits subject to UCP 600; for Iran-related trade always confirm the correspondent banking channel and payment currency before issuance.", fa: "بانک‌های ایرانی اعتبارات را مشمول UCP 600 گشایش و ابلاغ می‌کنند؛ در تجارت مرتبط با ایران، پیش از گشایش، کانال بانک کارگزار و ارز پرداخت را تأیید کنید." },
-    status: { en: "ICC Publication No. 600, in force since 1 July 2007.", fa: "نشریه شماره ۶۰۰ اتاق بازرگانی بین‌المللی، لازم‌الاجرا از اول ژوئیه ۲۰۰۷." },
+    iran: {
+      en: "Iranian banks issue and advise credits subject to UCP 600; for Iran-related trade always confirm the correspondent banking channel and payment currency before issuance.",
+      fa: "بانک‌های ایرانی اعتبارات را مشمول UCP 600 گشایش و ابلاغ می‌کنند؛ در تجارت مرتبط با ایران، پیش از گشایش، کانال بانک کارگزار و ارز پرداخت را تأیید کنید.",
+    },
+    status: {
+      en: "ICC Publication No. 600, in force since 1 July 2007.",
+      fa: "نشریه شماره ۶۰۰ اتاق بازرگانی بین‌المللی، لازم‌الاجرا از اول ژوئیه ۲۰۰۷.",
+    },
   },
   eucp: {
     purpose: {
@@ -580,7 +685,10 @@ export const contentA: Record<string, EntryContent> = {
         "در صورت تعارض، eUCP بر UCP 600 مقدم است.",
       ],
     },
-    iran: { en: "Useful where the parties' banks support electronic presentation; confirm capability with the issuing and nominated banks in advance.", fa: "در صورتی که بانک‌های طرفین از ارائه الکترونیکی پشتیبانی کنند کاربرد دارد؛ توان بانک گشاینده و تعیین‌شده را از پیش بررسی کنید." },
+    iran: {
+      en: "Useful where the parties' banks support electronic presentation; confirm capability with the issuing and nominated banks in advance.",
+      fa: "در صورتی که بانک‌های طرفین از ارائه الکترونیکی پشتیبانی کنند کاربرد دارد؛ توان بانک گشاینده و تعیین‌شده را از پیش بررسی کنید.",
+    },
     status: { en: "eUCP Version 2.1, ICC.", fa: "نسخه ۲٫۱ eUCP، اتاق بازرگانی بین‌المللی." },
   },
   isbp: {
@@ -602,8 +710,14 @@ export const contentA: Record<string, EntryContent> = {
         "UCP 600 را اصلاح نمی‌کند و باید همراه آن مطالعه شود.",
       ],
     },
-    iran: { en: "Recommended reading for Iranian exporters preparing L/C document sets — most rejections arise from avoidable formal discrepancies.", fa: "مطالعه آن به صادرکنندگان ایرانی توصیه می‌شود؛ بیشتر ردهای اسناد ناشی از مغایرت‌های شکلی قابل اجتناب است." },
-    status: { en: "ICC Publication No. 745 (ISBP 745).", fa: "نشریه شماره ۷۴۵ اتاق بازرگانی بین‌المللی." },
+    iran: {
+      en: "Recommended reading for Iranian exporters preparing L/C document sets — most rejections arise from avoidable formal discrepancies.",
+      fa: "مطالعه آن به صادرکنندگان ایرانی توصیه می‌شود؛ بیشتر ردهای اسناد ناشی از مغایرت‌های شکلی قابل اجتناب است.",
+    },
+    status: {
+      en: "ICC Publication No. 745 (ISBP 745).",
+      fa: "نشریه شماره ۷۴۵ اتاق بازرگانی بین‌المللی.",
+    },
   },
   "urc-522": {
     purpose: {
@@ -624,8 +738,14 @@ export const contentA: Record<string, EntryContent> = {
         "قواعد واخواست، نماینده در صورت نیاز، کارمزدها و پرداخت جزئی.",
       ],
     },
-    iran: { en: "A lower-cost alternative to an L/C for established trading relationships; the exporter keeps control of the goods through the transport document.", fa: "جایگزینی کم‌هزینه‌تر از اعتبار اسنادی برای روابط تجاری تثبیت‌شده؛ صادرکننده از طریق سند حمل کنترل کالا را حفظ می‌کند." },
-    status: { en: "ICC Publication No. 522, in force since 1996.", fa: "نشریه شماره ۵۲۲ اتاق بازرگانی بین‌المللی، لازم‌الاجرا از ۱۹۹۶." },
+    iran: {
+      en: "A lower-cost alternative to an L/C for established trading relationships; the exporter keeps control of the goods through the transport document.",
+      fa: "جایگزینی کم‌هزینه‌تر از اعتبار اسنادی برای روابط تجاری تثبیت‌شده؛ صادرکننده از طریق سند حمل کنترل کالا را حفظ می‌کند.",
+    },
+    status: {
+      en: "ICC Publication No. 522, in force since 1996.",
+      fa: "نشریه شماره ۵۲۲ اتاق بازرگانی بین‌المللی، لازم‌الاجرا از ۱۹۹۶.",
+    },
   },
   "urdg-758": {
     purpose: {
@@ -646,8 +766,14 @@ export const contentA: Record<string, EntryContent> = {
         "قواعد تفصیلی درباره مطالبه «تمدید یا پرداخت»، فورس ماژور، انقضا و کاهش مبلغ.",
       ],
     },
-    iran: { en: "Widely used for bid bonds, advance payment and performance guarantees in projects with Iranian contractors and suppliers.", fa: "برای ضمانت‌نامه شرکت در مناقصه، پیش‌پرداخت و حسن انجام کار در پروژه‌های پیمانکاران و تأمین‌کنندگان ایرانی کاربرد گسترده دارد." },
-    status: { en: "ICC Publication No. 758, in force since 1 July 2010.", fa: "نشریه شماره ۷۵۸، لازم‌الاجرا از اول ژوئیه ۲۰۱۰." },
+    iran: {
+      en: "Widely used for bid bonds, advance payment and performance guarantees in projects with Iranian contractors and suppliers.",
+      fa: "برای ضمانت‌نامه شرکت در مناقصه، پیش‌پرداخت و حسن انجام کار در پروژه‌های پیمانکاران و تأمین‌کنندگان ایرانی کاربرد گسترده دارد.",
+    },
+    status: {
+      en: "ICC Publication No. 758, in force since 1 July 2010.",
+      fa: "نشریه شماره ۷۵۸، لازم‌الاجرا از اول ژوئیه ۲۰۱۰.",
+    },
   },
   isp98: {
     purpose: {
@@ -668,8 +794,14 @@ export const contentA: Record<string, EntryContent> = {
         "موضوعات سندیکایی، مشارکت و بازپرداخت میان بانک‌ها را پوشش می‌دهد.",
       ],
     },
-    iran: { en: "Common in international contracts as a substitute for a bank guarantee where the counterparty's bank prefers L/C mechanics.", fa: "در قراردادهای بین‌المللی به‌عنوان جایگزین ضمانت‌نامه بانکی، وقتی بانک طرف مقابل سازوکار اعتبار اسنادی را ترجیح می‌دهد، رایج است." },
-    status: { en: "ICC Publication No. 590, in force since 1999.", fa: "نشریه شماره ۵۹۰، لازم‌الاجرا از ۱۹۹۹." },
+    iran: {
+      en: "Common in international contracts as a substitute for a bank guarantee where the counterparty's bank prefers L/C mechanics.",
+      fa: "در قراردادهای بین‌المللی به‌عنوان جایگزین ضمانت‌نامه بانکی، وقتی بانک طرف مقابل سازوکار اعتبار اسنادی را ترجیح می‌دهد، رایج است.",
+    },
+    status: {
+      en: "ICC Publication No. 590, in force since 1999.",
+      fa: "نشریه شماره ۵۹۰، لازم‌الاجرا از ۱۹۹۹.",
+    },
   },
   "institute-cargo-clauses": {
     purpose: {
@@ -692,7 +824,13 @@ export const contentA: Record<string, EntryContent> = {
         "خطر جنگ و اعتصاب کلوز جداگانه می‌خواهد؛ عدم قابلیت دریانوردی، عیب ذاتی و بسته‌بندی ناکافی مستثناست.",
       ],
     },
-    iran: { en: "Iranian cargo policies issued by domestic insurers follow the Institute Cargo Clauses; for CIF/CIP sales check that the cover level matches the contract requirement.", fa: "بیمه‌نامه‌های باربری شرکت‌های ایرانی بر پایه کلوزهای مؤسسه بیمه‌گران لندن صادر می‌شود؛ در فروش CIF/CIP تطابق سطح پوشش با شرط قرارداد را بررسی کنید." },
-    status: { en: "Current editions dated 1 January 2009 (with 1982 wordings still in use).", fa: "نسخه‌های جاری مورخ اول ژانویه ۲۰۰۹ و نسخه ۱۹۸۲ نیز همچنان به‌کار می‌رود." },
+    iran: {
+      en: "Iranian cargo policies issued by domestic insurers follow the Institute Cargo Clauses; for CIF/CIP sales check that the cover level matches the contract requirement.",
+      fa: "بیمه‌نامه‌های باربری شرکت‌های ایرانی بر پایه کلوزهای مؤسسه بیمه‌گران لندن صادر می‌شود؛ در فروش CIF/CIP تطابق سطح پوشش با شرط قرارداد را بررسی کنید.",
+    },
+    status: {
+      en: "Current editions dated 1 January 2009 (with 1982 wordings still in use).",
+      fa: "نسخه‌های جاری مورخ اول ژانویه ۲۰۰۹ و نسخه ۱۹۸۲ نیز همچنان به‌کار می‌رود.",
+    },
   },
 };

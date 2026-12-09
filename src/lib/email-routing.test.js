@@ -1,23 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import { productEmailLink } from "./email-routing";
+import { identityForHost } from "./site-identity";
 
-describe("floating product email routing", () => {
-  for (const slug of ["iranian-saffron", "iranian-mamra-almonds", "iranian-pistachio"]) {
-    test(`${slug} goes to info`, () => {
-      expect(productEmailLink(`/export-products/${slug}`)).toBe("mailto:info@goodarzitrading.ir");
+describe("domain identities", () => {
+  for (const [host, email, origin] of [
+    ["goodarzitrading.com", "info@goodarzitrading.com", "https://www.goodarzitrading.com"],
+    ["www.goodarzitrading.com:443", "info@goodarzitrading.com", "https://www.goodarzitrading.com"],
+    ["goodarzitrading.ir", "info@goodarzitrading.ir", "https://www.goodarzitrading.ir"],
+    ["www.goodarzitrading.ir", "info@goodarzitrading.ir", "https://www.goodarzitrading.ir"],
+  ]) {
+    test(host, () => {
+      expect(identityForHost(host)).toEqual({ email, origin });
     });
   }
-  test("Dates goes to Hejazi with Matin in CC", () => {
-    const link = new URL(productEmailLink("/export-products/iranian-dates"));
-    expect(link.pathname).toBe("hejazi@goodarzitrading.ir");
-    expect(link.searchParams.get("cc")).toBe("matin@goodarzitrading.ir");
-  });
-  test("Dates trailing slash keeps the same recipients", () => {
-    expect(productEmailLink("/export-products/iranian-dates/")).toBe(productEmailLink("/export-products/iranian-dates"));
-  });
-  test("other pages go only to info", () => {
-    for (const path of ["/", "/export-products", "/contact", "/export-products/iranian-barberry", "/inquiry"]) {
-      expect(productEmailLink(path)).toBe("mailto:info@goodarzitrading.ir");
-    }
-  });
 });

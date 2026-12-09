@@ -48,7 +48,9 @@ User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://www.goodarzitrading.ir/sitemap.xml
+Sitemap: https://www.goodarzitrading.com/sitemap.xml
 
 # AI summary file for LLMs
 # https://www.goodarzitrading.ir/llms.txt
+# https://www.goodarzitrading.com/llms.txt
 

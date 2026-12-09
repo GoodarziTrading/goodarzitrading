@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 import { Globe2, Handshake, Building2, Users, ArrowRight } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
@@ -12,7 +13,15 @@ const REGION_KEYS = [
   { key: "regionAmericas", flag: "🇨🇦" },
 ];
 
-const CHAMBER_KEYS = ["chamber1", "chamber2", "chamber3", "chamber4", "chamber5", "chamber6", "chamber7"];
+const CHAMBER_KEYS = [
+  "chamber1",
+  "chamber2",
+  "chamber3",
+  "chamber4",
+  "chamber5",
+  "chamber6",
+  "chamber7",
+];
 
 export const Route = createFileRoute("/trade-network")({
   head: () => ({
@@ -21,7 +30,7 @@ export const Route = createFileRoute("/trade-network")({
       {
         name: "description",
         content:
-          "Join our global trade network. Connecting Iranian exporters with importers, distributors and chamber of commerce members across 40+ countries. B2B partnerships welcome.",
+          "Connect with Goodarzi Trading for qualified import, distribution and export requirements involving Iranian goods. We work with importers, established trading companies, chamber members and authorized representatives acting for identified buyers across 40+ countries.",
       },
       {
         name: "keywords",
@@ -32,12 +41,12 @@ export const Route = createFileRoute("/trade-network")({
       {
         property: "og:description",
         content:
-          "Partner with a Tehran-based trading house connected to importers, exporters and chambers of commerce worldwide.",
+          "Tehran-based trading house serving importers, established trading companies, chamber members and authorized representatives with defined buyer requirements worldwide.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/trade-network" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/trade-network` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/trade-network" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/trade-network` }],
   }),
   component: TradeNetworkPage,
 });
@@ -59,7 +68,7 @@ function TradeNetworkPage() {
         title={t("network.heroTitle", "A worldwide network of importers, exporters and chambers")}
         description={t(
           "network.heroDesc",
-          "Goodarzi Trading is an active member of the Tehran Chamber of Commerce and works directly with traders, distributors and chamber members in more than 40 countries. We welcome new B2B partnerships across every continent."
+          "Goodarzi Trading is an active member of the Tehran Chamber of Commerce and works directly with traders, distributors and chamber members in more than 40 countries. We welcome new B2B partnerships across every continent.",
         )}
       />
 
@@ -73,18 +82,23 @@ function TradeNetworkPage() {
             <p className="mt-5 text-muted-foreground">
               {t(
                 "network.whoDesc",
-                "Every counterparty is verified through official chamber-of-commerce channels. This gives buyers on both sides of the transaction a documented, traceable relationship — not a marketplace listing."
+                "Every counterparty is verified through official chamber-of-commerce channels. This gives buyers on both sides of the transaction a documented, traceable relationship — not a marketplace listing.",
               )}
             </p>
 
             <div className="mt-8 grid gap-4">
               {AUDIENCES.map(({ icon: Icon, titleKey, descKey }) => (
-                <div key={titleKey} className="flex items-start gap-4 rounded-sm border border-border bg-card p-5">
+                <div
+                  key={titleKey}
+                  className="flex items-start gap-4 rounded-sm border border-border bg-card p-5"
+                >
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-[color:var(--navy-deep)] text-[color:var(--gold)]">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div>
-                    <h3 className="font-display text-base text-[color:var(--navy-deep)]">{t(`network.${titleKey}`)}</h3>
+                    <h3 className="font-display text-base text-[color:var(--navy-deep)]">
+                      {t(`network.${titleKey}`)}
+                    </h3>
                     <p className="mt-1 text-sm text-muted-foreground">{t(`network.${descKey}`)}</p>
                   </div>
                 </div>
@@ -93,8 +107,12 @@ function TradeNetworkPage() {
           </div>
 
           <aside className="rounded-sm border border-border bg-[color:var(--navy-deep)] p-8 text-white">
-            <span className="eyebrow text-[color:var(--gold)]">{t("network.affiliationsEyebrow", "Chamber affiliations")}</span>
-            <h3 className="mt-4 font-display text-2xl">{t("network.affiliationsTitle", "Verified through official chambers")}</h3>
+            <span className="eyebrow text-[color:var(--gold)]">
+              {t("network.affiliationsEyebrow", "Chamber affiliations")}
+            </span>
+            <h3 className="mt-4 font-display text-2xl">
+              {t("network.affiliationsTitle", "Verified through official chambers")}
+            </h3>
             <ul className="mt-6 space-y-3 text-sm text-white/80">
               {CHAMBER_KEYS.map((c) => (
                 <li key={c} className="flex gap-3">
@@ -125,8 +143,12 @@ function TradeNetworkPage() {
             {REGION_KEYS.map((r) => (
               <div key={r.key} className="rounded-sm border border-border bg-card p-6">
                 <div className="text-3xl">{r.flag}</div>
-                <h3 className="mt-3 font-display text-lg text-[color:var(--navy-deep)]">{t(`network.${r.key}Name`)}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{t(`network.${r.key}Countries`)}</p>
+                <h3 className="mt-3 font-display text-lg text-[color:var(--navy-deep)]">
+                  {t(`network.${r.key}Name`)}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {t(`network.${r.key}Countries`)}
+                </p>
               </div>
             ))}
           </div>
@@ -143,7 +165,7 @@ function TradeNetworkPage() {
             <p className="mx-auto mt-4 max-w-xl text-white/70">
               {t(
                 "network.joinDesc",
-                "Introduce your company and the markets you serve. We reply with a partnership proposal within one business day."
+                "Introduce your company and the markets you serve. We reply with a partnership proposal within one business day.",
               )}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">

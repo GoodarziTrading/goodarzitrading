@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { PageHero } from "@/components/site/PageHero";
 
 export const Route = createFileRoute("/incoterms/")({
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/incoterms/")({
         content:
           "شرح ۱۱ قانون اینکوترمز ۲۰۲۰ به فارسی و انگلیسی — مسئولیت‌ها، هزینه‌ها و ریسک‌ها میان خریدار و فروشنده در تجارت بین‌الملل.",
       },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/incoterms" },
+      { property: "og:url", content: `${getSiteIdentity().origin}/incoterms` },
       { property: "og:locale", content: "en_US" },
       { property: "og:locale:alternate", content: "fa_IR" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/incoterms/")({
           "راهنمای ۱۱ قانون اینکوترمز ۲۰۲۰ به فارسی و انگلیسی برای بازرگانان و فعالان واردات و صادرات.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/incoterms" }],
+    links: [{ rel: "canonical", href: `${getSiteIdentity().origin}/incoterms` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/incoterms/")({
           inLanguage: ["en", "fa"],
           author: { "@type": "Organization", name: "Goodarzi Trading" },
           publisher: { "@type": "Organization", name: "Goodarzi Trading" },
-          mainEntityOfPage: "https://www.goodarzitrading.ir/incoterms",
+          mainEntityOfPage: `${getSiteIdentity().origin}/incoterms`,
         }),
       },
     ],
@@ -195,8 +196,8 @@ function IncotermsPage() {
           </div>
 
           <p className="mt-10 text-center text-xs text-muted-foreground">
-            Source: ICC Incoterms® 2020. This page is a summary for reference and does not
-            replace the official ICC publication.
+            Source: ICC Incoterms® 2020. This page is a summary for reference and does not replace
+            the official ICC publication.
           </p>
         </div>
       </section>
