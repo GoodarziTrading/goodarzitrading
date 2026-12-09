@@ -275,8 +275,8 @@ function ProductPage() {
                 </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
                   View our saffron price list in US dollars per kilogram for Super Negin, Negin,
-                  Sargol, Pushal, Dasteh, Narmeh and white saffron. The list is a reference and does
-                  not show a validity date; prices and availability may change. Contact export sales
+                  Sargol, Pushal, Dasteh, Narmeh and white saffron. Reference prices and availability
+                  may change. Contact export sales
                   for a current quotation based on your grade, quantity, packing and destination.
                 </p>
                 <p
@@ -288,44 +288,7 @@ function ProductPage() {
                   آمده است. برای استعلام قیمت روز و شرایط صادرات با ما تماس بگیرید.
                 </p>
                 <SaffronPriceTable />
-                <div className="mt-6 grid gap-5 md:grid-cols-2">
-                  <article className="overflow-hidden rounded-sm border border-border bg-card">
-                    <img
-                      src="/goodarzi-saffron-price-list.jpg"
-                      alt="Official Iranian Saffron Price List showing wholesale saffron prices by grade in USD per kilogram"
-                      width={3072}
-                      height={2568}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-auto w-full object-contain"
-                    />
-                    <div className="p-5">
-                      <h3 className="font-display text-xl font-semibold text-[color:var(--navy-deep)]">
-                        Saffron Price List
-                      </h3>
-                      <p className="mt-2 text-sm text-muted-foreground">
-                        Official Iranian saffron price list with grade specifications and USD/kg
-                        references.
-                      </p>
-                      <div className="mt-4 flex flex-wrap gap-3">
-                        <a
-                          href="/goodarzi-saffron-price-list.jpg"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white"
-                        >
-                          <ExternalLink className="h-4 w-4" /> View price list
-                        </a>
-                        <a
-                          href="/goodarzi-saffron-price-list.jpg"
-                          download
-                          className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]"
-                        >
-                          <Download className="h-4 w-4" /> Download
-                        </a>
-                      </div>
-                    </div>
-                  </article>
+                <div className="mt-6">
                   <article className="flex flex-col rounded-sm border border-border bg-card p-5 md:p-6">
                     <div className="flex-1">
                       <span className="inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--navy-deep)]">
