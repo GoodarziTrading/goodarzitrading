@@ -10,6 +10,7 @@ import {
   Ship,
 } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
+import { SaffronPriceTable } from "@/components/site/SaffronPriceTable";
 import { EXPORT_PRODUCTS, getExportProduct } from "@/data/export-products";
 import { whatsappLink } from "@/lib/whatsapp";
 import { getSiteIdentity } from "@/lib/site-identity";
@@ -286,6 +287,7 @@ function ProductPage() {
                   لیست قیمت زعفران صادراتی بر اساس نوع زعفران و به دلار برای هر کیلوگرم در تصویر زیر
                   آمده است. برای استعلام قیمت روز و شرایط صادرات با ما تماس بگیرید.
                 </p>
+                <SaffronPriceTable />
                 <div className="mt-6 grid gap-5 md:grid-cols-2">
                   <article className="overflow-hidden rounded-sm border border-border bg-card">
                     <img
