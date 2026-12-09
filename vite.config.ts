@@ -10,7 +10,7 @@ import cmsConfig from "./v0-cms.config";
 
 const cms = createCms({ config: cmsConfig });
 const virtualPriceId = "virtual:saffron-prices";
-const resolvedPriceId = `\0${virtualPriceId}`;
+const resolvedPriceId = `\\0${virtualPriceId}`;
 
 export default defineConfig({
   vite: {
@@ -24,7 +24,10 @@ export default defineConfig({
         this.addWatchFile(".v0-cms/saffron-prices/price-list.md");
         const entry = await cms.getEntry("saffron-prices", "price-list");
         if (!entry) throw new Error("Saffron price list is missing");
-        return `export default ${JSON.stringify(entry.data.prices)};`;
+        return `export default ${JSON.stringify({
+          prices: entry.data.prices,
+          updatedAt: entry.data.updatedAt ?? null,
+        })};`;
       },
     }],
     server: {
