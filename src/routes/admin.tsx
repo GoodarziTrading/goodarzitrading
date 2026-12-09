@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import prices from "virtual:saffron-prices";
+import saffronPriceData from "virtual:saffron-prices";
 
-const initialPrices = prices.map(({ grade, usdPerKg }) => ({
+const initialPrices = saffronPriceData.prices.map(({ grade, usdPerKg }) => ({
   grade,
   price: usdPerKg.toFixed(2),
 }));
@@ -70,8 +70,8 @@ function SaffronAdminPreview() {
               <p className="mt-1 text-sm leading-6 text-amber-900">
                 This preview reads the same approved price source as the public saffron
                 table and price graphic. Editing values here only changes this browser
-                session. Secure administrator sign-in and persistent saving are not
-                enabled, so the public website is not changed.
+                session. Secure administrator sign-in and server-side publishing are
+                not configured yet, so the public website is not changed.
               </p>
             </div>
           </div>
@@ -152,9 +152,9 @@ function SaffronAdminPreview() {
         </section>
 
         <p className="mt-5 text-xs leading-5 text-slate-500">
-          Security: this preview has no login form, secret, or write endpoint. Production
-          changes remain disabled until server-side authentication, database permissions,
-          and audit logging are configured and tested.
+          Security: this preview has no login form, secret, or write endpoint. Publishing
+          stays disabled until a private server-side GitHub credential and administrator
+          authentication are configured and tested.
         </p>
       </div>
     </main>
