@@ -157,7 +157,7 @@ function SaffronPage() {
           <div>
             <span className="eyebrow">Saffron · HS 0910.20 · Khorasan, Iran</span>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] md:text-5xl">
-              Iranian Saffron Exporter &amp; Supplier
+              Iranian Saffron Price List &amp; Wholesale Supplier
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
               Goodarzi Trading exports Iranian saffron from Khorasan in Super Negin, Negin, Sargol and Pushal grades —
@@ -178,6 +178,12 @@ function SaffronPage() {
                 className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10"
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp Export Sales
+              </a>
+              <a
+                href="#saffron-live-prices"
+                className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--gold)]/70 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10"
+              >
+                View Wholesale Price List <ArrowRight className="h-4 w-4" />
               </a>
             </div>
             <p className="mt-5 text-sm text-white/75">
