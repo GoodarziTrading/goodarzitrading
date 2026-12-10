@@ -179,13 +179,19 @@ function Home() {
 
       {/* CATALOGUE LINK */}
       <section className="pb-16 pt-8">
-        <div className="container-x flex justify-center">
+        <div className="container-x flex flex-wrap justify-center gap-4">
           <Link
             to="/export-products"
             className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/25 px-6 py-3 text-sm font-semibold text-[color:var(--navy-deep)] hover:bg-secondary"
           >
             {t("home.products.cta", "View full catalogue")} <ArrowRight className="h-4 w-4" />
           </Link>
+          <a
+            href="/iranian-saffron-exporter#saffron-live-prices"
+            className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-6 py-3 text-sm font-semibold text-white hover:bg-[color:var(--navy)]"
+          >
+            {t("home.products.saffronPrices", "Saffron price list")} <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </section>
 

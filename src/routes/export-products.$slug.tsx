@@ -158,6 +158,14 @@ function ProductPage() {
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp Export Sales
               </a>
+              {product.slug === "iranian-saffron" && (
+                <a
+                  href="/iranian-saffron-exporter#saffron-live-prices"
+                  className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--gold)]/70 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10"
+                >
+                  View Saffron Price List <ArrowRight className="h-4 w-4" />
+                </a>
+              )}
             </div>
           </div>
           <div className="overflow-hidden rounded-sm">

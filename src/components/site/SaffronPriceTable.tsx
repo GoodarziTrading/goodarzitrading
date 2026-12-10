@@ -11,11 +11,11 @@ const formatDate = (value: string) => {
 
 export function SaffronPriceTable() {
   return (
-    <section className="mt-14">
+    <section id="saffron-live-prices" aria-labelledby="saffron-price-heading" className="mt-14 scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="eyebrow">GoodarziTrading · USD per kg</span>
-          <h2 className="mt-2 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Iranian saffron price list</h2>
+          <h2 id="saffron-price-heading" className="mt-2 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Iranian Saffron Price List — Wholesale Reference Prices</h2>
         </div>
         <p className="text-xs text-muted-foreground">Last updated: {formatDate(saffronPriceData.updatedAt)}</p>
       </div>

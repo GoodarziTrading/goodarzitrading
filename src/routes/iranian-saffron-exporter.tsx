@@ -9,9 +9,9 @@ import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
 const URL = `${SITE_URL}/iranian-saffron-exporter`;
 const IMAGE = `${SITE_URL}/saffron.jpg`;
 
-const TITLE = "Iranian Saffron Exporter & Supplier — Super Negin, Negin, Sargol | Goodarzi Trading";
+const TITLE = "Iranian Saffron Price List & Wholesale | Goodarzi Trading";
 const DESCRIPTION =
-  "Iranian saffron exporter in Tehran supplying Super Negin, Negin, Sargol and Pushal saffron from Khorasan. ISO 3632 analysis on request, bulk and private-label packing, worldwide shipping.";
+  "See Iranian saffron reference prices in USD/kg by grade. Wholesale supply from Khorasan, Iran. Request a quote for quantity, packing and destination.";
 
 const GRADES = [
   {
@@ -79,7 +79,7 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
       {
         name: "keywords",
         content:
-          "Iranian saffron exporter, Iranian saffron supplier, buy saffron from Iran, Iranian Super Negin saffron, wholesale Iranian saffron, Super Negin saffron supplier, Iran saffron wholesale, saffron HS code 0910.20",
+          "Iranian saffron price, saffron price list, wholesale saffron price, Iranian saffron supplier, Iranian saffron exporter, buy saffron from Iran, Super Negin saffron price, saffron HS code 0910.20",
       },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
@@ -157,7 +157,7 @@ function SaffronPage() {
           <div>
             <span className="eyebrow">Saffron · HS 0910.20 · Khorasan, Iran</span>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] md:text-5xl">
-              Iranian Saffron Exporter &amp; Supplier
+              Iranian Saffron Price List &amp; Wholesale Supplier
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
               Goodarzi Trading exports Iranian saffron from Khorasan in Super Negin, Negin, Sargol and Pushal grades —
@@ -178,6 +178,12 @@ function SaffronPage() {
                 className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10"
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp Export Sales
+              </a>
+              <a
+                href="#saffron-live-prices"
+                className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--gold)]/70 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10"
+              >
+                View Wholesale Price List <ArrowRight className="h-4 w-4" />
               </a>
             </div>
             <p className="mt-5 text-sm text-white/75">
