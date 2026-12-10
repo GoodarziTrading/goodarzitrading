@@ -25,7 +25,7 @@ export const Route = createFileRoute("/api/admin/publish")({
         if (origin && origin !== new URL(request.url).origin) return Response.json({ error: "Invalid origin." }, { status: 403 });
         const body = await request.json().catch(() => ({}));
         if (!Array.isArray(body.prices) || body.prices.length !== 7) return Response.json({ error: "Invalid price list." }, { status: 400 });
-        const grades = ["Super Negin", "Negin", "Sargol Super", "Sargol Regular", "Pushal", "Dasteh (Dokhtarpich)", "White Saffron (Rishe)"];
+        const grades = ["Super Negin", "Negin", "Sargol Super", "Sargol Regular", "Premium Pushal Ghalamdar", "Dasteh (Dokhtarpich)", "White Saffron (Rishe)"];
         const prices = body.prices;
         if (!prices.every((p: any, i: number) => p?.grade === grades[i] && typeof p.usdPerKg === "number" && Number.isFinite(p.usdPerKg) && p.usdPerKg > 0 && p.usdPerKg < 100000)) {
           return Response.json({ error: "One or more prices are invalid." }, { status: 400 });
