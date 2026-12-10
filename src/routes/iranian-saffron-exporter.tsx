@@ -9,9 +9,9 @@ import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
 const URL = `${SITE_URL}/iranian-saffron-exporter`;
 const IMAGE = `${SITE_URL}/saffron.jpg`;
 
-const TITLE = "Iranian Saffron Exporter & Supplier — Super Negin, Negin, Sargol | Goodarzi Trading";
+const TITLE = "Iranian Saffron Price List & Wholesale | Goodarzi Trading";
 const DESCRIPTION =
-  "Iranian saffron exporter in Tehran supplying Super Negin, Negin, Sargol and Pushal saffron from Khorasan. ISO 3632 analysis on request, bulk and private-label packing, worldwide shipping.";
+  "See Iranian saffron reference prices in USD/kg by grade. Wholesale supply from Khorasan, Iran. Request a quote for quantity, packing and destination.";
 
 const GRADES = [
   {
@@ -79,7 +79,7 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
       {
         name: "keywords",
         content:
-          "Iranian saffron exporter, Iranian saffron supplier, buy saffron from Iran, Iranian Super Negin saffron, wholesale Iranian saffron, Super Negin saffron supplier, Iran saffron wholesale, saffron HS code 0910.20",
+          "Iranian saffron price, saffron price list, wholesale saffron price, Iranian saffron supplier, Iranian saffron exporter, buy saffron from Iran, Super Negin saffron price, saffron HS code 0910.20",
       },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
