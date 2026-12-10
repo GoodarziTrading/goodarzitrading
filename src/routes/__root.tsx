@@ -143,7 +143,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "ContactPoint",
               telephone: "+98-919-123-8554",
               contactType: "customer service",
-              contactOption: "TollFree",
               availableLanguage: ["English","Persian","Arabic"],
             },
           ],

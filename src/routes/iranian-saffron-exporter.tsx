@@ -104,16 +104,9 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
           additionalProperty: [
             { "@type": "PropertyValue", name: "HS code", value: "0910.20" },
             { "@type": "PropertyValue", name: "Origin", value: "Khorasan, Iran" },
-            { "@type": "PropertyValue", name: "Grades", value: "Super Negin, Negin, Sargol, Pushal" },
-            { "@type": "PropertyValue", name: "Quality standard", value: "ISO 3632 Category I" },
+            { "@type": "PropertyValue", name: "Grades", value: "Super Negin, Negin, Sargol, Pushal, Bunch, Broken Threads (Narmah)" },
             { "@type": "PropertyValue", name: "Minimum order", value: "1 kg" },
           ],
-          offers: {
-            "@type": "AggregateOffer",
-            priceCurrency: "USD",
-            availability: "https://schema.org/InStock",
-            seller: { "@type": "Organization", name: "Goodarzi Trading", url: SITE_URL },
-          },
         }),
       },
       {

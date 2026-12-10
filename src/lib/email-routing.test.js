@@ -7,10 +7,8 @@ describe("floating product email routing", () => {
       expect(productEmailLink(`/export-products/${slug}`)).toBe("mailto:info@goodarzitrading.ir");
     });
   }
-  test("Dates goes to Hejazi with Matin in CC", () => {
-    const link = new URL(productEmailLink("/export-products/iranian-dates"));
-    expect(link.pathname).toBe("hejazi@goodarzitrading.ir");
-    expect(link.searchParams.get("cc")).toBe("matin@goodarzitrading.ir");
+  test("Dates goes to info (owner's later choice)", () => {
+    expect(productEmailLink("/export-products/iranian-dates")).toBe("mailto:info@goodarzitrading.ir");
   });
   test("Dates trailing slash keeps the same recipients", () => {
     expect(productEmailLink("/export-products/iranian-dates/")).toBe(productEmailLink("/export-products/iranian-dates"));

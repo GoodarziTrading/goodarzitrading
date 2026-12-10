@@ -32,7 +32,7 @@ export const products: Bundle = {
     saffronOrigin: "Khorasan, Iran",
     saffronGrades: "Sargol · Negin · Super Negin · Pushal",
     saffronDesc:
-      "Premium Iranian saffron with ISO 3632 category I certification. Highest crocin, safranal & picrocrocin content in the world.",
+      "Iranian saffron in six grades, cleaned and packed in 250 g net metal tins, with batch-specific laboratory analysis available on request.",
 
     pistachioName: "Iranian Pistachio",
     pistachioNameFa: "پسته ایرانی",
@@ -110,7 +110,7 @@ export const products: Bundle = {
     saffronOrigin: "خراسان، ایران",
     saffronGrades: "سرگل · نگین · سوپر نگین · پوشال",
     saffronDesc:
-      "زعفران ممتاز ایرانی با گواهی ایزو ۳۶۳۲ رده یک. بالاترین میزان کروسین، سافرانال و پیکروکروسین در جهان.",
+      "زعفران ایرانی در شش درجه، پاک‌سازی‌شده و بسته‌بندی در قوطی فلزی ۲۵۰ گرمی خالص، همراه با گزارش آنالیز آزمایشگاهی هر بچ در صورت درخواست.",
 
     pistachioName: "پسته ایرانی",
     pistachioNameFa: "پسته ایرانی",
@@ -188,7 +188,7 @@ export const products: Bundle = {
     saffronOrigin: "خراسان، إيران",
     saffronGrades: "سرگل · نگین · سوپر نگین · پوشال",
     saffronDesc:
-      "زعفران إيراني ممتاز بشهادة ISO 3632 الفئة الأولى. أعلى نسبة كروسين وسافرانال وبيكروكروسين في العالم.",
+      "زعفران إيراني بست درجات، منظّف ومعبأ في علب معدنية صافي 250 غرام، مع تحليل مخبري خاص بكل دفعة عند الطلب.",
 
     pistachioName: "الفستق الإيراني",
     pistachioNameFa: "پسته ایرانی",

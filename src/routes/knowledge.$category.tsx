@@ -17,7 +17,8 @@ export const Route = createFileRoute("/knowledge/$category")({
     if (!cat) throw notFound();
     return { slug: cat.slug, title: cat.title.en };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, match, matches }) => {
+    const isLeaf = matches[matches.length - 1]?.id === match.id;
     const title = loaderData?.title ?? "Knowledge";
     const url = `https://www.goodarzitrading.ir/knowledge/${loaderData?.slug ?? ""}`;
     const desc = `${title} — conventions, uniform rules and model contracts used in international trade, with official sources. Reference library by Goodarzi Trading, Tehran.`;
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/knowledge/$category")({
         { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: isLeaf ? [{ rel: "canonical", href: url }] : [],
     };
   },
   component: CategoryPage,

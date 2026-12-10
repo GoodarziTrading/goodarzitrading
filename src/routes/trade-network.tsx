@@ -17,22 +17,22 @@ const CHAMBER_KEYS = ["chamber1", "chamber2", "chamber3", "chamber4", "chamber5"
 export const Route = createFileRoute("/trade-network")({
   head: () => ({
     meta: [
-      { title: "Global Trade Network — Chambers of Commerce Partners | Goodarzi Trading" },
+      { title: "Buy Direct from Iran — Importers & Distributors | Goodarzi Trading" },
       {
         name: "description",
         content:
-          "Join our global trade network. Connecting Iranian exporters with importers, distributors and chamber of commerce members across 40+ countries. B2B partnerships welcome.",
+          "Importers, wholesalers, distributors and food manufacturers can buy Iranian saffron, pistachios, dates and more directly from Goodarzi Trading, Tehran.",
       },
       {
         name: "keywords",
         content:
           "global trade network Iran, chamber of commerce partners, Iranian exporters, international B2B trade, import export partners, Tehran Chamber of Commerce, world traders, بازرگانان جهان, شبکه تجاری بین المللی",
       },
-      { property: "og:title", content: "Global Trade Network — Goodarzi Trading" },
+      { property: "og:title", content: "Buy Direct from Iran — Goodarzi Trading" },
       {
         property: "og:description",
         content:
-          "Partner with a Tehran-based trading house connected to importers, exporters and chambers of commerce worldwide.",
+          "Direct B2B purchasing of Iranian export products for importers, wholesalers and distributors.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.goodarzitrading.ir/trade-network" },

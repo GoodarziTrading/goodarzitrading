@@ -65,7 +65,7 @@ export const EXPORT_PRODUCTS: ExportProduct[] = [
     moq: "1 kg",
     specifications: [
       ["HS code", "0910.20"],
-      ["Quality standard", "ISO 3632 Category I"],
+      ["Quality analysis", "Batch-specific laboratory analysis on request"],
       ["Grades", "Sargol, Negin, Super Negin, Pushal"],
       ["Origin", "Khorasan, Iran"],
       ["Minimum order", "1 kg"],

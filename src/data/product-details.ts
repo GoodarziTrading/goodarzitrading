@@ -49,7 +49,7 @@ const QUOTE_FAQ = (product: string) => ({
 
 export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
   "iranian-saffron": {
-    seoTitle: "Iranian Saffron for Export | Wholesale Saffron Grades – GoodarziTrading",
+    seoTitle: "Iranian Saffron Supplier | Wholesale Saffron Price List – GoodarziTrading",
     seoDescription:
       "Explore Iranian saffron grades including Super Negin, Negin, Sargol, Pushal, Bunch and Broken Threads. Contact GoodarziTrading for wholesale enquiries, specifications and export options.",
     h1: "Iranian Saffron for Export — Wholesale Saffron Grades",

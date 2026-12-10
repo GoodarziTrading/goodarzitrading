@@ -119,12 +119,6 @@ export const Route = createFileRoute("/export-products/")({
               category: `HS ${p.hs}`,
               brand: { "@type": "Organization", name: "Goodarzi Trading" },
               countryOfOrigin: "IR",
-              offers: {
-                "@type": "AggregateOffer",
-                priceCurrency: "USD",
-                availability: "https://schema.org/InStock",
-                seller: { "@type": "Organization", name: "Goodarzi Trading", url: "https://www.goodarzitrading.ir" },
-              },
             },
           })),
         }),
