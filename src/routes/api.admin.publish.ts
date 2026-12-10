@@ -24,8 +24,8 @@ export const Route = createFileRoute("/api/admin/publish")({
         const origin = request.headers.get("origin");
         if (origin && origin !== new URL(request.url).origin) return Response.json({ error: "Invalid origin." }, { status: 403 });
         const body = await request.json().catch(() => ({}));
-        if (!Array.isArray(body.prices) || body.prices.length !== 10) return Response.json({ error: "Invalid price list." }, { status: 400 });
-        const grades = ["Super Negin", "Negin", "Sargol Super", "Sargol Qaenat", "Pushal Ghalamdar Super", "Pushal Ghalamdar", "Pushal Regular", "Dasteh (Dokhtarpich)", "Narmeh", "White Saffron (Rishe)"];
+        if (!Array.isArray(body.prices) || body.prices.length !== 7) return Response.json({ error: "Invalid price list." }, { status: 400 });
+        const grades = ["Super Negin", "Negin", "Sargol Super", "Sargol Regular", "Pushal", "Dasteh (Dokhtarpich)", "White Saffron (Rishe)"];
         const prices = body.prices;
         if (!prices.every((p: any, i: number) => p?.grade === grades[i] && typeof p.usdPerKg === "number" && Number.isFinite(p.usdPerKg) && p.usdPerKg > 0 && p.usdPerKg < 100000)) {
           return Response.json({ error: "One or more prices are invalid." }, { status: 400 });
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/api/admin/publish")({
         const numeric = body.prices.map((p: any) => p.usdPerKg.toFixed(2));
         let cursor = 0;
         const finalContent = decoded.replace(/^updatedAt:\s*.*$/m, `updatedAt: "${new Date().toISOString().slice(0, 10)}"`).replace(/(usdPerKg:\s*)[0-9]+(?:\.[0-9]+)?/g, (_match, prefix) => prefix + numeric[cursor++]);
-        if (cursor !== numeric.length) return Response.json({ error: "The price source does not contain the expected 10 price entries." }, { status: 500 });
+        if (cursor !== numeric.length) return Response.json({ error: "The price source does not contain the expected 7 price entries." }, { status: 500 });
         const put = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
           method: "PUT",
           headers: { ...headers, "Content-Type": "application/json" },
