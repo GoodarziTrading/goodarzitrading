@@ -18,8 +18,8 @@ const formatUpdatedAt = (value: string | null) => {
 };
 
 const imageGrades = [
-  "Super Negin", "Negin", "Sargol Super", "Sargol Qaenat", "Pushal Ghalamdar Super",
-  "Pushal Ghalamdar", "Pushal Regular", "Dasteh (Dokhtarpich)", "Narmeh", "White Saffron (Rishe)",
+  "Super Negin", "Negin", "Sargol Super", "Sargol Regular", "Pushal",
+  "Dasteh (Dokhtarpich)", "White Saffron (Rishe)",
 ];
 
 export function SaffronPriceTable() {
