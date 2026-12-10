@@ -10,7 +10,7 @@ prices:
     usdPerKg: 1263.73
   - grade: Sargol Regular
     usdPerKg: 1217.41
-  - grade: Pushal
+  - grade: Premium Pushal Ghalamdar
     usdPerKg: 1175.51
   - grade: Dasteh (Dokhtarpich)
     usdPerKg: 990.25
