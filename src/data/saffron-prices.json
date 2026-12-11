@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "prices": [
     {
       "grade": "Super Negin",
-      "usdPerKg": 1375.7
+      "usdPerKg": 1375
     },
     {
       "grade": "Negin",
-      "usdPerKg": 1325.04
+      "usdPerKg": 1325
     },
     {
       "grade": "Sargol Super",
-      "usdPerKg": 1263.73
+      "usdPerKg": 1270
     },
     {
       "grade": "Sargol Qaenat",
