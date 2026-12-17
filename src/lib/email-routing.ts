@@ -1,7 +1,6 @@
-/** Only the existing Dates detail route has a separate export-sales recipient. */
-export function productEmailLink(pathname: string): string {
-  if (pathname.replace(/\/+$/, "") === "/export-products/iranian-dates") {
-    return "mailto:info@goodarzitrading.ir";
-  }
-  return "mailto:info@goodarzitrading.ir";
+import { getSiteEmail } from "@/lib/site-identity";
+
+/** Route all export-sales email links to the address belonging to the active official domain. */
+export function productEmailLink(_pathname: string): string {
+  return `mailto:${getSiteEmail()}`;
 }
