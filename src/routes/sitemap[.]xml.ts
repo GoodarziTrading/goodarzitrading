@@ -18,7 +18,8 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async ({ request }) => {
         const requestUrl = new URL(request.url);
-        const { baseUrl } = resolveSiteIdentity(requestUrl.hostname);
+        const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || requestUrl.hostname;
+        const { baseUrl } = resolveSiteIdentity(host);
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },
