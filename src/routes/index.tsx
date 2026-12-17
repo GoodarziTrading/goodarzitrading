@@ -7,13 +7,16 @@ import worldMap from "@/assets/world-map.jpg";
 import { HomeVideo } from "@/components/site/HomeVideo";
 import { useT } from "@/i18n/LanguageProvider";
 import { whatsappLink } from "@/lib/whatsapp";
+import { getSiteUrl } from "@/lib/site-identity";
 const heroPort = "/hero-port-containers.jpg";
 const membershipCert = { url: "/certificate-of-membership.jpg" };
 const brandCert = { url: "/brand-registration-certificate.jpg" };
 const logoAsset = { url: "/goodarzi-trading-logo.png" };
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  head: () => {
+    const siteUrl = getSiteUrl();
+    return {
     meta: [
       { title: "Goodarzi Trading — Global Import & Export Solutions" },
       { name: "keywords", content: "import export company Tehran, شرکت واردات صادرات, global trade Iran, freight forwarding, customs broker, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran" },
@@ -21,10 +24,11 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Goodarzi Trading — Global Import & Export Solutions" },
       { property: "og:description", content: "Trusted international trade partner. Customs consulting, sourcing, freight, and trade documentation worldwide." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/" },
+      { property: "og:url", content: `${siteUrl}/` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/" }],
-  }),
+    links: [{ rel: "canonical", href: `${siteUrl}/` }],
+  };
+  },
   component: Home,
 });
 
