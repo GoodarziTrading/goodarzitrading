@@ -4,6 +4,7 @@ import { kc } from "@/data/knowledge-center";
 import { EXPORT_PRODUCTS } from "@/data/export-products";
 import { BUYER_GUIDES } from "@/data/buyer-guides";
 import { TARGET_MARKETS } from "@/data/target-markets";
+import { resolveSiteIdentity } from "@/lib/site-identity";
 
 
 interface SitemapEntry {
@@ -17,10 +18,7 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async ({ request }) => {
         const requestUrl = new URL(request.url);
-        const hostname = requestUrl.hostname.toLowerCase();
-        const baseUrl = ["goodarzitrading.com", "www.goodarzitrading.com"].includes(hostname)
-          ? "https://www.goodarzitrading.com"
-          : "https://www.goodarzitrading.ir";
+        const { baseUrl } = resolveSiteIdentity(requestUrl.hostname);
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },
