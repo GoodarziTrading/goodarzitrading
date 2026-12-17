@@ -289,6 +289,4 @@ export function getExportProduct(slug: string) {
   return EXPORT_PRODUCTS.find((p) => p.slug === slug);
 }
 
-import { getSiteUrl } from "@/lib/site-identity";
-
-export const SITE_URL = getSiteUrl();
+export const SITE_URL = "https://www.goodarzitrading.ir";
