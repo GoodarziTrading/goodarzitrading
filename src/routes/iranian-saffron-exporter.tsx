@@ -228,6 +228,29 @@ function SaffronPage() {
             Looking for the saffron price in Iran? This page provides a wholesale Iranian saffron price list with reference prices in US dollars per kilogram. Compare grades before requesting a quotation. The final price saffron buyers pay depends on the selected grade, order volume, packaging, destination and delivery terms; confirm availability and the current offer directly with our export team.
           </p>
           <SaffronPriceTable />
+          <section aria-labelledby="saffron-catalogue" className="mt-8 rounded-sm border border-[color:var(--gold)]/40 bg-[color:var(--gold)]/5 p-5 md:p-7">
+            <span className="eyebrow">Official buyer document</span>
+            <h2 id="saffron-catalogue" className="mt-3 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
+              Saffron Product Catalogue
+            </h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              Review the official Goodarzi Trading catalogue for saffron grades, specifications, packaging, ordering and export documentation.
+            </p>
+            <iframe
+              src="/goodarzi-saffron-catalogue%20%281%29.pdf#view=FitH"
+              title="Goodarzi Trading Iranian Saffron Product Catalogue PDF"
+              loading="lazy"
+              className="mt-5 h-[360px] w-full rounded-sm border border-border bg-white md:h-[520px]"
+            />
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a href="/goodarzi-saffron-catalogue%20%281%29.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white">
+                View catalogue
+              </a>
+              <a href="/goodarzi-saffron-catalogue%20%281%29.pdf" download className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]">
+                Download PDF
+              </a>
+            </div>
+          </section>
           <h2 className="mt-14 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
             Saffron grades
           </h2>
