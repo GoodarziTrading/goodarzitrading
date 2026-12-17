@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Download, ExternalLink, FileText, MessageCircle, Package, Ship } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { EXPORT_PRODUCTS, SITE_URL, getExportProduct } from "@/data/export-products";
+import { EXPORT_PRODUCTS, getExportProduct } from "@/data/export-products";
+import { getSiteUrl } from "@/lib/site-identity";
 import { whatsappLink } from "@/lib/whatsapp";
 import { DETAIL_DOCS_NOTE, getProductDetail } from "@/data/product-details";
 import { SAFFRON_LOCALES } from "@/data/saffron-locales";
@@ -24,7 +25,8 @@ export const Route = createFileRoute("/export-products/$slug")({
   },
   head: ({ params, loaderData }) => {
     const product = loaderData?.product;
-    const url = `${SITE_URL}/export-products/${params.slug}`;
+    const siteUrl = getSiteUrl();
+    const url = `${siteUrl}/export-products/${params.slug}`;
     if (!product) {
       return {
         meta: [{ title: "Product not found — Goodarzi Trading" }, { name: "robots", content: "noindex" }],
@@ -35,7 +37,7 @@ export const Route = createFileRoute("/export-products/$slug")({
     const title = d?.seoTitle ?? `${product.name} Exporter & Supplier — HS ${product.hs} | Goodarzi Trading`;
     const description = d?.seoDescription ?? product.summary;
     const imgPath = d?.image ?? product.image;
-    const image = imgPath.startsWith("http") ? imgPath : `${SITE_URL}${imgPath}`;
+    const image = imgPath.startsWith("http") ? imgPath : `${siteUrl}${imgPath}`;
     const specs = d?.specifications ?? product.specifications;
     const faqs = d?.faqs ?? product.faqs;
     return {
