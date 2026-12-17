@@ -5,19 +5,23 @@ import { PageHero } from "@/components/site/PageHero";
 import { MapPin, Phone, Mail, MessageCircle, Clock, CheckCircle2 } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
 import { composeMessage, sendToWhatsApp } from "@/lib/whatsapp";
+import { getSiteUrl } from "@/lib/site-identity";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
+  head: () => {
+    const siteUrl = getSiteUrl();
+    return {
     meta: [
       { title: "Contact — Goodarzi Trading" },
       { name: "keywords", content: "تماس با گودرزی تریدینگ, contact goodarzi trading, Tehran office, WhatsApp, ایمیل بازرگانی, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran" },
       { name: "description", content: "Contact Goodarzi Trading in Tehran. Phone, email, WhatsApp, office address and office hours." },
       { property: "og:title", content: "Contact Goodarzi Trading" },
       { property: "og:description", content: "Reach our trade desk in Tehran by phone, email or WhatsApp." },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/contact" },
+      { property: "og:url", content: `${siteUrl}/contact` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/contact" }],
-  }),
+    links: [{ rel: "canonical", href: `${siteUrl}/contact` }],
+  };
+  },
   component: Contact,
 });
 
