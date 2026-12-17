@@ -109,25 +109,6 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Product",
-          name: "Iranian Saffron (Super Negin, Negin, Sargol, Pushal)",
-          description: DESCRIPTION,
-          image: imageUrl,
-          category: "HS 0910.20",
-          countryOfOrigin: { "@type": "Country", name: "Iran" },
-          brand: { "@type": "Organization", name: "Goodarzi Trading" },
-          additionalProperty: [
-            { "@type": "PropertyValue", name: "HS code", value: "0910.20" },
-            { "@type": "PropertyValue", name: "Origin", value: "Khorasan, Iran" },
-            { "@type": "PropertyValue", name: "Grades", value: "Super Negin, Negin, Sargol, Pushal, Bunch, Broken Threads (Narmah)" },
-            { "@type": "PropertyValue", name: "Minimum order", value: "1 kg" },
-          ],
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: FAQS.map((f) => ({
             "@type": "Question",
