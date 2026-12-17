@@ -94,8 +94,8 @@ export const Route = createFileRoute("/export-products/$slug")({
           type: "application/ld+json",
           children: JSON.stringify(
             breadcrumbSchema([
-              { name: "Home", url: `${SITE_URL}/` },
-              { name: "Export Products", url: `${SITE_URL}/export-products` },
+              { name: "Home", url: `${siteUrl}/` },
+              { name: "Export Products", url: `${siteUrl}/export-products` },
               { name: product.name, url },
             ]),
           ),
