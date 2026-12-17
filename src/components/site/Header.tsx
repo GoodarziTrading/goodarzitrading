@@ -10,8 +10,8 @@ const navItems = [
   { to: "/about", key: "common.nav.about" },
   { to: "/services", key: "common.nav.services" },
   { to: "/export-products", key: "common.nav.products" },
-  { to: "/iranian-saffron-exporter", key: "common.nav.products", label: "Saffron Prices" },
-  { to: "/trade-network", key: "common.nav.network" },
+  { to: "/iranian-saffron-exporter", key: "common.nav.saffron_prices" },
+    { to: "/trade-network", key: "common.nav.network" },
   { to: "/hs-code", key: "common.nav.trade" },
   { to: "/incoterms", key: "common.nav.incoterms" },
   { to: "/knowledge", key: "common.nav.knowledge" },
@@ -53,7 +53,7 @@ export function Header() {
               activeProps={{ className: "text-[color:var(--gold)]" }}
               activeOptions={{ exact: i.to === "/" }}
             >
-              {("label" in i && i.label) || t(i.key)}
+              {t(i.key)}
             </Link>
           ))}
         </nav>
