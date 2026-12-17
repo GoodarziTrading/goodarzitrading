@@ -18,11 +18,11 @@ export const Route = createFileRoute("/")({
     const siteUrl = getSiteUrl();
     return {
     meta: [
-      { title: "Goodarzi Trading — Global Import & Export Solutions" },
-      { name: "keywords", content: "import export company Tehran, شرکت واردات صادرات, global trade Iran, freight forwarding, customs broker, import export Iran, goodarzi trading, واردات صادرات ایران, تجارت بین الملل, customs consulting Tehran" },
-      { name: "description", content: "International import, export, customs consulting and logistics from Tehran. Active member of Tehran Chamber of Commerce. Sales representative of Bedra products in Iran." },
-      { property: "og:title", content: "Goodarzi Trading — Global Import & Export Solutions" },
-      { property: "og:description", content: "Trusted international trade partner. Customs consulting, sourcing, freight, and trade documentation worldwide." },
+      { title: "Iranian Saffron Exporter & Global Trading Company | Goodarzi Trading" },
+      { name: "keywords", content: "Iranian saffron exporter, Iranian saffron wholesale supplier, saffron price list, saffron export from Iran, import export company Tehran, global trade Iran, goodarzi trading" },
+      { name: "description", content: "Goodarzi Trading is a Tehran-based Iranian saffron exporter and international trading company. Source saffron from Khorasan, compare wholesale grades and request export quotations, alongside our wider import, export and logistics services." },
+      { property: "og:title", content: "Iranian Saffron Exporter & Global Trading Company | Goodarzi Trading" },
+      { property: "og:description", content: "Iranian saffron exporter from Khorasan, offering wholesale grades and export quotations, with international trade and logistics services from Tehran." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${siteUrl}/` },
     ],

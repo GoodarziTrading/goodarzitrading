@@ -235,7 +235,7 @@ export const SAFFRON_LOCALES: Record<SaffronLocaleKey, SaffronLocale> = {
         {
             "h2": "中国大陆买家：优先通过电子邮件联系",
             "paras": [
-                "请发送邮件至 info@goodarzitrading.ir，注明公司、产品等级、采购量和目的地。WhatsApp 在中国大陆可能无法可靠使用；原有在线询价及电话联系方式仍可使用。我们用英文回复，也欢迎中文来信。"
+                "请使用本页面的电子邮件联系链接，注明公司、产品等级、采购量和目的地。WhatsApp 在中国大陆可能无法可靠使用；在线询价及电话联系方式也可使用。我们用英文回复，也欢迎中文来信。"
             ]
         },
         {
@@ -330,7 +330,7 @@ export const SAFFRON_LOCALES: Record<SaffronLocaleKey, SaffronLocale> = {
         },
         {
             "q": "中国大陆买家如何询价或咨询样品？",
-            "a": "优先发送邮件至info@goodarzitrading.ir，注明公司、等级、数量、包装、目的地及检测要求。样品与供货条件经回复确认，也可使用现有在线询价或电话。"
+            "a": "请使用本页面的电子邮件联系链接，注明公司、等级、数量、包装、目的地及检测要求。样品与供货条件经回复确认，也可使用在线询价或电话。"
         }
     ],
     "emailSubject": "Iranian saffron inquiry / 伊朗藏红花报价及样品",

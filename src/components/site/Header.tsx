@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 const logoAsset = { url: "/goodarzi-trading-logo.png" };
@@ -10,6 +10,7 @@ const navItems = [
   { to: "/about", key: "common.nav.about" },
   { to: "/services", key: "common.nav.services" },
   { to: "/export-products", key: "common.nav.products" },
+  { to: "/iranian-saffron-exporter", key: "common.nav.saffron_prices" },
   { to: "/trade-network", key: "common.nav.network" },
   { to: "/hs-code", key: "common.nav.trade" },
   { to: "/incoterms", key: "common.nav.incoterms" },
@@ -60,6 +61,16 @@ export function Header() {
         <div className="hidden items-center gap-3 xl:flex">
           <LanguageSwitcher />
           <a
+            href="https://wa.me/989191238554"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm font-medium text-[#16834A] hover:text-[#116B3C]"
+            dir="ltr"
+            aria-label="Contact Goodarzi Trading on WhatsApp"
+          >
+            <MessageCircle className="h-4 w-4" /> WhatsApp
+          </a>
+          <a
             href="tel:+982144511076"
             className="flex items-center gap-2 text-sm text-muted-foreground hover:text-[color:var(--navy)]"
             dir="ltr"
@@ -98,6 +109,22 @@ export function Header() {
                 {t(i.key)}
               </Link>
             ))}
+            <a
+              href="https://wa.me/989191238554"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center justify-center gap-2 rounded-sm border border-[#16834A]/30 px-4 py-3 text-sm font-semibold text-[#16834A]"
+              dir="ltr"
+            >
+              <MessageCircle className="h-4 w-4" /> WhatsApp · +98 919 123 8554
+            </a>
+            <a
+              href="tel:+982144511076"
+              className="flex items-center justify-center gap-2 px-4 py-2 text-sm text-muted-foreground"
+              dir="ltr"
+            >
+              <Phone className="h-4 w-4" /> Office: +98 21 44511076
+            </a>
             <Link
               to="/quote"
               onClick={() => setOpen(false)}
