@@ -1,17 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Mail, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { SITE_URL } from "@/data/export-products";
+import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES, SAFFRON_EN_PATH, type SaffronLocaleKey } from "@/data/saffron-locales";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SaffronPriceTable } from "@/components/site/SaffronPriceTable";
 
-const EMAIL = "info@goodarzitrading.ir";
-
 export function saffronLocaleHead(key: SaffronLocaleKey) {
   const l = SAFFRON_LOCALES[key];
-  const url = `${SITE_URL}${l.path}`;
-  const image = `${SITE_URL}/saffron.jpg`;
+  const siteUrl = getSiteUrl();
+  const url = `${siteUrl}${l.path}`;
+  const image = `${siteUrl}/saffron.jpg`;
   return {
     meta: [
       { title: l.title },
@@ -26,7 +25,7 @@ export function saffronLocaleHead(key: SaffronLocaleKey) {
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: image },
     ],
-    links: [{ rel: "canonical", href: url }, ...SAFFRON_HREFLANG(SITE_URL)],
+    links: [{ rel: "canonical", href: url }, ...SAFFRON_HREFLANG(siteUrl)],
     scripts: [
       {
         type: "application/ld+json",
@@ -41,8 +40,8 @@ export function saffronLocaleHead(key: SaffronLocaleKey) {
         type: "application/ld+json",
         children: JSON.stringify(
           breadcrumbSchema([
-            { name: "Home", url: `${SITE_URL}/` },
-            { name: "Iranian Saffron Exporter", url: `${SITE_URL}${SAFFRON_EN_PATH}` },
+            { name: "Home", url: `${siteUrl}/` },
+            { name: "Iranian Saffron Exporter", url: `${siteUrl}${SAFFRON_EN_PATH}` },
             { name: l.breadcrumb, url },
           ]),
         ),
@@ -53,7 +52,8 @@ export function saffronLocaleHead(key: SaffronLocaleKey) {
 
 export function SaffronLocalePage({ k }: { k: SaffronLocaleKey }) {
   const l = SAFFRON_LOCALES[k];
-  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(l.emailSubject)}&body=${encodeURIComponent(l.emailBody)}`;
+  const email = getSiteEmail();
+  const mailto = `mailto:${email}?subject=${encodeURIComponent(l.emailSubject)}&body=${encodeURIComponent(l.emailBody)}`;
   const wa = whatsappLink(l.waText);
   const others = Object.values(SAFFRON_LOCALES).filter((o) => o.key !== k);
 
@@ -123,7 +123,7 @@ export function SaffronLocalePage({ k }: { k: SaffronLocaleKey }) {
             <div className="rounded-sm bg-[color:var(--navy-deep)] p-6 text-white">
               <h2 className="font-display text-xl font-semibold">{l.contactTitle}</h2>
               <ul className="mt-4 space-y-3 text-sm">
-                <li className="flex gap-2"><Mail className="h-4 w-4 text-[color:var(--gold)]" /> {l.labels.email}: <a href={mailto} className="font-semibold underline">{EMAIL}</a></li>
+                <li className="flex gap-2"><Mail className="h-4 w-4 text-[color:var(--gold)]" /> {l.labels.email}: <a href={mailto} className="font-semibold underline">{email}</a></li>
                 <li className="flex gap-2"><Phone className="h-4 w-4 text-[color:var(--gold)]" /> {l.labels.phone}: <a href="tel:+989191238554" className="font-semibold">+98 919 123 8554</a></li>
                 <li className="flex gap-2"><Phone className="h-4 w-4 text-[color:var(--gold)]" /> {l.labels.office}: <a href="tel:+982144511076" className="font-semibold">+98 21 44511076</a></li>
               </ul>
