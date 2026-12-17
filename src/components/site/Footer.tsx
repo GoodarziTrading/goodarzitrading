@@ -88,7 +88,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/50 sm:flex-row">
           <p>© {new Date().getFullYear()} {t("common.brand.name", "Goodarzi Trading")}. {t("common.footer.rights", "All rights reserved.")}</p>
-          <p>{t("legal.footer.location", "Tehran, Iran · goodarzitrading.ir")}</p>
+          <p>{t("legal.footer.location", "Tehran, Iran")} · {siteUrl.replace("https://www.", "")}</p>
         </div>
       </div>
     </footer>
