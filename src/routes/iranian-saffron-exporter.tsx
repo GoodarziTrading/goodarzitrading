@@ -101,7 +101,7 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: pageUrl },
       { property: "og:image", content: imageUrl },
-      { name: "twitter:image", content: IMAGE },
+      { name: "twitter:image", content: imageUrl },
     ],
     links: [{ rel: "canonical", href: pageUrl }, ...SAFFRON_HREFLANG(siteUrl)],
     scripts: [
@@ -112,7 +112,7 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
           "@type": "Product",
           name: "Iranian Saffron (Super Negin, Negin, Sargol, Pushal)",
           description: DESCRIPTION,
-          image: IMAGE,
+          image: imageUrl,
           category: "HS 0910.20",
           countryOfOrigin: { "@type": "Country", name: "Iran" },
           brand: { "@type": "Organization", name: "Goodarzi Trading" },
@@ -153,6 +153,7 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
 });
 
 function SaffronPage() {
+  const email = getSiteEmail();
   const product = getExportProduct("iranian-saffron");
   const wa = whatsappLink(
     "Hello Goodarzi Trading, I would like a saffron quotation.\nGrade (Super Negin / Negin / Sargol / Pushal): \nQuantity: \nPacking: \nDestination port: ",
