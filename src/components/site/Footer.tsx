@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
+import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 const logoAsset = { url: "/goodarzi-trading-logo.png" };
 
 export function Footer() {
   const t = useT();
+  const email = getSiteEmail();
+  const siteUrl = getSiteUrl();
   return (
     <footer className="mt-24 bg-[color:var(--navy-deep)] text-white/80">
       <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
@@ -77,7 +80,7 @@ export function Footer() {
             <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> No. 23/1, Ghazal Crossroads, Tenth Street, Tehransar, Tehran, Iran</li>
             <li className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-[color:var(--gold)]" /> <a href="tel:+982144511076" className="hover:text-[color:var(--gold)]">+98 21 44511076</a></li>
             <li className="flex gap-3"><MessageCircle className="h-4 w-4 shrink-0 text-[color:var(--gold)]" /> <a href="https://wa.me/989191238554" className="hover:text-[color:var(--gold)]">+98 919 123 8554</a></li>
-            <li className="flex gap-3"><Mail className="h-4 w-4 shrink-0 text-[color:var(--gold)]" /> <a href="mailto:info@goodarzitrading.ir" className="hover:text-[color:var(--gold)]">info@goodarzitrading.ir</a></li>
+            <li className="flex gap-3"><Mail className="h-4 w-4 shrink-0 text-[color:var(--gold)]" /> <a href={`mailto:${email}`} className="hover:text-[color:var(--gold)]">{email}</a></li>
           </ul>
         </div>
       </div>
