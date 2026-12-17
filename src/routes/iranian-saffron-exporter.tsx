@@ -1,13 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
-import { SITE_URL, getExportProduct } from "@/data/export-products";
+import { getExportProduct } from "@/data/export-products";
+import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SaffronPriceTable } from "@/components/site/SaffronPriceTable";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
-
-const URL = `${SITE_URL}/iranian-saffron-exporter`;
-const IMAGE = `${SITE_URL}/saffron.jpg`;
 
 const TITLE = "Saffron Price in Iran | Iranian Saffron Price List";
 const DESCRIPTION =
@@ -79,12 +77,17 @@ const FAQS = [
   },
   {
     q: "How can I contact the export sales team?",
-    a: "By WhatsApp on +98 919 123 8554, by phone on +98 21 44511076, or by email at info@goodarzitrading.ir.",
+    a: "By WhatsApp on +98 919 123 8554, by phone on +98 21 44511076, or by email at the email address shown on this domain.",
   },
 ];
 
 export const Route = createFileRoute("/iranian-saffron-exporter")({
-  head: () => ({
+  head: () => {
+    const siteUrl = getSiteUrl();
+    const email = getSiteEmail();
+    const pageUrl = `${siteUrl}/iranian-saffron-exporter`;
+    const imageUrl = `${siteUrl}/saffron.jpg`;
+    return {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
@@ -96,11 +99,11 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: URL },
-      { property: "og:image", content: IMAGE },
+      { property: "og:url", content: pageUrl },
+      { property: "og:image", content: imageUrl },
       { name: "twitter:image", content: IMAGE },
     ],
-    links: [{ rel: "canonical", href: URL }, ...SAFFRON_HREFLANG(SITE_URL)],
+    links: [{ rel: "canonical", href: pageUrl }, ...SAFFRON_HREFLANG(siteUrl)],
     scripts: [
       {
         type: "application/ld+json",
@@ -137,14 +140,15 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
         type: "application/ld+json",
         children: JSON.stringify(
           breadcrumbSchema([
-            { name: "Home", url: `${SITE_URL}/` },
-            { name: "Export Products", url: `${SITE_URL}/export-products` },
-            { name: "Iranian Saffron Exporter", url: URL },
+            { name: "Home", url: `${siteUrl}/` },
+            { name: "Export Products", url: `${siteUrl}/export-products` },
+            { name: "Iranian Saffron Exporter", url: pageUrl },
           ]),
         ),
       },
     ],
-  }),
+  };
+  },
   component: SaffronPage,
 });
 
@@ -199,7 +203,7 @@ function SaffronPage() {
               </a>
             </div>
             <p className="mt-5 text-sm text-white/75">
-              Email: <a href="mailto:info@goodarzitrading.ir?subject=Saffron%20wholesale%20inquiry" className="font-semibold text-white underline">info@goodarzitrading.ir</a> · Tel: <a href="tel:+989191238554" className="font-semibold text-white">+98 919 123 8554</a>
+              Email: <a href={`mailto:${email}?subject=Saffron%20wholesale%20inquiry`} className="font-semibold text-white underline">{email}</a> · Tel: <a href="tel:+989191238554" className="font-semibold text-white">+98 919 123 8554</a>
             </p>
             <p className="mt-2 text-xs text-white/60">
               {Object.values(SAFFRON_LOCALES).map((l, i) => (
