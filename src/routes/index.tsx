@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
       { title: "Iranian Saffron Exporter & Global Trading Company | Goodarzi Trading" },
       { name: "keywords", content: "Iranian saffron exporter, Iranian saffron wholesale supplier, saffron price list, saffron export from Iran, import export company Tehran, global trade Iran, goodarzi trading" },
       { name: "description", content: "Goodarzi Trading is a Tehran-based Iranian saffron exporter and international trading company. Source saffron from Khorasan, compare wholesale grades and request export quotations, alongside our wider import, export and logistics services." },
-      { property: "og:title", content: "Goodarzi Trading — Global Import & Export Solutions" },
+      { property: "og:title", content: "Iranian Saffron Exporter & Global Trading Company | Goodarzi Trading" },
       { property: "og:description", content: "Iranian saffron exporter from Khorasan, offering wholesale grades and export quotations, with international trade and logistics services from Tehran." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${siteUrl}/` },
