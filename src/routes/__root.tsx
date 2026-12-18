@@ -19,7 +19,7 @@ import { EmailFab } from "../components/site/EmailFab";
 import { LanguageProvider } from "../i18n/LanguageProvider";
 import { Analytics } from "@vercel/analytics/react";
 import { initGoogleAnalytics, trackPageView } from "../lib/analytics";
-import { getSiteUrl } from "../lib/site-identity";
+import { getSiteIdentity, getSiteUrl } from "../lib/site-identity";
 
 
 
@@ -84,8 +84,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: () => {
+    const isLovableHost = getSiteIdentity().host.endsWith(".lovable.app");
+    return {
     meta: [
+      ...(isLovableHost ? [{ name: "robots", content: "noindex, nofollow" }] : []),
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Goodarzi Trading — Global Import & Export Solutions" },
@@ -159,7 +162,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         }),
       },
     ],
-  }),
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
