@@ -37,10 +37,9 @@ export function resolveSiteIdentity(hostname: string) {
   // Unknown hosts (such as Vercel preview URLs) use the international identity,
   // never silently impersonate the Iranian .ir domain.
   const domain = isIr ? "ir" : "com";
-  const baseUrl =
-    domain === "com"
-      ? "https://www.goodarzitrading.com"
-      : "https://www.goodarzitrading.ir";
+  // .com is the single canonical SEO domain for every hostname.
+  // Keep the email identity host-aware so .ir visitors retain the .ir contact address.
+  const baseUrl = "https://www.goodarzitrading.com";
 
   return {
     domain,
