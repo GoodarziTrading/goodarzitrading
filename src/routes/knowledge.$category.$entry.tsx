@@ -19,7 +19,7 @@ export const Route = createFileRoute("/knowledge/$category/$entry")({
     return { title: e.title.en, summary: e.summary.en, body: e.administeringBody, slug: cat.slug, id: e.id };
   },
   head: ({ loaderData }) => {
-    const url = `https://www.goodarzitrading.ir/knowledge/${loaderData?.slug}/${loaderData?.id}`;
+    const url = `https://www.goodarzitrading.com/knowledge/${loaderData?.slug}/${loaderData?.id}`;
     const desc = `${loaderData?.title}: ${loaderData?.summary || "official instrument reference"} — administered by ${loaderData?.body}. Official source and scope of application, compiled by Goodarzi Trading.`;
     return {
       meta: [
@@ -120,7 +120,7 @@ function EntryPage() {
             </div>
 
             <p className="mt-6 hidden text-center text-[10px] text-muted-foreground print:block">
-              GoodarziTrading | https://www.goodarzitrading.ir
+              GoodarziTrading | https://www.goodarzitrading.com
             </p>
           </div>
 
