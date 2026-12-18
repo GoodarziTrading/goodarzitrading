@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: "Who supplies Iranian saffron for export?",
-    a: "Goodarzi Trading, a Tehran-based import and export company registered under number 485993 and an active member of the Tehran Chamber of Commerce (TCCIMA), exports Iranian saffron from Khorasan to buyers worldwide.",
+    a: "Goodarzi Trading, a Tehran-based import and export company and an active member of the Tehran Chamber of Commerce (TCCIMA), exports Iranian saffron from Khorasan to buyers worldwide.",
   },
   {
     q: "What is Super Negin saffron?",
@@ -232,10 +232,7 @@ function SaffronPage() {
             clearance through the Iranian customs administration (IRICA) and freight booking.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            The company is registered in Tehran under number 485993 and is an active member of the Tehran Chamber of
-            Commerce, Industries, Mines &amp; Agriculture (TCCIMA), which issues the certificate of origin that
-            accompanies export consignments. Wholesale buyers, repackers, food manufacturers and distributors can order
-            from 1 kg upwards.
+            Goodarzi Trading is an active member of the Tehran Chamber of Commerce, Industries, Mines &amp; Agriculture (TCCIMA), which issues certificates of origin for eligible export consignments. Wholesale buyers, repackers, food manufacturers and distributors can enquire about orders from 1 kg upwards.
           </p>
 
           <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
