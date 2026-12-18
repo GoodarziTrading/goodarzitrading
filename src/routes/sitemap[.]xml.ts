@@ -20,6 +20,10 @@ export const Route = createFileRoute("/sitemap.xml")({
         const requestUrl = new URL(request.url);
         const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || requestUrl.hostname;
         const { baseUrl } = resolveSiteIdentity(host);
+        // The Lovable preview domain is not a public search destination.
+        if (host === "goodarzitrading.lovable.app" || host.endsWith(".lovable.app")) {
+          return new Response("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex, nofollow" } });
+        }
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },
