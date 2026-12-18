@@ -5,9 +5,10 @@ import { z } from "zod";
 import { CheckCircle2, Send } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
 import { sendToWhatsApp } from "@/lib/whatsapp";
+import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 
 const WHATSAPP = "989191238554";
-const EMAIL = "info@goodarzitrading.ir";
+const EMAIL = getSiteEmail();
 
 export const Route = createFileRoute("/inquiry")({
   head: () => ({
@@ -30,9 +31,9 @@ export const Route = createFileRoute("/inquiry")({
           "Dedicated inquiry form for international importers, distributors and chamber-of-commerce members buying from Iran.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/inquiry" },
+      { property: "og:url", content: `${getSiteUrl()}/inquiry` },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/inquiry" }],
+    links: [{ rel: "canonical", href: `${getSiteUrl()}/inquiry` }],
   }),
   component: InquiryPage,
 });

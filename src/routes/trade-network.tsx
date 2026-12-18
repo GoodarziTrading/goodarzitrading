@@ -35,9 +35,9 @@ export const Route = createFileRoute("/trade-network")({
           "Direct B2B purchasing of Iranian export products for importers, wholesalers and distributors.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.goodarzitrading.ir/trade-network" },
+      { property: "og:url", content: "https://www.goodarzitrading.com/trade-network" },
     ],
-    links: [{ rel: "canonical", href: "https://www.goodarzitrading.ir/trade-network" }],
+    links: [{ rel: "canonical", href: "https://www.goodarzitrading.com/trade-network" }],
   }),
   component: TradeNetworkPage,
 });
