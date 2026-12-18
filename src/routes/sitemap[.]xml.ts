@@ -30,6 +30,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/services", changefreq: "monthly", priority: "0.9" },
           { path: "/export-products", changefreq: "weekly", priority: "0.95" },
           { path: "/iranian-saffron-exporter", changefreq: "weekly", priority: "0.95" },
+          { path: "/saffron-price-list", changefreq: "weekly", priority: "0.95" },
           { path: "/de/safran-grosshandel", changefreq: "monthly", priority: "0.9" },
           { path: "/es/azafran-irani-al-por-mayor", changefreq: "monthly", priority: "0.9" },
           { path: "/zh/iranian-saffron-supplier", changefreq: "monthly", priority: "0.9" },
