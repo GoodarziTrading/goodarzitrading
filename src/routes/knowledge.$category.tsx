@@ -20,7 +20,7 @@ export const Route = createFileRoute("/knowledge/$category")({
   head: ({ loaderData, match, matches }) => {
     const isLeaf = matches[matches.length - 1]?.id === match.id;
     const title = loaderData?.title ?? "Knowledge";
-    const url = `https://www.goodarzitrading.ir/knowledge/${loaderData?.slug ?? ""}`;
+    const url = `https://www.goodarzitrading.com/knowledge/${loaderData?.slug ?? ""}`;
     const desc = `${title} — conventions, uniform rules and model contracts used in international trade, with official sources. Reference library by Goodarzi Trading, Tehran.`;
     return {
       meta: [
@@ -176,7 +176,7 @@ function CategoryPage() {
           </div>
 
           <a
-            href="https://www.goodarzitrading.ir"
+            href="https://www.goodarzitrading.com"
             className="mt-6 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-[color:var(--navy)]"
           >
             GoodarziTrading <ExternalLink className="h-3 w-3" />
