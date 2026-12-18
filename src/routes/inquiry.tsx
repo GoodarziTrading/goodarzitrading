@@ -31,7 +31,7 @@ export const Route = createFileRoute("/inquiry")({
           "Dedicated inquiry form for international importers, distributors and chamber-of-commerce members buying from Iran.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: `${getSiteUrl()}/inquiry" },
+      { property: "og:url", content: `${getSiteUrl()}/inquiry` },
     ],
     links: [{ rel: "canonical", href: `${getSiteUrl()}/inquiry` }],
   }),
