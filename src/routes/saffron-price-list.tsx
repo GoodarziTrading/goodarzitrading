@@ -48,6 +48,8 @@ export const Route = createFileRoute("/saffron-price-list")({
         { property: "og:url", content: pageUrl },
         { property: "og:image", content: `${siteUrl}/saffron.jpg` },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: TITLE },
+        { name: "twitter:description", content: DESCRIPTION },
         { name: "twitter:image", content: `${siteUrl}/saffron.jpg` },
       ],
       links: [{ rel: "canonical", href: pageUrl }],
