@@ -6,9 +6,9 @@ import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
 
-const TITLE = "Iranian Saffron Exporter | Direct Wholesale Supplier – Goodarzi Trading";
+const TITLE = "Iranian Saffron Supplier & Exporter | Bulk Wholesale – Goodarzi Trading";
 const DESCRIPTION =
-  "Goodarzi Trading is a Tehran-based Iranian saffron exporter supplying Super Negin, Negin, Sargol and Pushal for international wholesale orders, with export packing, quality documentation and shipment support.";
+  "Buy Iranian saffron in bulk directly from Goodarzi Trading, a Tehran-based saffron export company supplying Super Negin, Negin, Sargol and Pushal to importers, distributors and food manufacturers worldwide.";
 
 const GRADES = [
   {
@@ -85,7 +85,7 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
       {
         name: "keywords",
         content:
-          "Iranian saffron exporter, saffron exporter Iran, direct Iranian saffron supplier, wholesale saffron supplier, export Super Negin saffron, Negin saffron export, Sargol saffron, Pushal saffron, buy saffron from Iran",
+          "Iranian saffron supplier, Iranian saffron exporter, bulk saffron supplier, saffron wholesale supplier, buy saffron in bulk, Iran saffron wholesale, saffron export company, saffron trading company, wholesale Iranian saffron, saffron importers, saffron distributors, saffron for food manufacturers, saffron for food industry, saffron private label supplier, saffron export from Iran, pure Iranian saffron, Persian saffron, ISO 3632 saffron, saffron quality testing, saffron crocin content",
       },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
@@ -223,9 +223,15 @@ function SaffronPage() {
             clearance through the Iranian customs administration (IRICA) and freight booking.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Goodarzi Trading is an active member of the Tehran Chamber of Commerce, Industries, Mines &amp; Agriculture (TCCIMA), which issues certificates of origin for eligible export consignments. Wholesale buyers, repackers, food manufacturers and distributors can enquire about orders from 1 kg upwards.
+            Goodarzi Trading is an active member of the Tehran Chamber of Commerce, Industries, Mines &amp; Agriculture (TCCIMA), which issues certificates of origin for eligible export consignments. Wholesale buyers, repackers, food manufacturers and distributors can enquire about orders from 1 kg upwards. We serve business buyers looking for bulk saffron orders, wholesale Iranian saffron and private-label supply under their own brand.
           </p>
 
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Our Iranian saffron is sourced in Khorasan and prepared for export according to the agreed grade and specification. Buyers can request quality testing and an ISO 3632 laboratory report, including crocin, picrocrocin and safranal results where testing is arranged. Actual values are confirmed by the relevant batch analysis.
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Goodarzi Trading supplies saffron to importers, wholesalers, distributors, repackers and food industry buyers. Review the <Link to="/export-products/$slug" params={{ slug: "iranian-saffron" }} className="font-semibold underline">Iranian saffron product page</Link> or compare grades on our <Link to="/saffron-price-list" className="font-semibold underline">wholesale saffron price list per kg</Link>.
+          </p>
           <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
             For grade-by-grade reference prices in US dollars per kilogram, visit our dedicated <Link to="/saffron-price-list" className="font-semibold underline">Iranian saffron price list</Link>. This exporter page focuses on our sourcing, export preparation, product specifications and international supply services.
           </p>
