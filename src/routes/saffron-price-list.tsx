@@ -7,7 +7,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 
 const TITLE = "Iranian Saffron Price List 2026 | Wholesale Prices per KG – Goodarzi Trading";
 const DESCRIPTION =
-  "Check Goodarzi Trading's Iranian saffron wholesale price list in USD per kilogram. Compare Super Negin, Negin, Sargol, Pushal and other grades, then request a direct export quotation from our Tehran-based trading company.";
+  "Check the Iranian saffron wholesale price list from Goodarzi Trading in USD per kg. Compare Super Negin, Negin, Sargol, Pushal and other grades, review bulk saffron prices, and request a direct export quotation from our Tehran-based supplier.";
 
 const FAQS = [
   {
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/saffron-price-list")({
         {
           name: "keywords",
           content:
-            "saffron price list, price list saffron, Iranian saffron price per kg, wholesale saffron prices, Super Negin price, Negin price, Sargol price, Pushal price, buy saffron from Iran",
+            "saffron price, saffron price per kg, Iranian saffron price, wholesale saffron price, bulk saffron price, Super Negin saffron price, Negin saffron price, Sargol saffron price, Pushal saffron price, saffron price list, saffron wholesale price per kg, Iranian saffron wholesale price list 2026",
         },
         { property: "og:title", content: TITLE },
         { property: "og:description", content: DESCRIPTION },
@@ -111,7 +111,7 @@ function SaffronPriceListPage() {
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
               Compare published wholesale reference prices for Iranian saffron by grade, shown in US dollars per net kilogram.
-              Goodarzi Trading supplies export orders from Iran and confirms availability, packing and shipment terms by quotation.
+              Goodarzi Trading supplies export orders from Iran and confirms availability, packing and shipment terms by quotation. This page helps importers and distributors compare Iranian saffron prices per kg and plan bulk orders.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#saffron-live-prices" className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--gold)] px-6 py-3.5 text-sm font-semibold text-[color:var(--navy-deep)]">
@@ -173,6 +173,12 @@ function SaffronPriceListPage() {
             </p>
           </div>
 
+          <div className="mt-12">
+            <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Iranian saffron wholesale supply</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Goodarzi Trading is an Iranian saffron exporter and wholesale supplier based in Tehran. We source saffron from Khorasan and support enquiries from importers, distributors, repackers and food manufacturers. For grade descriptions, sourcing information and export documentation, visit our <Link to="/iranian-saffron-exporter" className="font-semibold underline">Iranian saffron exporter page</Link>. The price table above is a reference list; final offers are confirmed in a written quotation.
+            </p>
+          </div>
           <div className="mt-12">
             <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Frequently asked questions</h2>
             <div className="mt-6 divide-y divide-border border-y border-border">
