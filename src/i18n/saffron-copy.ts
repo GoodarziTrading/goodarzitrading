@@ -44,6 +44,17 @@ const copy = {
   priceTableNote: { en: "Reference prices may change. Please request a current quotation before ordering.", fa: "قیمت‌های مرجع ممکن است تغییر کنند. پیش از سفارش، پیش‌فاکتور به‌روز درخواست کنید.", ar: "قد تتغير الأسعار المرجعية. يرجى طلب عرض سعر محدث قبل الطلب." },
   faqExporterTitle: { en: "Iranian saffron — frequently asked questions", fa: "پرسش‌های متداول درباره زعفران ایرانی", ar: "الأسئلة الشائعة حول الزعفران الإيراني" },
   faqPriceTitle: { en: "Frequently asked questions", fa: "پرسش‌های متداول", ar: "الأسئلة الشائعة" },
+  qualityTesting: { en: "Our Iranian saffron is sourced in Khorasan and prepared for export according to the agreed grade and specification. Buyers can request quality testing and an ISO 3632 laboratory report, including crocin, picrocrocin and safranal results where testing is arranged. Actual values are confirmed by the relevant batch analysis.", fa: "زعفران ایرانی ما در خراسان تأمین و مطابق گرید و مشخصات توافق‌شده برای صادرات آماده می‌شود. خریداران می‌توانند درخواست آزمون کیفیت و گزارش آزمایشگاهی ISO 3632 شامل نتایج کروسین، پیکروکروسین و سافرانال را ثبت کنند. مقادیر واقعی در گزارش آزمایش همان بچ تأیید می‌شود.", ar: "يتم توريد زعفراننا الإيراني من خراسان وتجهيزه للتصدير وفق الدرجة والمواصفات المتفق عليها. ويمكن للمشترين طلب فحص الجودة وتقرير مخبري وفق ISO 3632 يتضمن نتائج الكروسين والبيكروكروسين والسافرانال عند إجراء الاختبار. وتؤكد القيم الفعلية في تحليل الدفعة المعنية." },
+  buyersLinkText: { en: "Goodarzi Trading supplies saffron to importers, wholesalers, distributors, repackers and food industry buyers. Review the", fa: "بازرگانی گودرزی زعفران را به واردکنندگان، عمده‌فروشان، توزیع‌کنندگان، بسته‌بندی‌کنندگان و خریداران صنعت غذا عرضه می‌کند. صفحه محصول زعفران ایرانی را ببینید یا گریدها را در", ar: "توفر شركة كودرزي الزعفران للمستوردين وتجار الجملة والموزعين وشركات إعادة التعبئة ومشتري قطاع الأغذية. راجع صفحة منتج الزعفران الإيراني أو قارن الدرجات في" },
+  productPage: { en: "Iranian saffron product page", fa: "صفحه محصول زعفران ایرانی", ar: "صفحة منتج الزعفران الإيراني" },
+  wholesalePriceLink: { en: "wholesale saffron price list per kg", fa: "فهرست قیمت عمده زعفران به ازای هر کیلوگرم", ar: "قائمة أسعار الزعفران بالجملة لكل كيلوغرام" },
+  exporterPriceText: { en: "For grade-by-grade reference prices in US dollars per kilogram, visit our dedicated", fa: "برای مشاهده قیمت مرجع هر گرید به دلار آمریکا به ازای هر کیلوگرم، به صفحه اختصاصی", ar: "للاطلاع على الأسعار المرجعية لكل درجة بالدولار الأمريكي لكل كيلوغرام، تفضل بزيارة" },
+  exporterPriceEnd: { en: "This exporter page focuses on our sourcing, export preparation, product specifications and international supply services.", fa: "این صفحه بر تأمین، آماده‌سازی صادرات، مشخصات محصول و خدمات عرضه بین‌المللی ما تمرکز دارد.", ar: "تركز صفحة التصدير هذه على التوريد وتجهيز الصادرات ومواصفات المنتج وخدمات التوريد الدولي." },
+  packing: { en: "Packing", fa: "بسته‌بندی", ar: "التعبئة" },
+  documents: { en: "Documentation", fa: "اسناد", ar: "المستندات" },
+  email: { en: "Email", fa: "ایمیل", ar: "البريد الإلكتروني" },
+  phone: { en: "Tel", fa: "تلفن", ar: "الهاتف" },
+  office: { en: "Office", fa: "تلفن دفتر", ar: "الهاتف المكتبي" },
 };
 export type SaffronCopyKey = keyof typeof copy;
 export function saffronCopy(lang: Lang, key: SaffronCopyKey): string {
