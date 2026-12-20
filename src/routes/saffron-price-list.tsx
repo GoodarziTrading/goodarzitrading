@@ -131,7 +131,7 @@ function SaffronPriceListPage() {
             </div>
             <p className="mt-5 text-sm text-white/75">
               Email: <a href={`mailto:${email}`} className="font-semibold underline">{email}</a>
-              {" · "}Office: <a href="tel:+982144511076" className="font-semibold">+98 21 44511076</a>
+              {" · "}{t("office")}: <a href="tel:+982144511076" className="font-semibold">+98 21 44511076</a>
             </p>
           </div>
           <div className="overflow-hidden rounded-sm">
