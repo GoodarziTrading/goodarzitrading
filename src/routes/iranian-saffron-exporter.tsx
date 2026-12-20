@@ -5,6 +5,8 @@ import { getExportProduct } from "@/data/export-products";
 import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
+import { useI18n } from "@/i18n/LanguageProvider";
+import { saffronCopy } from "@/i18n/saffron-copy";
 
 const TITLE = "Iranian Saffron Supplier & Exporter | Bulk Wholesale – Goodarzi Trading";
 const DESCRIPTION =
@@ -142,6 +144,8 @@ export const Route = createFileRoute("/iranian-saffron-exporter")({
 });
 
 function SaffronPage() {
+  const { lang, dir } = useI18n();
+  const t = (key: Parameters<typeof saffronCopy>[1]) => saffronCopy(lang, key);
   const email = getSiteEmail();
   const product = getExportProduct("iranian-saffron");
   const wa = whatsappLink(
@@ -149,7 +153,7 @@ function SaffronPage() {
   );
 
   return (
-    <>
+    <div lang={lang} dir={dir}>
       <Breadcrumbs
         items={[
           { label: "Home", to: "/" },
@@ -161,9 +165,9 @@ function SaffronPage() {
       <section className="bg-[color:var(--navy-deep)] text-white">
         <div className="container-x grid gap-10 py-16 md:grid-cols-2 md:items-center md:py-20">
           <div>
-            <span className="eyebrow">Saffron · HS 0910.20 · Khorasan, Iran</span>
+            <span className="eyebrow">{t("exporterEyebrow")}</span>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] md:text-5xl">
-              Iranian Saffron Exporter – Direct Wholesale Supplier
+              {t("exporterTitle")}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
               Goodarzi Trading exports Iranian saffron from Khorasan in Super Negin, Negin, Sargol and Pushal grades —
@@ -217,7 +221,7 @@ function SaffronPage() {
       <section className="py-16">
         <div className="container-x max-w-4xl">
           <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
-            Buying Iranian saffron wholesale
+            {t("buyWholesale")}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             Saffron is Iran's best-known agricultural export and the crop is concentrated in Khorasan, in the north-east
@@ -239,12 +243,12 @@ function SaffronPage() {
             For grade-by-grade reference prices in US dollars per kilogram, visit our dedicated <Link to="/saffron-price-list" className="font-semibold underline">Iranian saffron price list</Link>. This exporter page focuses on our sourcing, export preparation, product specifications and international supply services.
           </p>
           <section aria-labelledby="saffron-catalogue" className="mt-8 rounded-sm border border-[color:var(--gold)]/40 bg-[color:var(--gold)]/5 p-5 md:p-7">
-            <span className="eyebrow">Official buyer document</span>
+            <span className="eyebrow">{t("catalogue")}</span>
             <h2 id="saffron-catalogue" className="mt-3 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
-              Saffron Product Catalogue
+              {t("catalogue")}
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-              Review the official Goodarzi Trading catalogue for saffron grades, specifications, packaging, ordering and export documentation.
+              {t("catalogueDesc")}
             </p>
             <iframe
               src="/goodarzi-saffron-catalogue%20%281%29.pdf#view=FitH"
@@ -254,15 +258,15 @@ function SaffronPage() {
             />
             <div className="mt-5 flex flex-wrap gap-3">
               <a href="/goodarzi-saffron-catalogue%20%281%29.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--navy-deep)] px-4 py-2.5 text-sm font-semibold text-white">
-                View catalogue
+                {t("viewCatalogue")}
               </a>
               <a href="/goodarzi-saffron-catalogue%20%281%29.pdf" download className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--navy)]/20 px-4 py-2.5 text-sm font-medium text-[color:var(--navy-deep)]">
-                Download PDF
+                {t("download")}
               </a>
             </div>
           </section>
           <h2 className="mt-14 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
-            Saffron grades
+            {t("grades")}
           </h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             {GRADES.map((g) => (
@@ -322,9 +326,9 @@ function SaffronPage() {
 
       <section className="bg-secondary/50 py-16">
         <div className="container-x max-w-3xl">
-          <span className="eyebrow">Buyer questions</span>
+          <span className="eyebrow">{t("buyerQuestions")}</span>
           <h2 className="mt-4 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
-            Iranian saffron — frequently asked questions
+            {t("saffronFaq")}
           </h2>
           <div className="mt-8 divide-y divide-border border-y border-border">
             {FAQS.map((f) => (
@@ -350,6 +354,6 @@ function SaffronPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
