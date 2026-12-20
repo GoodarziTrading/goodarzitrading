@@ -170,8 +170,7 @@ function SaffronPage() {
               {t("exporterTitle")}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
-              Goodarzi Trading exports Iranian saffron from Khorasan in Super Negin, Negin, Sargol and Pushal grades —
-              in bulk export packing or private-label retail packs, with ISO 3632 laboratory analysis on request.
+              {t("exporterIntro")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -230,7 +229,7 @@ function SaffronPage() {
             clearance through the Iranian customs administration (IRICA) and freight booking.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Goodarzi Trading is an active member of the Tehran Chamber of Commerce, Industries, Mines &amp; Agriculture (TCCIMA), which issues certificates of origin for eligible export consignments. Wholesale buyers, repackers, food manufacturers and distributors can enquire about orders from 1 kg upwards. We serve business buyers looking for bulk saffron orders, wholesale Iranian saffron and private-label supply under their own brand.
+            {t("buyP2")}
           </p>
 
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
