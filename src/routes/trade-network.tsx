@@ -26,13 +26,13 @@ export const Route = createFileRoute("/trade-network")({
       {
         name: "keywords",
         content:
-          "global trade network Iran, chamber of commerce partners, Iranian exporters, international B2B trade, import export partners, Tehran Chamber of Commerce, world traders, بازرگانان جهان, شبکه تجاری بین المللی",
+          "global trade network Iran, chamber of commerce partners, Iranian exporters, international wholesale trade, import export partners, Tehran Chamber of Commerce, world traders, بازرگانان جهان, شبکه تجاری بین المللی",
       },
       { property: "og:title", content: "Buy Direct from Iran — Goodarzi Trading" },
       {
         property: "og:description",
         content:
-          "Direct B2B purchasing of Iranian export products for importers, wholesalers and distributors.",
+          "Direct purchasing of Iranian export products for importers, wholesalers and distributors.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.goodarzitrading.com/trade-network" },
@@ -59,7 +59,7 @@ function TradeNetworkPage() {
         title={t("network.heroTitle", "A worldwide network of importers, exporters and chambers")}
         description={t(
           "network.heroDesc",
-          "Goodarzi Trading is an active member of the Tehran Chamber of Commerce and works directly with traders, distributors and chamber members in more than 40 countries. We welcome new B2B partnerships across every continent."
+          "Goodarzi Trading is an active member of the Tehran Chamber of Commerce and works directly with traders, distributors and chamber members in more than 40 countries. We welcome new direct trade partnerships across every continent."
         )}
       />
 
