@@ -327,7 +327,7 @@ function SaffronPage() {
         <div className="container-x max-w-3xl">
           <span className="eyebrow">{t("buyerQuestions")}</span>
           <h2 className="mt-4 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
-            {t("saffronFaq")}
+            {t("faqExporterTitle")}
           </h2>
           <div className="mt-8 divide-y divide-border border-y border-border">
             {FAQS.map((f) => (
