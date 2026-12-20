@@ -37,7 +37,7 @@ export const Route = createFileRoute("/saffron-price-list")({
     const email = getSiteEmail();
     return {
       meta: [
-        { title: TITLE },
+        { title: lang === "fa" ? "فهرست قیمت زعفران ایرانی ۲۰۲۶ | قیمت عمده هر کیلوگرم – بازرگانی گودرزی" : lang === "ar" ? "قائمة أسعار الزعفران الإيراني 2026 | أسعار الجملة للكيلوغرام – كودرزي للتجارة" : TITLE },
         { name: "description", content: DESCRIPTION },
         {
           name: "keywords",
