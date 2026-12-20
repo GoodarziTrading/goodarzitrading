@@ -14,7 +14,7 @@ const formatDate = (value: string) => {
 export function SaffronPriceTable() {
   const { lang, dir } = useI18n();
   const translate = (key: Parameters<typeof saffronCopy>[1]) => saffronCopy(lang, key);
-  const labels = { en: { eyebrow: "GoodarziTrading · USD per kg", title: "Iranian Saffron Price List — Wholesale Reference Prices", updated: "Last updated", grade: "Saffron grade", price: "Reference price (USD/kg)", note: "{translate("priceTableNote")}" }, fa: { eyebrow: "بازرگانی گودرزی · دلار به ازای هر کیلوگرم", title: "فهرست قیمت زعفران ایرانی — قیمت مرجع عمده‌فروشی", updated: "آخرین به‌روزرسانی", grade: "گرید زعفران", price: "قیمت مرجع (دلار/کیلوگرم)", note: "قیمت‌های مرجع ممکن است تغییر کنند. پیش از سفارش، پیش‌فاکتور به‌روز درخواست کنید." }, ar: { eyebrow: "كودرزي للتجارة · دولار لكل كيلوغرام", title: "قائمة أسعار الزعفران الإيراني — الأسعار المرجعية للجملة", updated: "آخر تحديث", grade: "درجة الزعفران", price: "السعر المرجعي (دولار/كغ)", note: "قد تتغير الأسعار المرجعية. يرجى طلب عرض سعر محدث قبل الطلب." } }[lang];
+  const labels = { en: { eyebrow: "GoodarziTrading · USD per kg", title: "Iranian Saffron Price List — Wholesale Reference Prices", updated: "Last updated", grade: "Saffron grade", price: "Reference price (USD/kg)", note: "Reference prices may change. Please request a current quotation before ordering." }, fa: { eyebrow: "بازرگانی گودرزی · دلار به ازای هر کیلوگرم", title: "فهرست قیمت زعفران ایرانی — قیمت مرجع عمده‌فروشی", updated: "آخرین به‌روزرسانی", grade: "گرید زعفران", price: "قیمت مرجع (دلار/کیلوگرم)", note: "قیمت‌های مرجع ممکن است تغییر کنند. پیش از سفارش، پیش‌فاکتور به‌روز درخواست کنید." }, ar: { eyebrow: "كودرزي للتجارة · دولار لكل كيلوغرام", title: "قائمة أسعار الزعفران الإيراني — الأسعار المرجعية للجملة", updated: "آخر تحديث", grade: "درجة الزعفران", price: "السعر المرجعي (دولار/كغ)", note: "قد تتغير الأسعار المرجعية. يرجى طلب عرض سعر محدث قبل الطلب." } }[lang];
   return (
     <section dir={dir} id="saffron-live-prices" aria-labelledby="saffron-price-heading" className="mt-14 scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -42,7 +42,7 @@ export function SaffronPriceTable() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Reference prices may change. Please request a current quotation before ordering.</p>
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{translate("priceTableNote")}</p>
     </section>
   );
 }
