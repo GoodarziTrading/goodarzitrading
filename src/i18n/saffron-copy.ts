@@ -41,6 +41,9 @@ const copy = {
   faq: { en: "Frequently asked questions", fa: "پرسش‌های متداول", ar: "الأسئلة الشائعة" },
   email: { en: "Email", fa: "ایمیل", ar: "البريد الإلكتروني" },
   office: { en: "Office", fa: "تلفن دفتر", ar: "الهاتف المكتبي" },
+  priceTableNote: { en: "Reference prices may change. Please request a current quotation before ordering.", fa: "قیمت‌های مرجع ممکن است تغییر کنند. پیش از سفارش، پیش‌فاکتور به‌روز درخواست کنید.", ar: "قد تتغير الأسعار المرجعية. يرجى طلب عرض سعر محدث قبل الطلب." },
+  faqExporterTitle: { en: "Iranian saffron — frequently asked questions", fa: "پرسش‌های متداول درباره زعفران ایرانی", ar: "الأسئلة الشائعة حول الزعفران الإيراني" },
+  faqPriceTitle: { en: "Frequently asked questions", fa: "پرسش‌های متداول", ar: "الأسئلة الشائعة" },
 };
 export type SaffronCopyKey = keyof typeof copy;
 export function saffronCopy(lang: Lang, key: SaffronCopyKey): string {
