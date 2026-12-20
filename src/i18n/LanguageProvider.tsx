@@ -10,8 +10,44 @@ type Ctx = {
 };
 
 const LanguageContext = createContext<Ctx | null>(null);
-
 const STORAGE_KEY = "gt-lang";
+const COOKIE_KEY = "gt-lang";
+
+function isLang(value: string | null | undefined): value is Lang {
+  return !!value && (LANGS as string[]).includes(value);
+}
+
+function readCookie(): Lang | null {
+  if (typeof document === "undefined") return null;
+  const item = document.cookie.split("; ").find((part) => part.startsWith(`${COOKIE_KEY}=`));
+  const value = item?.split("=").slice(1).join("=");
+  return isLang(value) ? value : null;
+}
+
+function readStoredLanguage(): Lang {
+  const fromCookie = readCookie();
+  if (fromCookie) return fromCookie;
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (isLang(stored)) return stored;
+  } catch {
+    // Storage can be disabled; continue with the browser default.
+  }
+  return "en";
+}
+
+function persistLanguage(language: Lang) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, language);
+  } catch {
+    // Cookie persistence below still works when localStorage is unavailable.
+  }
+  try {
+    document.cookie = `${COOKIE_KEY}=${language}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
+  } catch {
+    // Ignore cookie restrictions in embedded or privacy-restricted contexts.
+  }
+}
 
 function flatten(lang: Lang): Record<string, string> {
   const out: Record<string, string> = {};
@@ -33,23 +69,29 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
-    const stored = typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
-    if (stored && (LANGS as string[]).includes(stored)) setLangState(stored as Lang);
+    setLangState(readStoredLanguage());
   }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
     document.documentElement.lang = lang;
     document.documentElement.dir = LANG_DIR[lang];
+    persistLanguage(lang);
   }, [lang]);
 
-  const setLang = useCallback((l: Lang) => {
-    setLangState(l);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, l);
-    } catch {
-      /* ignore */
-    }
+  useEffect(() => {
+    const syncLanguage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY && isLang(event.newValue)) {
+        setLangState(event.newValue);
+      }
+    };
+    window.addEventListener("storage", syncLanguage);
+    return () => window.removeEventListener("storage", syncLanguage);
+  }, []);
+
+  const setLang = useCallback((language: Lang) => {
+    setLangState(language);
+    persistLanguage(language);
   }, []);
 
   const t = useCallback(

@@ -15,7 +15,7 @@ export const home: Bundle = {
     "hero.stat.countries.label": "Core products",
     "hero.stat.years.value": "3",
     "hero.stat.years.label": "Site languages",
-    "hero.stat.shipments.value": "B2B",
+    "hero.stat.shipments.value": "Direct",
     "hero.stat.shipments.label": "Buyer inquiries",
     "hero.stat.ontime.value": "Tehran",
     "hero.stat.ontime.label": "Iran headquarters",

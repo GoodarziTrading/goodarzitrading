@@ -5,6 +5,7 @@ import { kc, incotermByCode } from "@/data/knowledge-center";
 import { incotermDetailByCode } from "@/data/incoterms-content";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { ExternalLink } from "lucide-react";
+import { getSiteUrl } from "@/lib/site-identity";
 
 export const Route = createFileRoute("/incoterms/$code")({
   loader: ({ params }) => {
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/incoterms/$code")({
     return { code: rule.code, name: rule.officialName, transport: rule.transport };
   },
   head: ({ loaderData }) => {
-    const url = `https://www.goodarzitrading.ir/incoterms/${loaderData?.code.toLowerCase()}`;
+    const url = `${getSiteUrl()}/incoterms/${loaderData?.code.toLowerCase()}`;
     const desc = `${loaderData?.code} (${loaderData?.name}) under Incoterms® 2020 — ${loaderData?.transport}. Delivery point, risk transfer, cost allocation and documents explained for importers and exporters.`;
     return {
       meta: [
