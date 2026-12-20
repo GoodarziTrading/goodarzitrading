@@ -1,4 +1,5 @@
 import saffronPriceData from "@/data/saffron-prices.json";
+import { useI18n } from "@/i18n/LanguageProvider";
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
@@ -10,21 +11,23 @@ const formatDate = (value: string) => {
 };
 
 export function SaffronPriceTable() {
+  const { lang, dir } = useI18n();
+  const labels = { en: { eyebrow: "{labels.eyebrow}", title: "{labels.title}", updated: "Last updated", grade: "Saffron grade", price: "Reference price (USD/kg)", note: "{labels.note}" }, fa: { eyebrow: "بازرگانی گودرزی · دلار به ازای هر کیلوگرم", title: "فهرست قیمت زعفران ایرانی — قیمت مرجع عمده‌فروشی", updated: "آخرین به‌روزرسانی", grade: "گرید زعفران", price: "قیمت مرجع (دلار/کیلوگرم)", note: "قیمت‌های مرجع ممکن است تغییر کنند. پیش از سفارش، پیش‌فاکتور به‌روز درخواست کنید." }, ar: { eyebrow: "كودرزي للتجارة · دولار لكل كيلوغرام", title: "قائمة أسعار الزعفران الإيراني — الأسعار المرجعية للجملة", updated: "آخر تحديث", grade: "درجة الزعفران", price: "السعر المرجعي (دولار/كغ)", note: "قد تتغير الأسعار المرجعية. يرجى طلب عرض سعر محدث قبل الطلب." } }[lang];
   return (
-    <section id="saffron-live-prices" aria-labelledby="saffron-price-heading" className="mt-14 scroll-mt-24">
+    <section dir={dir} id="saffron-live-prices" aria-labelledby="saffron-price-heading" className="mt-14 scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="eyebrow">GoodarziTrading · USD per kg</span>
           <h2 id="saffron-price-heading" className="mt-2 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Iranian Saffron Price List — Wholesale Reference Prices</h2>
         </div>
-        <p className="text-xs text-muted-foreground">Last updated: {formatDate(saffronPriceData.updatedAt)}</p>
+        <p className="text-xs text-muted-foreground">{labels.updated}: {formatDate(saffronPriceData.updatedAt)}</p>
       </div>
       <div className="mt-5 overflow-hidden rounded-sm border border-border bg-card">
         <table className="w-full text-left text-sm">
           <thead className="bg-secondary text-[color:var(--navy-deep)]">
             <tr>
-              <th scope="col" className="px-5 py-3 font-semibold">Saffron grade</th>
-              <th scope="col" className="px-5 py-3 text-right font-semibold">Reference price (USD/kg)</th>
+              <th scope="col" className="px-5 py-3 font-semibold">{labels.grade}</th>
+              <th scope="col" className="px-5 py-3 text-right font-semibold">{labels.price}</th>
             </tr>
           </thead>
           <tbody>
