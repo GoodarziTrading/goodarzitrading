@@ -49,7 +49,7 @@ export const network: Bundle = {
     regionAmericasName: "Americas",
     regionAmericasCountries: "Canada · Brazil · Argentina · Mexico · Chile",
 
-    joinEyebrow: "Direct B2B purchasing",
+    joinEyebrow: "Direct purchasing",
     joinTitle: "Are you an importer, wholesaler or distributor?",
     joinDesc:
       "Tell us your company, product, grade, quantity and destination market. We reply to direct purchase inquiries within one business day.",
@@ -104,7 +104,7 @@ export const network: Bundle = {
     regionAmericasName: "قاره آمریکا",
     regionAmericasCountries: "کانادا · برزیل · آرژانتین · مکزیک · شیلی",
 
-    joinEyebrow: "خرید مستقیم B2B",
+    joinEyebrow: "خرید مستقیم",
     joinTitle: "آیا واردکننده، عمده‌فروش یا توزیع‌کننده هستید؟",
     joinDesc:
       "نام شرکت، محصول، درجه، مقدار و بازار مقصد را بنویسید. به درخواست‌های خرید مستقیم ظرف یک روز کاری پاسخ می‌دهیم.",
@@ -159,7 +159,7 @@ export const network: Bundle = {
     regionAmericasName: "الأمريكتان",
     regionAmericasCountries: "كندا · البرازيل · الأرجنتين · المكسيك · تشيلي",
 
-    joinEyebrow: "الشراء المباشر B2B",
+    joinEyebrow: "الشراء المباشر",
     joinTitle: "هل أنت مستورد أو تاجر جملة أو موزع؟",
     joinDesc:
       "أخبرنا باسم شركتك والمنتج والدرجة والكمية وسوق الوجهة. نرد على طلبات الشراء المباشرة خلال يوم عمل واحد.",
