@@ -7,7 +7,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { saffronCopy } from "@/i18n/saffron-copy";
 
-const TITLE = "{t("priceTitle")} 2026 | Wholesale Prices per KG – Goodarzi Trading";
+const TITLE = "Iranian Saffron Price List 2026 | Wholesale Prices per KG – Goodarzi Trading";
 const DESCRIPTION =
   "Check the Iranian saffron wholesale price list from Goodarzi Trading in USD per kg. Compare Super Negin, Negin, Sargol, Pushal and other grades, review bulk saffron prices, and request a direct export quotation from our Tehran-based supplier.";
 
@@ -116,8 +116,7 @@ function SaffronPriceListPage() {
               Iranian Saffron Price List
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
-              Compare published wholesale reference prices for Iranian saffron by grade, shown in US dollars per net kilogram.
-              Goodarzi Trading supplies export orders from Iran and confirms availability, packing and shipment terms by quotation. This page helps importers and distributors compare Iranian saffron prices per kg and plan bulk orders.
+              {t("priceIntro")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#saffron-live-prices" className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--gold)] px-6 py-3.5 text-sm font-semibold text-[color:var(--navy-deep)]">
@@ -169,20 +168,17 @@ function SaffronPriceListPage() {
           <div className="mt-12">
             <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">{t("directExporter")}</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Goodarzi Trading is a Tehran-based trading and export company and an active member of the Tehran Chamber of Commerce.
-              We source Iranian saffron from the Khorasan region and work with buyers on grade selection, export packing, required
-              quality documents and international shipment arrangements.
+              {t("exporterDesc")}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              To receive a proforma invoice, please specify the grade, net quantity, packaging requirements and destination.
-              The prices above are reference prices and should be reconfirmed in a written quotation before payment or order confirmation.
+              {t("invoice")}
             </p>
           </div>
 
           <div className="mt-12">
             <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">{t("supply")}</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Goodarzi Trading is an Iranian saffron exporter and wholesale supplier based in Tehran. We source saffron from Khorasan and support enquiries from importers, distributors, repackers and food manufacturers. For grade descriptions, sourcing information and export documentation, visit our <Link to="/iranian-saffron-exporter" className="font-semibold underline">Iranian saffron exporter page</Link>. The price table above is a reference list; final offers are confirmed in a written quotation.
+              {t("supplyDesc")} <Link to="/iranian-saffron-exporter" className="font-semibold underline">{t("directExporter")}</Link>.
             </p>
           </div>
           <div className="mt-12">
