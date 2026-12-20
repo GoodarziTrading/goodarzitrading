@@ -20,7 +20,7 @@ export const Route = createFileRoute("/markets/$region")({
     const image = `${SITE_URL}${product.image}`;
     return {
       meta: [
-        { title: `${market.title} | Goodarzi Trading` }, { name: "description", content: market.description },
+        { title: `${market.title} | Goodarzi Trading` }, { name: "description", content: market.description }, { name: "twitter:title", content: market.title }, { name: "twitter:description", content: market.description },
         { property: "og:title", content: market.title }, { property: "og:description", content: market.description }, { property: "og:type", content: "website" }, { property: "og:url", content: url }, { property: "og:image", content: image }, { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:image", content: image },
       ],
       links: [{ rel: "canonical", href: url }],
