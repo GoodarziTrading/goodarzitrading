@@ -196,7 +196,7 @@ function SaffronPage() {
               </Link>
             </div>
             <p className="mt-5 text-sm text-white/75">
-              Email: <a href={`mailto:${email}?subject=Saffron%20wholesale%20inquiry`} className="font-semibold text-white underline">{email}</a> · Tel: <a href="tel:+989191238554" className="font-semibold text-white">+98 919 123 8554</a>
+              {t("email")}: <a href={`mailto:${email}?subject=Saffron%20wholesale%20inquiry`} className="font-semibold text-white underline">{email}</a> · {t("phone")}: <a href="tel:+989191238554" className="font-semibold text-white">+98 919 123 8554</a>
             </p>
             <p className="mt-2 text-xs text-white/60">
               {Object.values(SAFFRON_LOCALES).map((l, i) => (
@@ -233,13 +233,13 @@ function SaffronPage() {
           </p>
 
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Our Iranian saffron is sourced in Khorasan and prepared for export according to the agreed grade and specification. Buyers can request quality testing and an ISO 3632 laboratory report, including crocin, picrocrocin and safranal results where testing is arranged. Actual values are confirmed by the relevant batch analysis.
+            {t("qualityTesting")}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Goodarzi Trading supplies saffron to importers, wholesalers, distributors, repackers and food industry buyers. Review the <Link to="/export-products/$slug" params={{ slug: "iranian-saffron" }} className="font-semibold underline">Iranian saffron product page</Link> or compare grades on our <Link to="/saffron-price-list" className="font-semibold underline">wholesale saffron price list per kg</Link>.
+            {t("buyersLinkText")} <Link to="/export-products/$slug" params={{ slug: "iranian-saffron" }} className="font-semibold underline">{t("productPage")}</Link> {lang === "en" ? "or compare grades on our" : ""} <Link to="/saffron-price-list" className="font-semibold underline">{t("wholesalePriceLink")}</Link>.
           </p>
           <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
-            For grade-by-grade reference prices in US dollars per kilogram, visit our dedicated <Link to="/saffron-price-list" className="font-semibold underline">Iranian saffron price list</Link>. This exporter page focuses on our sourcing, export preparation, product specifications and international supply services.
+            {t("exporterPriceText")} <Link to="/saffron-price-list" className="font-semibold underline">{t("priceList")}</Link>. {t("exporterPriceEnd")}
           </p>
           <section aria-labelledby="saffron-catalogue" className="mt-8 rounded-sm border border-[color:var(--gold)]/40 bg-[color:var(--gold)]/5 p-5 md:p-7">
             <span className="eyebrow">{t("catalogue")}</span>
@@ -281,7 +281,7 @@ function SaffronPage() {
           </h2>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
             <div>
-              <h3 className="font-display text-lg text-[color:var(--navy-deep)]">Packing</h3>
+              <h3 className="font-display text-lg text-[color:var(--navy-deep)]">{t("packing")}</h3>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {(product?.packaging ?? []).map((p) => (
                   <li key={p} className="flex gap-2">
@@ -291,7 +291,7 @@ function SaffronPage() {
               </ul>
             </div>
             <div>
-              <h3 className="font-display text-lg text-[color:var(--navy-deep)]">Documentation</h3>
+              <h3 className="font-display text-lg text-[color:var(--navy-deep)]">{t("documents")}</h3>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {(product?.documentation ?? []).map((d) => (
                   <li key={d} className="flex gap-2">
