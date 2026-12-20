@@ -57,6 +57,90 @@ const copy = {
   office: { en: "Office", fa: "تلفن دفتر", ar: "الهاتف المكتبي" },
 };
 export type SaffronCopyKey = keyof typeof copy;
+
+export type SaffronFaq = { q: string; a: string };
+const exporterFaqs: Record<Lang, SaffronFaq[]> = {
+  en: [
+    { q: "How can I check your current Iranian saffron wholesale prices?", a: "See our dedicated Iranian saffron price list for published reference prices by grade. For a confirmed export offer, send your required grade, quantity, packing and destination to our sales team." },
+    { q: "Who supplies Iranian saffron for export?", a: "Goodarzi Trading, a Tehran-based import and export company and an active member of the Tehran Chamber of Commerce (TCCIMA), exports Iranian saffron from Khorasan to buyers worldwide." },
+    { q: "What is Super Negin saffron?", a: "Super Negin is a premium Iranian saffron grade: long, thick, all-red stigmas with no yellow style attached. Final quality is confirmed by the relevant batch analysis." },
+    { q: "How can I buy saffron from Iran?", a: "Send the grade, quantity, packing format and destination port through the buyer inquiry form or WhatsApp. We issue a proforma invoice and coordinate export clearance and shipping under the agreed Incoterms 2020 rule." },
+    { q: "What is the HS code for saffron?", a: "Saffron is classified under HS heading 0910.20." },
+    { q: "What is the minimum order quantity for wholesale saffron?", a: "The minimum order quantity is 1 kg. Larger wholesale volumes can be consolidated with other Iranian products in one consignment." },
+    { q: "Which packaging options are available?", a: "Retail packs, bulk export packing and private-label packing can be discussed according to the required quantity and specification." },
+    { q: "What quality documentation is provided?", a: "ISO 3632 laboratory analysis, including crocin, safranal and picrocrocin, is available on request. Export documents are prepared according to the shipment and destination requirements." },
+    { q: "How is the saffron shipped?", a: "Air freight is commonly used for saffron. Sea, road or multimodal transport may be considered according to destination, quantity and agreed delivery terms." },
+    { q: "How can I contact the export sales team?", a: "Contact us by WhatsApp at +98 919 123 8554, by office phone at +98 21 44511076, or by the email shown on this domain." }
+  ],
+  fa: [
+    { q: "چگونه از قیمت روز عمده‌فروشی زعفران ایرانی مطلع شوم؟", a: "برای مشاهده قیمت‌های مرجع هر گرید، صفحه فهرست قیمت زعفران ایرانی را ببینید. برای دریافت پیشنهاد قطعی صادراتی، گرید، مقدار، نوع بسته‌بندی و مقصد را برای واحد فروش ارسال کنید." },
+    { q: "تأمین‌کننده زعفران ایرانی برای صادرات چه شرکتی است؟", a: "بازرگانی گودرزی، شرکت بازرگانی و صادراتی مستقر در تهران و عضو فعال اتاق بازرگانی تهران، زعفران ایرانی خراسان را برای خریداران بین‌المللی صادر می‌کند." },
+    { q: "زعفران سوپر نگین چیست؟", a: "سوپر نگین یکی از گریدهای ممتاز زعفران ایرانی است؛ رشته‌هایی بلند، ضخیم و تمام‌قرمز که بخش زرد خامه به آن متصل نیست. کیفیت نهایی با آنالیز همان محموله تأیید می‌شود." },
+    { q: "چگونه می‌توانم از ایران زعفران خریداری کنم؟", a: "گرید، مقدار، نوع بسته‌بندی و بندر مقصد را از طریق فرم درخواست خریدار یا واتساپ ارسال کنید. پیش‌فاکتور صادر می‌شود و تشریفات صادرات و حمل بر اساس قاعده توافق‌شده اینکوترمز ۲۰۲۰ هماهنگ خواهد شد." },
+    { q: "کد تعرفه گمرکی زعفران چیست؟", a: "زعفران در سرفصل تعرفه‌ای HS 0910.20 طبقه‌بندی می‌شود." },
+    { q: "حداقل مقدار سفارش عمده زعفران چقدر است؟", a: "حداقل مقدار سفارش یک کیلوگرم است. حجم‌های عمده بیشتر را می‌توان در یک محموله با سایر محصولات ایرانی تجمیع کرد." },
+    { q: "چه گزینه‌های بسته‌بندی در دسترس است؟", a: "بسته‌بندی خرده‌فروشی، بسته‌بندی عمده صادراتی و بسته‌بندی با برند اختصاصی مشتری با توجه به مقدار و مشخصات موردنیاز قابل بررسی است." },
+    { q: "چه مدارک و مستندات کیفی ارائه می‌شود؟", a: "گزارش آزمایشگاهی ISO 3632 شامل کروسین، سافرانال و پیکروکروسین بنا به درخواست ارائه می‌شود. اسناد صادراتی متناسب با محموله و الزامات مقصد آماده می‌شوند." },
+    { q: "زعفران چگونه حمل می‌شود؟", a: "برای زعفران معمولاً حمل هوایی استفاده می‌شود. حمل دریایی، جاده‌ای یا ترکیبی نیز با توجه به مقصد، مقدار و شرایط توافق‌شده قابل بررسی است." },
+    { q: "چگونه با واحد فروش صادراتی تماس بگیرم؟", a: "از طریق واتساپ +98 919 123 8554، تلفن دفتر +98 21 44511076 یا ایمیل درج‌شده در همین دامنه با ما تماس بگیرید." }
+  ],
+  ar: [
+    { q: "كيف يمكنني معرفة أسعار الجملة الحالية للزعفران الإيراني؟", a: "راجع صفحة قائمة أسعار الزعفران الإيراني للاطلاع على الأسعار المرجعية حسب الدرجة. للحصول على عرض تصدير مؤكد، أرسل الدرجة والكمية والتعبئة والوجهة إلى فريق المبيعات." },
+    { q: "من هي الشركة الموردة للزعفران الإيراني للتصدير؟", a: "شركة كودرزي، وهي شركة تجارة وتصدير مقرها طهران وعضو فاعل في غرفة تجارة طهران، تصدّر الزعفران الإيراني من خراسان إلى المشترين حول العالم." },
+    { q: "ما هو زعفران سوبر نگين؟", a: "سوبر نگين درجة ممتازة من الزعفران الإيراني، بخيوط طويلة وسميكة وحمراء بالكامل دون الجزء الأصفر. وتُؤكد الجودة النهائية بتحليل الدفعة المعنية." },
+    { q: "كيف يمكنني شراء الزعفران من إيران؟", a: "أرسل الدرجة والكمية ونوع التعبئة وميناء الوجهة عبر نموذج استفسار المشتري أو واتساب. نصدر فاتورة أولية وننسق التخليص والشحن وفق قاعدة إنكوترمز 2020 المتفق عليها." },
+    { q: "ما هو رمز النظام المنسق للزعفران؟", a: "يصنف الزعفران تحت البند HS 0910.20." },
+    { q: "ما هو الحد الأدنى لطلب الزعفران بالجملة؟", a: "الحد الأدنى للطلب هو كيلوغرام واحد. ويمكن تجميع الكميات الأكبر مع منتجات إيرانية أخرى في شحنة واحدة." },
+    { q: "ما خيارات التعبئة المتاحة؟", a: "يمكن بحث عبوات التجزئة والتعبئة التصديرية بالجملة والتعبئة بعلامة خاصة وفق الكمية والمواصفات المطلوبة." },
+    { q: "ما وثائق الجودة المتاحة؟", a: "يتوفر عند الطلب تحليل مخبري وفق ISO 3632 يشمل الكروسين والسافرانال والبيكروكروسين. وتُجهز مستندات التصدير وفق متطلبات الشحنة وبلد الوجهة." },
+    { q: "كيف يتم شحن الزعفران؟", a: "يستخدم الشحن الجوي عادة للزعفران. ويمكن بحث الشحن البحري أو البري أو متعدد الوسائط حسب الوجهة والكمية وشروط التسليم المتفق عليها." },
+    { q: "كيف يمكنني التواصل مع فريق مبيعات التصدير؟", a: "تواصل معنا عبر واتساب +98 919 123 8554 أو هاتف المكتب +98 21 44511076 أو البريد الإلكتروني المعروض على هذا النطاق." }
+  ]
+};
+const priceFaqs: Record<Lang, SaffronFaq[]> = {
+  en: [
+    { q: "How much does Iranian saffron cost per kilogram?", a: "Prices depend on grade, quality, quantity, packing and delivery terms. The table shows published reference prices in USD per net kilogram. Request a written quotation to confirm your order price." },
+    { q: "Are these retail or wholesale saffron prices?", a: "The listed amounts are wholesale reference prices per net kilogram, not retail pack prices. Final quotations depend on order details and agreed delivery terms." },
+    { q: "Which Iranian saffron grades are available?", a: "The published list includes Super Negin, Negin, Sargol, Pushal, Dasteh, Narmeh and White Saffron (Rishe), subject to availability and confirmation." },
+    { q: "How do I request an export quotation?", a: "Send your required grade, quantity, packing format and destination. Goodarzi Trading will confirm availability, the applicable price and proposed shipment terms in writing." }
+  ],
+  fa: [
+    { q: "قیمت هر کیلوگرم زعفران ایرانی چقدر است؟", a: "قیمت به گرید، کیفیت، مقدار، بسته‌بندی و شرایط تحویل بستگی دارد. جدول، قیمت‌های مرجع منتشرشده را به دلار برای هر کیلوگرم خالص نشان می‌دهد. برای تأیید قیمت سفارش، پیش‌فاکتور کتبی درخواست کنید." },
+    { q: "این قیمت‌ها خرده‌فروشی هستند یا عمده‌فروشی؟", a: "مبالغ درج‌شده قیمت مرجع عمده‌فروشی برای هر کیلوگرم خالص هستند، نه قیمت بسته‌های خرده‌فروشی. پیشنهاد نهایی به جزئیات سفارش و شرایط تحویل توافق‌شده بستگی دارد." },
+    { q: "چه گریدهایی از زعفران ایرانی عرضه می‌شود؟", a: "فهرست منتشرشده شامل سوپر نگین، نگین، سرگل، پوشال، دسته، نرمه و ریشه زعفران است؛ عرضه هر گرید باید تأیید شود." },
+    { q: "چگونه درخواست پیش‌فاکتور صادراتی بدهم؟", a: "گرید موردنیاز، مقدار، نوع بسته‌بندی و مقصد را ارسال کنید. بازرگانی گودرزی موجودی، قیمت قابل اعمال و شرایط پیشنهادی حمل را به‌صورت کتبی تأیید می‌کند." }
+  ],
+  ar: [
+    { q: "كم يبلغ سعر كيلوغرام الزعفران الإيراني؟", a: "يعتمد السعر على الدرجة والجودة والكمية والتعبئة وشروط التسليم. يعرض الجدول الأسعار المرجعية المنشورة بالدولار لكل كيلوغرام صافٍ. يرجى طلب عرض مكتوب لتأكيد سعر طلبك." },
+    { q: "هل هذه أسعار التجزئة أم الجملة؟", a: "المبالغ المدرجة هي أسعار مرجعية للبيع بالجملة لكل كيلوغرام صافٍ وليست أسعار عبوات التجزئة. يعتمد العرض النهائي على تفاصيل الطلب وشروط التسليم المتفق عليها." },
+    { q: "ما درجات الزعفران الإيراني المتاحة؟", a: "تشمل القائمة المنشورة سوبر نگين ونگين وسرگل وبوشال ودسته ونرمه والزعفران الأبيض (ريشه)، رهناً بالتوفر والتأكيد." },
+    { q: "كيف أطلب عرض سعر للتصدير؟", a: "أرسل الدرجة المطلوبة والكمية ونوع التعبئة والوجهة. تؤكد شركة كودرزي التوفر والسعر المطبق وشروط الشحن المقترحة كتابةً." }
+  ]
+};
+const grades: Record<Lang, { name: string; text: string }[]> = {
+  en: [
+    { name: "Super Negin", text: "The longest, thickest all-red stigmas with no yellow style attached. Selected for buyers who need the strongest colour and the most uniform appearance." },
+    { name: "Negin", text: "All-red stigmas, slightly shorter than Super Negin, widely used by repackers and food manufacturers." },
+    { name: "Sargol", text: "Cut red stigmas without the style. A common export grade for industrial and retail use." },
+    { name: "Pushal", text: "Red stigmas with a short part of the yellow style still attached, giving the grade its traditional appearance." }
+  ],
+  fa: [
+    { name: "سوپر نگین", text: "بلندترین و ضخیم‌ترین رشته‌های تمام‌قرمز زعفران، بدون اتصال بخش زرد خامه؛ مناسب خریدارانی که رنگ قوی و ظاهر یکنواخت می‌خواهند." },
+    { name: "نگین", text: "رشته‌های تمام‌قرمز زعفران که کمی کوتاه‌تر از سوپر نگین هستند و در بسته‌بندی مجدد و تولید مواد غذایی کاربرد دارند." },
+    { name: "سرگل", text: "کلاله‌های قرمز زعفران که از خامه جدا شده‌اند؛ یکی از گریدهای رایج برای مصارف صنعتی و خرده‌فروشی." },
+    { name: "پوشال", text: "رشته‌های قرمز زعفران که بخش کوتاهی از خامه زرد به آن‌ها متصل است و ظاهر سنتی این گرید را ایجاد می‌کند." }
+  ],
+  ar: [
+    { name: "سوبر نگين", text: "أطول وأسمك خيوط الزعفران الحمراء بالكامل دون اتصال الجزء الأصفر، وتناسب المشترين الذين يحتاجون إلى لون قوي ومظهر متجانس." },
+    { name: "نگين", text: "خيوط حمراء بالكامل أقصر قليلاً من سوبر نگين، وتستخدم على نطاق واسع لدى شركات إعادة التعبئة ومصنّعي الأغذية." },
+    { name: "سرگل", text: "مياسم حمراء مقطوعة ومنفصلة عن القلم الأصفر، وهي درجة شائعة للاستخدام الصناعي والتجزئة." },
+    { name: "بوشال", text: "خيوط حمراء يبقى متصلاً بها جزء قصير من القلم الأصفر، مما يمنح هذه الدرجة مظهرها التقليدي." }
+  ]
+};
+export function saffronFaqs(lang: Lang, page: "exporter" | "price"): SaffronFaq[] {
+  return page === "exporter" ? exporterFaqs[lang] : priceFaqs[lang];
+}
+export function saffronGrades(lang: Lang) { return grades[lang]; }
 export function saffronCopy(lang: Lang, key: SaffronCopyKey): string {
   return copy[key][lang] ?? copy[key].en;
 }
