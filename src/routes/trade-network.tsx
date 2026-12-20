@@ -23,6 +23,8 @@ export const Route = createFileRoute("/trade-network")({
         content:
           "Importers, wholesalers, distributors and food manufacturers can buy Iranian saffron, pistachios, dates and more directly from Goodarzi Trading, Tehran.",
       },
+      { name: "twitter:title", content: "Buy Direct from Iran — Importers & Distributors | Goodarzi Trading" },
+      { name: "twitter:description", content: "Direct purchasing of Iranian export products for importers, wholesalers and distributors." },
       {
         name: "keywords",
         content:
