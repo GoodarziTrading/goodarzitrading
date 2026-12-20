@@ -5,6 +5,7 @@ import { kc, incotermByCode } from "@/data/knowledge-center";
 import { incotermDetailByCode } from "@/data/incoterms-content";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { ExternalLink } from "lucide-react";
+import { getSiteUrl } from "@/lib/site-identity";
 
 export const Route = createFileRoute("/incoterms/$code")({
   loader: ({ params }) => {
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/incoterms/$code")({
     return { code: rule.code, name: rule.officialName, transport: rule.transport };
   },
   head: ({ loaderData }) => {
-    const url = `https://www.goodarzitrading.ir/incoterms/${loaderData?.code.toLowerCase()}`;
+    const url = `${getSiteUrl()}/incoterms/${loaderData?.code.toLowerCase()}`;
     const desc = `${loaderData?.code} (${loaderData?.name}) under Incoterms® 2020 — ${loaderData?.transport}. Delivery point, risk transfer, cost allocation and documents explained for importers and exporters.`;
     return {
       meta: [
@@ -37,7 +38,7 @@ function IncotermPage() {
   const { lang, dir } = useI18n();
   const rule = incotermByCode(code)!;
   const detail = incotermDetailByCode(code)!;
-  const textLang = lang === "fa" ? "fa" : "en";
+  const textLang = lang;
 
   const L = {
     en: { back: "Incoterms® 2020", transport: "Mode of transport", definition: "Definition", delivery: "Delivery point", risk: "Risk transfer", seller: "Seller costs", buyer: "Buyer costs", insurance: "Insurance", export: "Export formalities", import: "Import formalities", documents: "Documents", uses: "Best use cases", mistakes: "Common mistakes", example: "Practical example", source: "Official source: ICC — International Chamber of Commerce" },
@@ -69,18 +70,18 @@ function IncotermPage() {
             <p className="mt-1 text-[color:var(--navy-deep)]">{rule.transport}</p>
 
             <dl className="mt-6">
-              <DetailRow label={L.definition}>{detail.definition[textLang]}</DetailRow>
-              <DetailRow label={L.delivery}>{detail.deliveryPoint[textLang]}</DetailRow>
-              <DetailRow label={L.risk}>{detail.riskTransfer[textLang]}</DetailRow>
-              <DetailRow label={L.seller}><ul className="list-disc space-y-1 ltr:pl-5 rtl:pr-5">{detail.sellerCosts[textLang].map((x) => <li key={x}>{x}</li>)}</ul></DetailRow>
-              <DetailRow label={L.buyer}><ul className="list-disc space-y-1 ltr:pl-5 rtl:pr-5">{detail.buyerCosts[textLang].map((x) => <li key={x}>{x}</li>)}</ul></DetailRow>
-              <DetailRow label={L.insurance}>{detail.insurance[textLang]}</DetailRow>
-              <DetailRow label={L.export}>{detail.exportFormalities[textLang]}</DetailRow>
-              <DetailRow label={L.import}>{detail.importFormalities[textLang]}</DetailRow>
-              <DetailRow label={L.documents}><ul className="list-disc space-y-1 ltr:pl-5 rtl:pr-5">{detail.documents[textLang].map((x) => <li key={x}>{x}</li>)}</ul></DetailRow>
-              <DetailRow label={L.uses}>{detail.useCases[textLang]}</DetailRow>
-              <DetailRow label={L.mistakes}><ul className="list-disc space-y-1 ltr:pl-5 rtl:pr-5">{detail.mistakes[textLang].map((x) => <li key={x}>{x}</li>)}</ul></DetailRow>
-              <DetailRow label={L.example}>{detail.example[textLang]}</DetailRow>
+              <DetailRow label={L.definition}>{detail.definition[textLang as "en" | "fa"]}</DetailRow>
+              <DetailRow label={L.delivery}>{detail.deliveryPoint[textLang as "en" | "fa"]}</DetailRow>
+              <DetailRow label={L.risk}>{detail.riskTransfer[textLang as "en" | "fa"]}</DetailRow>
+              <DetailRow label={L.seller}><ul className="list-disc space-y-1 ltr:pl-5 rtl:pr-5">{detail.sellerCosts[textLang as "en" | "fa"].map((x) => <li key={x}>{x}</li>)}</ul></DetailRow>
+              <DetailRow label={L.buyer}><ul className="list-disc space-y-1 ltr:pl-5 rtl:pr-5">{detail.buyerCosts[textLang as "en" | "fa"].map((x) => <li key={x}>{x}</li>)}</ul></DetailRow>
+              <DetailRow label={L.insurance}>{detail.insurance[textLang as "en" | "fa"]}</DetailRow>
+              <DetailRow label={L.export}>{detail.exportFormalities[textLang as "en" | "fa"]}</DetailRow>
+              <DetailRow label={L.import}>{detail.importFormalities[textLang as "en" | "fa"]}</DetailRow>
+              <DetailRow label={L.documents}><ul className="list-disc space-y-1 ltr:pl-5 rtl:pr-5">{detail.documents[textLang as "en" | "fa"].map((x) => <li key={x}>{x}</li>)}</ul></DetailRow>
+              <DetailRow label={L.uses}>{detail.useCases[textLang as "en" | "fa"]}</DetailRow>
+              <DetailRow label={L.mistakes}><ul className="list-disc space-y-1 ltr:pl-5 rtl:pr-5">{detail.mistakes[textLang as "en" | "fa"].map((x) => <li key={x}>{x}</li>)}</ul></DetailRow>
+              <DetailRow label={L.example}>{detail.example[textLang as "en" | "fa"]}</DetailRow>
             </dl>
 
             <a
