@@ -4,8 +4,10 @@ import { Breadcrumbs, breadcrumbSchema } from "@/components/site/Breadcrumbs";
 import { SaffronPriceTable } from "@/components/site/SaffronPriceTable";
 import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 import { whatsappLink } from "@/lib/whatsapp";
+import { useI18n } from "@/i18n/LanguageProvider";
+import { saffronCopy } from "@/i18n/saffron-copy";
 
-const TITLE = "Iranian Saffron Price List 2026 | Wholesale Prices per KG – Goodarzi Trading";
+const TITLE = "{t("priceTitle")} 2026 | Wholesale Prices per KG – Goodarzi Trading";
 const DESCRIPTION =
   "Check the Iranian saffron wholesale price list from Goodarzi Trading in USD per kg. Compare Super Negin, Negin, Sargol, Pushal and other grades, review bulk saffron prices, and request a direct export quotation from our Tehran-based supplier.";
 
@@ -96,18 +98,20 @@ export const Route = createFileRoute("/saffron-price-list")({
 });
 
 function SaffronPriceListPage() {
+  const { lang, dir } = useI18n();
+  const t = (key: Parameters<typeof saffronCopy>[1]) => saffronCopy(lang, key);
   const email = getSiteEmail();
   const wa = whatsappLink(
     "Hello Goodarzi Trading, please send me a saffron export quotation.\nGrade: \nQuantity: \nPacking: \nDestination: ",
   );
 
   return (
-    <>
+    <div lang={lang} dir={dir}>
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Saffron Price List" }]} />
       <section className="bg-[color:var(--navy-deep)] text-white">
         <div className="container-x grid gap-10 py-16 md:grid-cols-2 md:items-center md:py-20">
           <div>
-            <span className="eyebrow">Iran · Khorasan · Wholesale export</span>
+            <span className="eyebrow">{t("priceEyebrow")}</span>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] md:text-5xl">
               Iranian Saffron Price List
             </h1>
@@ -141,11 +145,11 @@ function SaffronPriceListPage() {
         <div className="container-x max-w-4xl">
           <SaffronPriceTable />
           <div className="mt-12">
-            <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Understanding Iranian saffron grades</h2>
+            <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">{t("understandGrades")}</h2>
             <div className="mt-5 grid gap-5 md:grid-cols-2">
               <article className="rounded-sm border border-border bg-card p-6">
-                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">Super Negin and Negin</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Premium all-red saffron grades selected for appearance and uniformity. Super Negin generally has longer and thicker stigmas than Negin.</p>
+                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{t("premiumGrades")}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("premiumDesc")}</p>
               </article>
               <article className="rounded-sm border border-border bg-card p-6">
                 <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">Sargol</h3>
@@ -163,7 +167,7 @@ function SaffronPriceListPage() {
           </div>
 
           <div className="mt-12">
-            <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Direct Iranian saffron exporter</h2>
+            <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">{t("directExporter")}</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Goodarzi Trading is a Tehran-based trading and export company and an active member of the Tehran Chamber of Commerce.
               We source Iranian saffron from the Khorasan region and work with buyers on grade selection, export packing, required
@@ -176,13 +180,13 @@ function SaffronPriceListPage() {
           </div>
 
           <div className="mt-12">
-            <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Iranian saffron wholesale supply</h2>
+            <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">{t("supply")}</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Goodarzi Trading is an Iranian saffron exporter and wholesale supplier based in Tehran. We source saffron from Khorasan and support enquiries from importers, distributors, repackers and food manufacturers. For grade descriptions, sourcing information and export documentation, visit our <Link to="/iranian-saffron-exporter" className="font-semibold underline">Iranian saffron exporter page</Link>. The price table above is a reference list; final offers are confirmed in a written quotation.
             </p>
           </div>
           <div className="mt-12">
-            <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">Frequently asked questions</h2>
+            <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">{t("faq")}</h2>
             <div className="mt-6 divide-y divide-border border-y border-border">
               {FAQS.map((f) => (
                 <article key={f.q} className="py-5">
@@ -194,6 +198,6 @@ function SaffronPriceListPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
