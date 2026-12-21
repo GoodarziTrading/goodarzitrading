@@ -113,7 +113,7 @@ function SaffronPriceListPage() {
           <div>
             <span className="eyebrow">{t("priceEyebrow")}</span>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] md:text-5xl">
-              Iranian Saffron Price List
+              {t("priceTitle")}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">
               {t("priceIntro")}
@@ -126,7 +126,7 @@ function SaffronPriceListPage() {
                 {t("quote")}
               </Link>
               <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10">
-                <MessageCircle className="h-4 w-4" /> WhatsApp
+                <MessageCircle className="h-4 w-4" /> {t("whatsapp")}
               </a>
             </div>
             <p className="mt-5 text-sm text-white/75">
