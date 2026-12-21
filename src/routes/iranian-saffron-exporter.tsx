@@ -6,7 +6,7 @@ import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { saffronCopy, saffronFaqs, saffronGrades } from "@/i18n/saffron-copy";
+import { saffronCopy, saffronFaqs, saffronGrades, saffronListText } from "@/i18n/saffron-copy";
 
 const TITLE = "Iranian Saffron Supplier & Exporter | Bulk Wholesale – Goodarzi Trading";
 const DESCRIPTION =
@@ -156,9 +156,9 @@ function SaffronPage() {
     <div lang={lang} dir={dir}>
       <Breadcrumbs
         items={[
-          { label: "Home", to: "/" },
-          { label: "Export Products", to: "/export-products" },
-          { label: "Iranian Saffron Exporter" },
+          { label: t("home"), to: "/" },
+          { label: t("exportProducts"), to: "/export-products" },
+          { label: t("saffronExporter") },
         ]}
       />
 
@@ -282,7 +282,7 @@ function SaffronPage() {
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {(product?.packaging ?? []).map((p) => (
                   <li key={p} className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> {p}
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> {saffronListText(lang, p)}
                   </li>
                 ))}
               </ul>
@@ -292,7 +292,7 @@ function SaffronPage() {
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {(product?.documentation ?? []).map((d) => (
                   <li key={d} className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> {d}
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> {saffronListText(lang, d)}
                   </li>
                 ))}
               </ul>
