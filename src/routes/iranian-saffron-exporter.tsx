@@ -6,7 +6,7 @@ import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SAFFRON_HREFLANG, SAFFRON_LOCALES } from "@/data/saffron-locales";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { saffronCopy } from "@/i18n/saffron-copy";
+import { saffronCopy, saffronFaqs, saffronGrades } from "@/i18n/saffron-copy";
 
 const TITLE = "Iranian Saffron Supplier & Exporter | Bulk Wholesale – Goodarzi Trading";
 const DESCRIPTION =
@@ -268,7 +268,7 @@ function SaffronPage() {
             {t("grades")}
           </h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {GRADES.map((g) => (
+            {saffronGrades(lang).map((g) => (
               <div key={g.name} className="rounded-sm border border-border bg-card p-6 shadow-[var(--shadow-card)]">
                 <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{g.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{g.text}</p>
@@ -330,7 +330,7 @@ function SaffronPage() {
             {t("faqExporterTitle")}
           </h2>
           <div className="mt-8 divide-y divide-border border-y border-border">
-            {FAQS.map((f) => (
+            {saffronFaqs(lang, "exporter").map((f) => (
               <div key={f.q} className="py-6">
                 <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{f.q}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
