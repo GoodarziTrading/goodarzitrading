@@ -67,17 +67,21 @@ const TABLES: Record<Lang, Record<string, string>> = {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
+  const [languageReady, setLanguageReady] = useState(false);
 
+  // Read the saved preference before allowing the default English state to persist.
+  // Otherwise the first effect pass can overwrite a saved Persian/Arabic choice.
   useEffect(() => {
     setLangState(readStoredLanguage());
+    setLanguageReady(true);
   }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
     document.documentElement.lang = lang;
     document.documentElement.dir = LANG_DIR[lang];
-    persistLanguage(lang);
-  }, [lang]);
+    if (languageReady) persistLanguage(lang);
+  }, [lang, languageReady]);
 
   useEffect(() => {
     const syncLanguage = (event: StorageEvent) => {
