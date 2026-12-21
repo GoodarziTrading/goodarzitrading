@@ -5,7 +5,7 @@ import { SaffronPriceTable } from "@/components/site/SaffronPriceTable";
 import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 import { whatsappLink } from "@/lib/whatsapp";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { saffronCopy } from "@/i18n/saffron-copy";
+import { saffronCopy, saffronFaqs } from "@/i18n/saffron-copy";
 
 const TITLE = "Iranian Saffron Price List 2026 | Wholesale Prices per KG – Goodarzi Trading";
 const DESCRIPTION =
@@ -184,7 +184,7 @@ function SaffronPriceListPage() {
           <div className="mt-12">
             <h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">{t("faq")}</h2>
             <div className="mt-6 divide-y divide-border border-y border-border">
-              {FAQS.map((f) => (
+              {saffronFaqs(lang, "price").map((f) => (
                 <article key={f.q} className="py-5">
                   <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{f.q}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
