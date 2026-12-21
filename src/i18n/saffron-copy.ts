@@ -53,6 +53,7 @@ const copy = {
   packing: { en: "Packing", fa: "بسته‌بندی", ar: "التعبئة" },
   documents: { en: "Documentation", fa: "اسناد", ar: "المستندات" },
   phone: { en: "Tel", fa: "تلفن", ar: "الهاتف" },
+  contactSales: { en: "Contact Export Sales", fa: "تماس با واحد فروش صادراتی", ar: "اتصل بمبيعات التصدير" },
   fullSpecification: { en: "Full specification table:", fa: "جدول کامل مشخصات:", ar: "جدول المواصفات الكامل:" },
   deliveryTerms: { en: "Delivery terms are explained in the", fa: "شرایط تحویل در راهنمای", ar: "تُشرح شروط التسليم في دليل" },
   incotermsGuide: { en: "Incoterms 2020 guide", fa: "اینکوترمز ۲۰۲۰", ar: "إنكوترمز 2020" },
