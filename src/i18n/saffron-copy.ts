@@ -53,6 +53,11 @@ const copy = {
   packing: { en: "Packing", fa: "بسته‌بندی", ar: "التعبئة" },
   documents: { en: "Documentation", fa: "اسناد", ar: "المستندات" },
   phone: { en: "Tel", fa: "تلفن", ar: "الهاتف" },
+  fullSpecification: { en: "Full specification table:", fa: "جدول کامل مشخصات:", ar: "جدول المواصفات الكامل:" },
+  deliveryTerms: { en: "Delivery terms are explained in the", fa: "شرایط تحویل در راهنمای", ar: "تُشرح شروط التسليم في دليل" },
+  incotermsGuide: { en: "Incoterms 2020 guide", fa: "اینکوترمز ۲۰۲۰", ar: "إنكوترمز 2020" },
+  tariffClassification: { en: "and tariff classification in", fa: "و طبقه‌بندی تعرفه در صفحه", ar: "والتصنيف الجمركي في صفحة" },
+  hsCodes: { en: "HS codes & trade services", fa: "کدهای تعرفه و خدمات تجاری", ar: "رموز النظام المنسق والخدمات التجارية" },
 };
 export type SaffronCopyKey = keyof typeof copy;
 
