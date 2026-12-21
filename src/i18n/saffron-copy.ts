@@ -54,6 +54,10 @@ const copy = {
   documents: { en: "Documentation", fa: "اسناد", ar: "المستندات" },
   phone: { en: "Tel", fa: "تلفن", ar: "الهاتف" },
   contactSales: { en: "Contact Export Sales", fa: "تماس با واحد فروش صادراتی", ar: "اتصل بمبيعات التصدير" },
+  home: { en: "Home", fa: "خانه", ar: "الرئيسية" },
+  exportProducts: { en: "Export Products", fa: "محصولات صادراتی", ar: "منتجات التصدير" },
+  saffronExporter: { en: "Iranian Saffron Exporter", fa: "صادرکننده زعفران ایرانی", ar: "مصدّر الزعفران الإيراني" },
+  saffronPriceList: { en: "Saffron Price List", fa: "فهرست قیمت زعفران", ar: "قائمة أسعار الزعفران" },
   fullSpecification: { en: "Full specification table:", fa: "جدول کامل مشخصات:", ar: "جدول المواصفات الكامل:" },
   deliveryTerms: { en: "Delivery terms are explained in the", fa: "شرایط تحویل در راهنمای", ar: "تُشرح شروط التسليم في دليل" },
   incotermsGuide: { en: "Incoterms 2020 guide", fa: "اینکوترمز ۲۰۲۰", ar: "إنكوترمز 2020" },
@@ -124,9 +128,37 @@ const priceFaqs: Record<Lang, SaffronFaq[]> = {
 const gradeNames: Record<Lang, Record<string, string>> = {
   en: { "Super Negin":"Super Negin", "Negin":"Negin", "Sargol Super":"Sargol Super", "Sargol Qaenat":"Sargol Qaenat", "Pushal Ghalamdar Super":"Pushal Ghalamdar Super", "Pushal Ghalamdar":"Pushal Ghalamdar", "Pushal Regular":"Pushal Regular", "Dasteh (Dokhtarpich)":"Dasteh (Dokhtarpich)", "Narmeh":"Narmeh", "White Saffron (Rishe)":"White Saffron (Rishe)" },
   fa: { "Super Negin":"سوپر نگین", "Negin":"نگین", "Sargol Super":"سرگل سوپر", "Sargol Qaenat":"سرگل قائنات", "Pushal Ghalamdar Super":"پوشال قلمدار سوپر", "Pushal Ghalamdar":"پوشال قلمدار", "Pushal Regular":"پوشال معمولی", "Dasteh (Dokhtarpich)":"دسته (دخترپیچ)", "Narmeh":"نرمه", "White Saffron (Rishe)":"ریشه زعفران" },
-  ar: { "Super Negin":"سوبر نگين", "Negin":"نگين", "Sargol Super":"سرگل سوبر", "Sargol Qaenat":"سرگل قائنات", "Pushal Ghalamdar Super":"بوشال قلمدار سوبر", "Pushal Ghalamdar":"بوشال قلمدار", "Pushal Regular":"بوشال عادي", "Dasteh (Dokhtarpich)":"دسته (دوختابيتش)", "Narmeh":"نرمه", "White Saffron (Rishe)":"الزعفران الأبيض (ريشه)" }
+  ar: { "Super Negin":"سوبر نگين", "Negin":"نگين", "Sargol Super":"سرگل سوبر", "Sargol Qaenat":"سرگل قائنات", "Pushal Ghalamdar Super":"بوشال قلمدار سوبر", "Pushal Ghalamdar":"بوشال قلمدار", "Pushal Regular":"بوشال عادي", "Dasteh (Dokhtarpich)":"دسته (الخيوط المربوطة)", "Narmeh":"نرمه", "White Saffron (Rishe)":"الزعفران الأبيض (ريشه)" }
 };
 export function saffronGradeName(lang: Lang, grade: string): string { return gradeNames[lang][grade] ?? grade; }
+
+const saffronListTranslations: Record<Lang, Record<string, string>> = {
+  en: {},
+  fa: {
+    "Retail packs from 0.1 g to 100 g in glass, tin or sachet":"بسته‌های خرده‌فروشی از ۰٫۱ تا ۱۰۰ گرم در ظروف شیشه‌ای، فلزی یا ساشه",
+    "Bulk export packing up to 1 kg per unit":"بسته‌بندی عمده صادراتی تا یک کیلوگرم در هر واحد",
+    "Private-label and buyer-branded packing available":"امکان بسته‌بندی با برند اختصاصی خریدار",
+    "ISO 3632 laboratory analysis (crocin, safranal, picrocrocin) on request":"آنالیز آزمایشگاهی مطابق ISO 3632 شامل کروسین، سافرانال و پیکروکروسین بنا به درخواست",
+    "Commercial invoice and packing list":"فاکتور تجاری و فهرست بسته‌بندی",
+    "Certificate of origin issued by the Tehran Chamber of Commerce (TCCIMA)":"گواهی مبدأ صادرشده از اتاق بازرگانی تهران",
+    "Phytosanitary or health certificate as required by the destination country":"گواهی بهداشت نباتی یا سلامت، مطابق الزامات کشور مقصد",
+    "Bill of lading or air waybill":"بارنامه دریایی یا بارنامه هوایی"
+  },
+  ar: {
+    "Retail packs from 0.1 g to 100 g in glass, tin or sachet":"عبوات تجزئة من 0.1 إلى 100 غرام في عبوات زجاجية أو معدنية أو أكياس صغيرة",
+    "Bulk export packing up to 1 kg per unit":"تعبئة تصديرية بالجملة حتى كيلوغرام واحد لكل وحدة",
+    "Private-label and buyer-branded packing available":"تتوفر التعبئة بعلامة خاصة أو بعلامة المشتري",
+    "ISO 3632 laboratory analysis (crocin, safranal, picrocrocin) on request":"تحليل مخبري وفق ISO 3632 يشمل الكروسين والسافرانال والبيكروكروسين عند الطلب",
+    "Commercial invoice and packing list":"الفاتورة التجارية وقائمة التعبئة",
+    "Certificate of origin issued by the Tehran Chamber of Commerce (TCCIMA)":"شهادة منشأ صادرة عن غرفة تجارة طهران",
+    "Phytosanitary or health certificate as required by the destination country":"شهادة صحة نباتية أو شهادة صحية حسب متطلبات بلد الوجهة",
+    "Bill of lading or air waybill":"بوليصة شحن بحري أو جوي"
+  }
+};
+export function saffronListText(lang: Lang, value: string): string {
+  return saffronListTranslations[lang][value] ?? value;
+}
+
 const grades: Record<Lang, { name: string; text: string }[]> = {
   en: [{ name:"Super Negin",text:"Long, thick, all-red stigmas without attached yellow style." },{ name:"Negin",text:"All-red stigmas, generally slightly shorter than Super Negin." },{ name:"Sargol",text:"Red saffron stigmas separated from the yellow style." },{ name:"Pushal",text:"Red stigmas retaining a small part of the yellow style." }],
   fa: [{ name:"سوپر نگین",text:"رشته‌های بلند و ضخیم تمام‌قرمز زعفران، بدون اتصال بخش زرد خامه." },{ name:"نگین",text:"رشته‌های تمام‌قرمز زعفران که معمولاً کمی کوتاه‌تر از سوپر نگین هستند." },{ name:"سرگل",text:"کلاله‌های قرمز زعفران که از بخش زرد خامه جدا شده‌اند." },{ name:"پوشال",text:"رشته‌های قرمز زعفران که بخش کوچکی از خامه زرد به آن‌ها متصل است." }],
