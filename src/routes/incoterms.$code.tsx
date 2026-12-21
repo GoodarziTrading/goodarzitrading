@@ -55,7 +55,7 @@ function IncotermPage() {
 
   return (
     <div dir={dir}>
-      <PageHero eyebrow={`Incoterms® 2020 — ${rule.transport}`} title={`${rule.code} — ${rule.officialName}`} />
+      <PageHero eyebrow={`Incoterms® 2020 — ${detail.transport[lang]}`} title={`${rule.code} — ${detail.name[lang]}`} />
 
       <section className="py-16">
         <div className="container-x max-w-4xl">
@@ -66,8 +66,9 @@ function IncotermPage() {
           </nav>
 
           <div className="rounded-sm border border-border bg-card p-6 md:p-8">
+            {lang === "ar" && <p lang="ar" dir="rtl" className="mb-5 rounded-sm border border-amber-300/50 bg-amber-50/60 px-4 py-3 text-sm text-amber-950">تتوفر تفاصيل هذا الحكم حالياً باللغتين الإنجليزية والفارسية؛ ويجري إعداد الترجمة العربية الكاملة.</p>}
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{L.transport}</p>
-            <p className="mt-1 text-[color:var(--navy-deep)]">{rule.transport}</p>
+            <p className="mt-1 text-[color:var(--navy-deep)]">{detail.transport[lang]}</p>
 
             <dl className="mt-6">
               <DetailRow label={L.definition}>{detail.definition[textLang]}</DetailRow>
