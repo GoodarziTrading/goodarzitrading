@@ -186,13 +186,13 @@ function SaffronPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10"
               >
-                <MessageCircle className="h-4 w-4" /> WhatsApp Export Sales
+                <MessageCircle className="h-4 w-4" /> {t("whatsapp")}
               </a>
               <Link
                 to="/saffron-price-list"
                 className="inline-flex items-center gap-2 rounded-sm border border-[color:var(--gold)]/70 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10"
               >
-                View Saffron Price List <ArrowRight className="h-4 w-4" />
+                {t("priceList")} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <p className="mt-5 text-sm text-white/75">
@@ -274,7 +274,7 @@ function SaffronPage() {
           </div>
 
           <h2 className="mt-14 font-display text-2xl font-semibold text-[color:var(--navy-deep)] md:text-3xl">
-            Specifications, packing and documents
+            {t("quality")}
           </h2>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
             <div>
@@ -339,13 +339,13 @@ function SaffronPage() {
               to="/quote"
               className="rounded-sm bg-[color:var(--navy-deep)] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[color:var(--navy)]"
             >
-              Request a Quote
+              {t("quote")}
             </Link>
             <Link
               to="/contact"
               className="rounded-sm border border-[color:var(--navy)]/20 px-7 py-3.5 text-sm font-medium text-[color:var(--navy-deep)] hover:bg-background"
             >
-              Contact Export Sales
+              {t("contactSales")}
             </Link>
           </div>
         </div>
