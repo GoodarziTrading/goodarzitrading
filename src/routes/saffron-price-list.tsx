@@ -120,10 +120,10 @@ function SaffronPriceListPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#saffron-live-prices" className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--gold)] px-6 py-3.5 text-sm font-semibold text-[color:var(--navy-deep)]">
-                View price table <ArrowRight className="h-4 w-4" />
+                {t("viewPrices")} <ArrowRight className="h-4 w-4" />
               </a>
               <Link to="/inquiry" search={{ product: "iranian-saffron" } as never} className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10">
-                Request a Quote
+                {t("quote")}
               </Link>
               <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10">
                 <MessageCircle className="h-4 w-4" /> WhatsApp
