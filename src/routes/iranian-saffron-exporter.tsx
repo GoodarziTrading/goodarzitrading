@@ -178,7 +178,7 @@ function SaffronPage() {
                 search={{ product: "iranian-saffron" } as never}
                 className="inline-flex items-center gap-2 rounded-sm bg-[color:var(--gold)] px-6 py-3.5 text-sm font-semibold text-[color:var(--navy-deep)]"
               >
-                Request a Quote <ArrowRight className="h-4 w-4" />
+                {t("quote")} <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href={wa}
@@ -223,10 +223,7 @@ function SaffronPage() {
             {t("buyWholesale")}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Saffron is Iran's best-known agricultural export and the crop is concentrated in Khorasan, in the north-east
-            of the country. Goodarzi Trading buys directly from growers and processing units in that region and prepares
-            each consignment for international shipment: grading, packing, laboratory analysis on request, export
-            clearance through the Iranian customs administration (IRICA) and freight booking.
+            {t("buyP1")}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             {t("buyP2")}
@@ -302,21 +299,21 @@ function SaffronPage() {
             </div>
           </div>
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-            Full specification table:{" "}
+            {t("fullSpecification")}{" "}
             <Link
               to="/export-products/$slug"
               params={{ slug: "iranian-saffron" }}
               className="underline hover:text-[color:var(--navy)]"
             >
-              Iranian Saffron product page
+              {t("productPage")}
             </Link>
-            . Delivery terms are explained in the{" "}
+            . {t("deliveryTerms")}{" "}
             <Link to="/incoterms" className="underline hover:text-[color:var(--navy)]">
-              Incoterms 2020 guide
+              {t("incotermsGuide")}
             </Link>
-            , and tariff classification in{" "}
+            , {t("tariffClassification")}{" "}
             <Link to="/hs-code" className="underline hover:text-[color:var(--navy)]">
-              HS codes &amp; trade services
+              {t("hsCodes")}
             </Link>
             .
           </p>
