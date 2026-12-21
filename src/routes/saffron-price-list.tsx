@@ -130,7 +130,7 @@ function SaffronPriceListPage() {
               </a>
             </div>
             <p className="mt-5 text-sm text-white/75">
-              Email: <a href={`mailto:${email}`} className="font-semibold underline">{email}</a>
+              {t("email")}: <a href={`mailto:${email}`} className="font-semibold underline">{email}</a>
               {" · "}{t("office")}: <a href="tel:+982144511076" className="font-semibold">+98 21 44511076</a>
             </p>
           </div>
@@ -151,16 +151,16 @@ function SaffronPriceListPage() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("premiumDesc")}</p>
               </article>
               <article className="rounded-sm border border-border bg-card p-6">
-                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">Sargol</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Red saffron stigmas separated from the yellow style portion, used by wholesale buyers, repackers and food manufacturers.</p>
+                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{t("sargol")}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("sargolDesc")}</p>
               </article>
               <article className="rounded-sm border border-border bg-card p-6">
-                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">Pushal</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Saffron threads that retain a small part of the yellow style, giving the grade its characteristic appearance.</p>
+                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{t("pushal")}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("pushalDesc")}</p>
               </article>
               <article className="rounded-sm border border-border bg-card p-6">
-                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">Other listed grades</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Dasteh (Dokhtarpich), Narmeh and White Saffron (Rishe) are also shown in the published price table.</p>
+                <h3 className="font-display text-lg font-semibold text-[color:var(--navy-deep)]">{t("otherGrades")}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("otherGradesDesc")}</p>
               </article>
             </div>
           </div>
