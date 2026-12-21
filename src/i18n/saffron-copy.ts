@@ -52,9 +52,7 @@ const copy = {
   exporterPriceEnd: { en: "This exporter page focuses on our sourcing, export preparation, product specifications and international supply services.", fa: "این صفحه بر تأمین، آماده‌سازی صادرات، مشخصات محصول و خدمات عرضه بین‌المللی ما تمرکز دارد.", ar: "تركز صفحة التصدير هذه على التوريد وتجهيز الصادرات ومواصفات المنتج وخدمات التوريد الدولي." },
   packing: { en: "Packing", fa: "بسته‌بندی", ar: "التعبئة" },
   documents: { en: "Documentation", fa: "اسناد", ar: "المستندات" },
-  email: { en: "Email", fa: "ایمیل", ar: "البريد الإلكتروني" },
   phone: { en: "Tel", fa: "تلفن", ar: "الهاتف" },
-  office: { en: "Office", fa: "تلفن دفتر", ar: "الهاتف المكتبي" },
 };
 export type SaffronCopyKey = keyof typeof copy;
 
