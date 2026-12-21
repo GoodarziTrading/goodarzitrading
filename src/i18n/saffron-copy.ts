@@ -115,25 +115,16 @@ const priceFaqs: Record<Lang, SaffronFaq[]> = {
     { q: "كيف أطلب عرض سعر للتصدير؟", a: "أرسل الدرجة المطلوبة والكمية ونوع التعبئة والوجهة. تؤكد شركة كودرزي التوفر والسعر المطبق وشروط الشحن المقترحة كتابةً." }
   ]
 };
+const gradeNames: Record<Lang, Record<string, string>> = {
+  en: { "Super Negin":"Super Negin", "Negin":"Negin", "Sargol Super":"Sargol Super", "Sargol Qaenat":"Sargol Qaenat", "Pushal Ghalamdar Super":"Pushal Ghalamdar Super", "Pushal Ghalamdar":"Pushal Ghalamdar", "Pushal Regular":"Pushal Regular", "Dasteh (Dokhtarpich)":"Dasteh (Dokhtarpich)", "Narmeh":"Narmeh", "White Saffron (Rishe)":"White Saffron (Rishe)" },
+  fa: { "Super Negin":"سوپر نگین", "Negin":"نگین", "Sargol Super":"سرگل سوپر", "Sargol Qaenat":"سرگل قائنات", "Pushal Ghalamdar Super":"پوشال قلمدار سوپر", "Pushal Ghalamdar":"پوشال قلمدار", "Pushal Regular":"پوشال معمولی", "Dasteh (Dokhtarpich)":"دسته (دخترپیچ)", "Narmeh":"نرمه", "White Saffron (Rishe)":"ریشه زعفران" },
+  ar: { "Super Negin":"سوبر نگين", "Negin":"نگين", "Sargol Super":"سرگل سوبر", "Sargol Qaenat":"سرگل قائنات", "Pushal Ghalamdar Super":"بوشال قلمدار سوبر", "Pushal Ghalamdar":"بوشال قلمدار", "Pushal Regular":"بوشال عادي", "Dasteh (Dokhtarpich)":"دسته (دوختابيتش)", "Narmeh":"نرمه", "White Saffron (Rishe)":"الزعفران الأبيض (ريشه)" }
+};
+export function saffronGradeName(lang: Lang, grade: string): string { return gradeNames[lang][grade] ?? grade; }
 const grades: Record<Lang, { name: string; text: string }[]> = {
-  en: [
-    { name: "Super Negin", text: "The longest, thickest all-red stigmas with no yellow style attached. Selected for buyers who need the strongest colour and the most uniform appearance." },
-    { name: "Negin", text: "All-red stigmas, slightly shorter than Super Negin, widely used by repackers and food manufacturers." },
-    { name: "Sargol", text: "Cut red stigmas without the style. A common export grade for industrial and retail use." },
-    { name: "Pushal", text: "Red stigmas with a short part of the yellow style still attached, giving the grade its traditional appearance." }
-  ],
-  fa: [
-    { name: "سوپر نگین", text: "بلندترین و ضخیم‌ترین رشته‌های تمام‌قرمز زعفران، بدون اتصال بخش زرد خامه؛ مناسب خریدارانی که رنگ قوی و ظاهر یکنواخت می‌خواهند." },
-    { name: "نگین", text: "رشته‌های تمام‌قرمز زعفران که کمی کوتاه‌تر از سوپر نگین هستند و در بسته‌بندی مجدد و تولید مواد غذایی کاربرد دارند." },
-    { name: "سرگل", text: "کلاله‌های قرمز زعفران که از خامه جدا شده‌اند؛ یکی از گریدهای رایج برای مصارف صنعتی و خرده‌فروشی." },
-    { name: "پوشال", text: "رشته‌های قرمز زعفران که بخش کوتاهی از خامه زرد به آن‌ها متصل است و ظاهر سنتی این گرید را ایجاد می‌کند." }
-  ],
-  ar: [
-    { name: "سوبر نگين", text: "أطول وأسمك خيوط الزعفران الحمراء بالكامل دون اتصال الجزء الأصفر، وتناسب المشترين الذين يحتاجون إلى لون قوي ومظهر متجانس." },
-    { name: "نگين", text: "خيوط حمراء بالكامل أقصر قليلاً من سوبر نگين، وتستخدم على نطاق واسع لدى شركات إعادة التعبئة ومصنّعي الأغذية." },
-    { name: "سرگل", text: "مياسم حمراء مقطوعة ومنفصلة عن القلم الأصفر، وهي درجة شائعة للاستخدام الصناعي والتجزئة." },
-    { name: "بوشال", text: "خيوط حمراء يبقى متصلاً بها جزء قصير من القلم الأصفر، مما يمنح هذه الدرجة مظهرها التقليدي." }
-  ]
+  en: [{ name:"Super Negin",text:"Long, thick, all-red stigmas without attached yellow style." },{ name:"Negin",text:"All-red stigmas, generally slightly shorter than Super Negin." },{ name:"Sargol",text:"Red saffron stigmas separated from the yellow style." },{ name:"Pushal",text:"Red stigmas retaining a small part of the yellow style." }],
+  fa: [{ name:"سوپر نگین",text:"رشته‌های بلند و ضخیم تمام‌قرمز زعفران، بدون اتصال بخش زرد خامه." },{ name:"نگین",text:"رشته‌های تمام‌قرمز زعفران که معمولاً کمی کوتاه‌تر از سوپر نگین هستند." },{ name:"سرگل",text:"کلاله‌های قرمز زعفران که از بخش زرد خامه جدا شده‌اند." },{ name:"پوشال",text:"رشته‌های قرمز زعفران که بخش کوچکی از خامه زرد به آن‌ها متصل است." }],
+  ar: [{ name:"سوبر نگين",text:"خيوط زعفران حمراء طويلة وسميكة بالكامل دون اتصال الجزء الأصفر." },{ name:"نگين",text:"خيوط حمراء بالكامل، أقصر قليلاً عادةً من سوبر نگين." },{ name:"سرگل",text:"مياسم الزعفران الحمراء المفصولة عن الجزء الأصفر." },{ name:"بوشال",text:"خيوط حمراء يبقى متصلاً بها جزء صغير من القلم الأصفر." }]
 };
 export function saffronFaqs(lang: Lang, page: "exporter" | "price"): SaffronFaq[] {
   return page === "exporter" ? exporterFaqs[lang] : priceFaqs[lang];
