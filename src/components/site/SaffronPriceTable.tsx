@@ -1,6 +1,6 @@
 import saffronPriceData from "@/data/saffron-prices.json";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { saffronCopy, saffronGrades } from "@/i18n/saffron-copy";
+import { saffronCopy, saffronGradeName } from "@/i18n/saffron-copy";
 
 const formatPrice = (price: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
 const formatDate = (value: string, lang: "en" | "fa" | "ar") => {
@@ -36,7 +36,7 @@ export function SaffronPriceTable() {
           <tbody>
             {saffronPriceData.prices.map(({ grade, usdPerKg }, index) => (
               <tr key={grade} className="border-t border-border">
-                <th scope="row" className="px-5 py-3 font-medium">{saffronGrades(lang)[index]?.name ?? grade}</th>
+                <th scope="row" className="px-5 py-3 font-medium">{saffronGradeName(lang, grade)}</th>
                 <td className="px-5 py-3 text-right tabular-nums">{formatPrice(usdPerKg)}</td>
               </tr>
             ))}
