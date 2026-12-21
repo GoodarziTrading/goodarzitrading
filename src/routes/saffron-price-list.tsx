@@ -107,7 +107,7 @@ function SaffronPriceListPage() {
 
   return (
     <div lang={lang} dir={dir}>
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Saffron Price List" }]} />
+      <Breadcrumbs items={[{ label: t("home"), to: "/" }, { label: t("saffronPriceList") }]} />
       <section className="bg-[color:var(--navy-deep)] text-white">
         <div className="container-x grid gap-10 py-16 md:grid-cols-2 md:items-center md:py-20">
           <div>
