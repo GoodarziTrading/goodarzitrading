@@ -61,11 +61,11 @@ export function Footer() {
           </h4>
           <ul className="mt-5 space-y-3 text-sm">
             <li><Link to="/export-products" className="hover:text-[color:var(--gold)]">{t("common.nav.products", "Export Products")}</Link></li>
-            <li><Link to="/iranian-saffron-exporter" className="hover:text-[color:var(--gold)]">Iranian Saffron Exporter</Link></li>
+            <li><Link to="/iranian-saffron-exporter" className="hover:text-[color:var(--gold)]">{t("common.footer.saffronExporter", lang === "fa" ? "صادرکننده زعفران ایرانی" : lang === "ar" ? "مصدّر الزعفران الإيراني" : "Iranian Saffron Exporter")}</Link></li>
             <li><Link to="/hs-code" className="hover:text-[color:var(--gold)]">{t("legal.footer.hsCode", "HS Code Search")}</Link></li>
             <li><Link to="/knowledge" className="hover:text-[color:var(--gold)]">{t("legal.footer.knowledge", "Knowledge Center")}</Link></li>
-            <li><Link to="/knowledge/buyer-guides/$slug" params={{ slug: "iranian-saffron-grades" }} className="hover:text-[color:var(--gold)]">Buyer Guides</Link></li>
-            <li><Link to="/markets/$region" params={{ region: "iranian-saffron-uae" }} className="hover:text-[color:var(--gold)]">Target Markets</Link></li>
+            <li><Link to="/knowledge/buyer-guides/$slug" params={{ slug: "iranian-saffron-grades" }} className="hover:text-[color:var(--gold)]">{t("common.footer.buyerGuides", lang === "fa" ? "راهنمای خریداران" : lang === "ar" ? "أدلة المشترين" : "Buyer Guides")}</Link></li>
+            <li><Link to="/markets/$region" params={{ region: "iranian-saffron-uae" }} className="hover:text-[color:var(--gold)]">{t("common.footer.targetMarkets", lang === "fa" ? "بازارهای هدف" : lang === "ar" ? "الأسواق المستهدفة" : "Target Markets")}</Link></li>
             <li><Link to="/quote" className="hover:text-[color:var(--gold)]">{t("common.nav.quote", "Request a Quote")}</Link></li>
             <li><Link to="/privacy" className="hover:text-[color:var(--gold)]">{t("common.footer.privacy", "Privacy Policy")}</Link></li>
             <li><Link to="/terms" className="hover:text-[color:var(--gold)]">{t("common.footer.terms", "Terms & Conditions")}</Link></li>
@@ -77,7 +77,7 @@ export function Footer() {
             {t("common.footer.contact", "Contact")}
           </h4>
           <ul className="mt-5 space-y-3 text-sm">
-            <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> No. 23/1, Ghazal Crossroads, Tenth Street, Tehransar, Tehran, Iran</li>
+            <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" /> <span>{lang === "fa" ? "ایران، تهران، تهرانسر، خیابان دهم، چهارراه غزال، پلاک ۲۳/۱" : lang === "ar" ? "إيران، طهران، طهرانسر، الشارع العاشر، تقاطع غزال، رقم 23/1" : "No. 23/1, Ghazal Crossroads, Tenth Street, Tehransar, Tehran, Iran"}</span></li>
             <li className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-[color:var(--gold)]" /> <a href="tel:+982144511076" className="hover:text-[color:var(--gold)]">+98 21 44511076</a></li>
             <li className="flex gap-3"><MessageCircle className="h-4 w-4 shrink-0 text-[color:var(--gold)]" /> <a href="https://wa.me/989191238554" className="hover:text-[color:var(--gold)]">+98 919 123 8554</a></li>
             <li className="flex gap-3"><Mail className="h-4 w-4 shrink-0 text-[color:var(--gold)]" /> <a href={`mailto:${email}`} className="hover:text-[color:var(--gold)]">{email}</a></li>
