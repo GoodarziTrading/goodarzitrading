@@ -371,10 +371,10 @@ function Knowledge() {
                           {t(`knowledge.cat.${guide.category}`, guide.category)}
                         </div>
                         <h2 className="mt-1 font-display text-2xl leading-tight text-[color:var(--navy-deep)]">
-                          {guide.title}
+                          {t(`knowledge.guide.${guide.id}.title`, guide.title)}
                         </h2>
                         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                          {guide.summary}
+                          {t(`knowledge.guide.${guide.id}.summary`, guide.summary)}
                         </p>
                       </div>
                     </div>
@@ -389,10 +389,10 @@ function Knowledge() {
                             {guide.sections.map((section) => (
                               <div key={section.heading}>
                                 <h3 className="font-display text-lg text-[color:var(--navy-deep)]">
-                                  {section.heading}
+                                  {t(`knowledge.guide.${guide.id}.s${guide.sections.indexOf(section)}.heading`, section.heading)}
                                 </h3>
                                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                                  {section.body}
+                                  {t(`knowledge.guide.${guide.id}.s${guide.sections.indexOf(section)}.body`, section.body)}
                                 </p>
                                 {section.bullets && (
                                   <ul className="mt-3 space-y-2">
@@ -402,7 +402,7 @@ function Knowledge() {
                                         className="flex items-start gap-2 text-sm text-muted-foreground"
                                       >
                                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" />
-                                        <span>{bullet}</span>
+                                        <span>{t(`knowledge.guide.${guide.id}.s${guide.sections.indexOf(section)}.b${section.bullets?.indexOf(bullet) ?? 0}`, bullet)}</span>
                                       </li>
                                     ))}
                                   </ul>
