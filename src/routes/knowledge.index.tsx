@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { useI18n } from "@/i18n/LanguageProvider";
 import { PageHero } from "@/components/site/PageHero";
 import { InstrumentDirectory } from "@/components/knowledge/InstrumentDirectory";
 import { BUYER_GUIDES } from "@/data/buyer-guides";
@@ -260,60 +261,87 @@ const guides: Guide[] = [
 const categories = ["All", "Procedures", "Regulations", "Payments", "Shipping"] as const;
 
 function Knowledge() {
+  const { lang, dir, t } = useI18n();
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
 
+  const localizedGuides = useMemo(
+    () =>
+      guides.map((guide) => ({
+        ...guide,
+        title: t(`knowledge.guide.${guide.id}.title`, guide.title),
+        summary: t(`knowledge.guide.${guide.id}.summary`, guide.summary),
+        sections: guide.sections.map((section, sectionIndex) => ({
+          ...section,
+          heading: t(`knowledge.guide.${guide.id}.s${sectionIndex}.heading`, section.heading),
+          body: t(`knowledge.guide.${guide.id}.s${sectionIndex}.body`, section.body),
+          bullets: section.bullets?.map((bullet, bulletIndex) =>
+            t(`knowledge.guide.${guide.id}.s${sectionIndex}.b${bulletIndex}`, bullet),
+          ),
+        })),
+      })),
+    [t, lang],
+  );
+
+  const localizedCategories = categories.map((category) => ({
+    value: category,
+    label: t(`knowledge.cat.${category}`, category),
+  }));
+
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return guides.filter((g) => {
-      if (cat !== "All" && g.category !== cat) return false;
+    const q = query.trim().toLocaleLowerCase(lang);
+    return localizedGuides.filter((guide) => {
+      if (cat !== "All" && guide.category !== cat) return false;
       if (!q) return true;
       return (
-        g.title.toLowerCase().includes(q) ||
-        g.summary.toLowerCase().includes(q) ||
-        g.sections.some(
-          (s) =>
-            s.heading.toLowerCase().includes(q) ||
-            s.body.toLowerCase().includes(q),
+        guide.title.toLocaleLowerCase(lang).includes(q) ||
+        guide.summary.toLocaleLowerCase(lang).includes(q) ||
+        guide.sections.some(
+          (section) =>
+            section.heading.toLocaleLowerCase(lang).includes(q) ||
+            section.body.toLocaleLowerCase(lang).includes(q) ||
+            section.bullets?.some((bullet) => bullet.toLocaleLowerCase(lang).includes(q)),
         )
       );
     });
-  }, [query, cat]);
+  }, [query, cat, localizedGuides, lang]);
 
   return (
-    <>
+    <div dir={dir}>
       <PageHero
-        eyebrow="Knowledge Center"
-        title="Customs & international trade reference."
-        description="A curated library of practical guides covering procedures, regulations, payment instruments and shipping methods used in cross-border trade."
+        eyebrow={t("knowledge.hero.eyebrow", "Knowledge Center")}
+        title={t("knowledge.hero.title", "Customs & international trade reference.")}
+        description={t("knowledge.hero.description", "A curated library of practical guides covering procedures, regulations, payment instruments and shipping methods used in cross-border trade.")}
       />
 
       <section className="py-16 md:py-24">
         <div className="container-x">
-          {/* Search + filters */}
           <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="relative w-full md:max-w-md">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className={`pointer-events-none absolute top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground ${dir === "rtl" ? "right-3" : "left-3"}`} />
               <input
                 type="search"
+                dir={dir}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search guides — e.g. Incoterms, L/C, FCL…"
-                className="w-full rounded-sm border border-border bg-background py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[color:var(--navy)] focus:ring-2 focus:ring-[color:var(--gold)]/30"
+                placeholder={t("knowledge.search.placeholder", "Search guides — e.g. Incoterms, L/C, FCL…")}
+                className={`w-full rounded-sm border border-border bg-background py-3 text-sm outline-none transition focus:border-[color:var(--navy)] focus:ring-2 focus:ring-[color:var(--gold)]/30 ${dir === "rtl" ? "pl-4 pr-10" : "pl-10 pr-4"}`}
               />
             </div>
             <div className="flex flex-wrap gap-2">
-              {categories.map((c) => (
+              {localizedCategories.map(({ value, label }) => (
                 <button
-                  key={c}
-                  onClick={() => setCat(c)}
+                  key={value}
+                  type="button"
+                  onClick={() => setCat(value)}
+                  aria-pressed={cat === value}
                   className={`rounded-sm border px-4 py-2 text-xs font-medium uppercase tracking-[0.15em] transition ${
-                    cat === c
+                    cat === value
                       ? "border-[color:var(--navy-deep)] bg-[color:var(--navy-deep)] text-white"
                       : "border-border text-[color:var(--navy)] hover:border-[color:var(--gold)]"
                   }`}
                 >
-                  {c}
+                  {label}
                 </button>
               ))}
             </div>
@@ -321,16 +349,17 @@ function Knowledge() {
 
           {filtered.length === 0 ? (
             <div className="rounded-sm border border-dashed border-border p-12 text-center text-sm text-muted-foreground">
-              No guide matched your search. Try another keyword.
+              {t("knowledge.noResults", "No guide matched your search. Try another keyword.")}
             </div>
           ) : (
             <div className="grid gap-6 lg:grid-cols-2">
-              {filtered.map((g) => {
-                const Icon = g.icon;
+              {filtered.map((guide) => {
+                const Icon = guide.icon;
                 return (
                   <article
-                    key={g.id}
-                    id={g.id}
+                    key={guide.id}
+                    id={guide.id}
+                    dir={dir}
                     className="rounded-sm border border-border bg-card p-7 transition-shadow hover:shadow-[var(--shadow-card)]"
                   >
                     <div className="flex items-start gap-4">
@@ -339,13 +368,13 @@ function Knowledge() {
                       </div>
                       <div className="flex-1">
                         <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[color:var(--gold)]">
-                          {g.category}
+                          {t(`knowledge.cat.${guide.category}`, guide.category)}
                         </div>
                         <h2 className="mt-1 font-display text-2xl leading-tight text-[color:var(--navy-deep)]">
-                          {g.title}
+                          {guide.title}
                         </h2>
                         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                          {g.summary}
+                          {guide.summary}
                         </p>
                       </div>
                     </div>
@@ -353,27 +382,27 @@ function Knowledge() {
                     <Accordion type="single" collapsible className="mt-5">
                       <AccordionItem value="content" className="border-none">
                         <AccordionTrigger className="rounded-sm bg-secondary px-4 text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--navy-deep)] hover:no-underline">
-                          Read full guide
+                          {t("knowledge.readFullGuide", "Read full guide")}
                         </AccordionTrigger>
                         <AccordionContent className="pt-5">
                           <div className="space-y-6">
-                            {g.sections.map((s) => (
-                              <div key={s.heading}>
+                            {guide.sections.map((section) => (
+                              <div key={section.heading}>
                                 <h3 className="font-display text-lg text-[color:var(--navy-deep)]">
-                                  {s.heading}
+                                  {section.heading}
                                 </h3>
                                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                                  {s.body}
+                                  {section.body}
                                 </p>
-                                {s.bullets && (
+                                {section.bullets && (
                                   <ul className="mt-3 space-y-2">
-                                    {s.bullets.map((b) => (
+                                    {section.bullets.map((bullet) => (
                                       <li
-                                        key={b}
+                                        key={bullet}
                                         className="flex items-start gap-2 text-sm text-muted-foreground"
                                       >
                                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" />
-                                        <span>{b}</span>
+                                        <span>{bullet}</span>
                                       </li>
                                     ))}
                                   </ul>
@@ -394,12 +423,12 @@ function Knowledge() {
 
       <section className="border-y border-border bg-secondary/50 py-16 md:py-20">
         <div className="container-x">
-          <span className="eyebrow">International buyer guides</span>
+          <span className="eyebrow">{t("knowledge.buyerGuides.eyebrow", "International buyer guides")}</span>
           <h2 className="mt-4 max-w-3xl font-display text-3xl font-semibold text-[color:var(--navy-deep)] md:text-4xl">
-            Product, quality and shipment decisions explained
+            {t("knowledge.buyerGuides.title", "Product, quality and shipment decisions explained")}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Practical reference articles for importers comparing Iranian products, specifications, delivery terms and export documentation.
+            {t("knowledge.buyerGuides.description", "Practical reference articles for importers comparing Iranian products, specifications, delivery terms and export documentation.")}
           </p>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {BUYER_GUIDES.map((guide) => (
@@ -423,7 +452,6 @@ function Knowledge() {
       </section>
 
       <InstrumentDirectory />
-    </>
-
+    </div>
   );
 }
