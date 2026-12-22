@@ -10,7 +10,7 @@ const navItems = [
   { to: "/about", key: "common.nav.about" },
   { to: "/services", key: "common.nav.services" },
   { to: "/export-products", key: "common.nav.products" },
-  { to: "/iranian-saffron-exporter", key: "common.nav.saffron_prices" },
+  { to: "/saffron-price-list", key: "common.nav.saffron_prices" },
   { to: "/trade-network", key: "common.nav.network" },
   { to: "/hs-code", key: "common.nav.trade" },
   { to: "/incoterms", key: "common.nav.incoterms" },
@@ -41,7 +41,6 @@ export function Header() {
             loading="eager"
             decoding="async"
           />
-
         </Link>
 
         <nav className="hidden items-center gap-6 xl:flex">
