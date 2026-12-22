@@ -16,7 +16,8 @@ import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import { WhatsAppFab } from "../components/site/WhatsAppFab";
 import { EmailFab } from "../components/site/EmailFab";
-import { LanguageProvider } from "../i18n/LanguageProvider";
+import { LanguageProvider, getInitialLanguage } from "../i18n/LanguageProvider";
+import { LANG_DIR } from "../i18n/types";
 import { Analytics } from "@vercel/analytics/react";
 import { initGoogleAnalytics, trackPageView } from "../lib/analytics";
 import { getSiteIdentity, getSiteUrl } from "../lib/site-identity";
@@ -171,8 +172,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 
 function RootShell({ children }: { children: ReactNode }) {
+  const initialLanguage = getInitialLanguage();
   return (
-    <html lang="en">
+    <html lang={initialLanguage} dir={LANG_DIR[initialLanguage]}>
       <head>
         <HeadContent />
       </head>
