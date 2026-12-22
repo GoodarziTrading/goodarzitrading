@@ -1,4 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
 import { LANG_DIR, LANGS, type Lang } from "./types";
 import { dictionary } from "./dictionary";
 
@@ -17,23 +19,40 @@ function isLang(value: string | null | undefined): value is Lang {
   return !!value && (LANGS as string[]).includes(value);
 }
 
-function readCookie(): Lang | null {
-  if (typeof document === "undefined") return null;
-  const item = document.cookie.split("; ").find((part) => part.startsWith(`${COOKIE_KEY}=`));
-  const value = item?.split("=").slice(1).join("=");
+function languageFromCookieHeader(header: string | null | undefined): Lang | null {
+  const item = header?.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${COOKIE_KEY}=`));
+  const value = item?.slice(COOKIE_KEY.length + 1);
   return isLang(value) ? value : null;
 }
 
-function readStoredLanguage(): Lang {
-  const fromCookie = readCookie();
-  if (fromCookie) return fromCookie;
+function readCookie(): Lang | null {
+  if (typeof document === "undefined") return null;
+  return languageFromCookieHeader(document.cookie);
+}
+
+function readLocalStorage(): Lang | null {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (isLang(stored)) return stored;
+    return isLang(stored) ? stored : null;
   } catch {
-    // Storage can be disabled; continue with the browser default.
+    return null;
   }
-  return "en";
+}
+
+// The same cookie is read during SSR and hydration, preventing the server from
+// rendering English while the browser immediately switches to Persian/Arabic.
+export const getInitialLanguage = createIsomorphicFn()
+  .server(() => {
+    try {
+      return languageFromCookieHeader(getRequestHeader("cookie")) ?? "en";
+    } catch {
+      return "en";
+    }
+  })
+  .client(() => readCookie() ?? readLocalStorage() ?? "en");
+
+function readStoredLanguage(): Lang {
+  return readCookie() ?? readLocalStorage() ?? "en";
 }
 
 function persistLanguage(language: Lang) {
@@ -66,12 +85,11 @@ const TABLES: Record<Lang, Record<string, string>> = {
 };
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>(() => getInitialLanguage());
   const [languageReady, setLanguageReady] = useState(false);
 
-  // Read the saved preference before allowing the default English state to persist.
-  // Otherwise the first effect pass can overwrite a saved Persian/Arabic choice.
   useEffect(() => {
+    // Preserve legacy localStorage preferences only when no cookie exists.
     setLangState(readStoredLanguage());
     setLanguageReady(true);
   }, []);
