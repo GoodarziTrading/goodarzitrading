@@ -51,7 +51,7 @@ function BuyerGuidePage() {
   const wa = whatsappLink(`Hello Goodarzi Trading, I read your guide: ${guide.title}.\nProduct: \nQuantity: \nDestination: \nMy question: `);
   const related = BUYER_GUIDES.filter((item) => item.slug !== guide.slug).slice(0, 3);
   return (
-    <>
+    <div dir={dir}>
       <Breadcrumbs items={[{ label: labels.home, to: "/" }, { label: labels.knowledge, to: "/knowledge" }, { label: guide.shortTitle }]} />
       <header className="bg-[color:var(--navy-deep)] text-white">
         <div className="container-x grid gap-10 py-16 lg:grid-cols-[1.25fr_.75fr] lg:items-center">
@@ -69,6 +69,6 @@ function BuyerGuidePage() {
         </div>
       </article>
       <section className="bg-secondary/60 py-14"><div className="container-x"><h2 className="font-display text-2xl font-semibold text-[color:var(--navy-deep)]">{labels.related}</h2><div className="mt-6 grid gap-5 md:grid-cols-3">{related.map((item) => <Link key={item.slug} to="/knowledge/buyer-guides/$slug" params={{ slug: item.slug }} className="rounded-sm border border-border bg-card p-5 hover:border-[color:var(--gold)]"><span className="text-xs uppercase text-muted-foreground">{item.category}</span><h3 className="mt-2 font-display text-lg font-semibold text-[color:var(--navy-deep)]">{item.shortTitle}</h3></Link>)}</div></div></section>
-    </>
+    </div>
   );
 }
