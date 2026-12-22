@@ -49,7 +49,7 @@ export const getInitialLanguage = createIsomorphicFn()
       return "en";
     }
   })
-  .client(() => readCookie() ?? readLocalStorage() ?? "en");
+  .client(() => readCookie() ?? "en");
 
 function readStoredLanguage(): Lang {
   return readCookie() ?? readLocalStorage() ?? "en";
