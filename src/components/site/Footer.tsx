@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
-import { useT } from "@/i18n/LanguageProvider";
+import { useI18n, useT } from "@/i18n/LanguageProvider";
 import { getSiteEmail, getSiteUrl } from "@/lib/site-identity";
 const logoAsset = { url: "/goodarzi-trading-logo.png" };
 
 export function Footer() {
+  const { lang } = useI18n();
   const t = useT();
   const email = getSiteEmail();
   const siteUrl = getSiteUrl();
